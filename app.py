@@ -374,7 +374,7 @@ BODY_BLOCK = dedent(
           <span id="nitroStatus"></span>
         </div>
         <div class="leaderboard" id="board"></div>
-        <div class="kill-popup" id="killPopup">+1 abate</div>
+        <div class="kill-popup" id="abatePopup">+1 abate</div>
 
         <div class="in-game-mobile" id="inGameMobile">
           <button type="button" class="mobile-nitro-btn" id="mobileNitroBtn">
@@ -481,7 +481,7 @@ SCRIPT_BLOCK = dedent(
       const hiEl = document.getElementById("hiVal");
       const nitroEl = document.getElementById("nitroStatus");
       const boardEl = document.getElementById("board");
-      const killPopupEl = document.getElementById("killPopup");
+      const abatePopupEl = document.getElementById("abatePopup");
 
       const menuOverlay = document.getElementById("menuOverlay");
       const overOverlay = document.getElementById("overOverlay");
@@ -505,7 +505,7 @@ SCRIPT_BLOCK = dedent(
       const WORLD_R = 1450;
       const MIN_SCORE_FOR_NITRO = 4;
       const BASE_SEGS = 18;
-      const STORAGE_KEY = "guerrilha_mufasa_final_v9_hi";
+      const STORAGE_KEY = "guerrilha_mufasa_final_v10_hi";
       let highScore = Number(localStorage.getItem(STORAGE_KEY) || 0);
       hiEl.textContent = String(highScore);
 
@@ -554,7 +554,7 @@ SCRIPT_BLOCK = dedent(
       let selectedBg = "abyss";
       let psyMode = "psy_neon";
       let mobileControlsEnabled = false;
-      let killPopupTimer = null;
+      let abatePopupTimer = null;
 
       let player = null;
       let bots = [];
@@ -593,11 +593,12 @@ SCRIPT_BLOCK = dedent(
         return raw ? raw.slice(0, 16) : "Mufasa";
       }
 
-      function triggerKillPopup() {
-        killPopupEl.classList.add("show");
-        if (killPopupTimer) clearTimeout(killPopupTimer);
-        killPopupTimer = setTimeout(() => {
-          killPopupEl.classList.remove("show");
+      function triggerAbatePopup() {
+        abatePopupEl.textContent = "+1 abate";
+        abatePopupEl.classList.add("show");
+        if (abatePopupTimer) clearTimeout(abatePopupTimer);
+        abatePopupTimer = setTimeout(() => {
+          abatePopupEl.classList.remove("show");
         }, 1250);
       }
 
@@ -699,7 +700,7 @@ SCRIPT_BLOCK = dedent(
         inGameMobile.classList.toggle("enabled", mobileControlsEnabled);
         resetJoystick();
         mobileNitroHeld = false;
-        killPopupEl.classList.remove("show");
+        abatePopupEl.classList.remove("show");
 
         const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.neon_green;
         player = makeSnake(0, 0, 0, 10, pal, getCleanNick(), true);
@@ -1026,7 +1027,7 @@ SCRIPT_BLOCK = dedent(
             if (killedByPlayer) {
               kills += 1;
               player.score += 12;
-              triggerKillPopup();
+              triggerAbatePopup();
             }
             bots.splice(bi, 1);
             bots.push(spawnBot(Math.floor(Math.random() * 100)));
@@ -1038,7 +1039,7 @@ SCRIPT_BLOCK = dedent(
         gameOver = true;
         mobileNitroHeld = false;
         mouseDownBoost = false;
-        killPopupEl.classList.remove("show");
+        abatePopupEl.classList.remove("show");
         dropFoodFromSnake(player);
         const finalScore = Math.floor(player.score);
         if (finalScore > highScore) {
