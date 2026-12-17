@@ -345,14 +345,14 @@ BODY_BLOCK = dedent(
         <div class="overlay show" id="menuOverlay">
           <div class="modal">
             <h2 class="title-3d">🐍 GUERRILHA DO MUFASA</h2>
-            <p class="menu-sub">Escolha a cor, o brilho psicodélico e os controles</p>
+            <p class="menu-sub">Escolha a cor da sua cobra; os rivais vêm em cores sortidas</p>
 
             <div class="preview-box">
               <canvas id="snakePreviewCanvas" width="190" height="82"></canvas>
             </div>
 
             <div class="menu-group">
-              <label>🎨 Escolha a Cor Olhando a Cobra</label>
+              <label>🎨 Escolha a Cor da Sua Cobra</label>
               <div class="color-swatches" id="colorSwatches">
                 <button type="button" class="swatch-btn active" data-color="pastel_green" style="background:#68d37b" title="Verde Suave"></button>
                 <button type="button" class="swatch-btn" data-color="cyan" style="background:#4fd1c5" title="Ciano Suave"></button>
@@ -448,7 +448,7 @@ SCRIPT_BLOCK = dedent(
       const WORLD_R = 1450;
       const MIN_SCORE_FOR_NITRO = 4;
       const BASE_SEGS = 18;
-      const STORAGE_KEY = "guerrilha_mufasa_psy_v6_hi";
+      const STORAGE_KEY = "guerrilha_mufasa_psy_v7_hi";
       let highScore = Number(localStorage.getItem(STORAGE_KEY) || 0);
       hiEl.textContent = String(highScore);
 
@@ -468,15 +468,24 @@ SCRIPT_BLOCK = dedent(
         crimson_void: { bg: "#17070c", grid: "rgba(251, 113, 133, 0.11)", ring: "#fb7185" },
       };
 
-      const BOT_COLORS = [
-        { main: "#f87171", light: "#fca5a5", belly: "#f3d5b5", dark: "#b91c1c", eye: "#1e1b4b", cheek: "#fb923c", tongue: "#dc2626", glow: "#fca5a5" },
-        { main: "#facc15", light: "#fde047", belly: "#fef3c7", dark: "#ca8a04", eye: "#1e293b", cheek: "#ef4444", tongue: "#ef4444", glow: "#fde047" },
-        { main: "#a78bfa", light: "#c4b5fd", belly: "#ede9fe", dark: "#6d28d9", eye: "#1e1b4b", cheek: "#f43f5e", tongue: "#f43f5e", glow: "#c4b5fd" },
-        { main: "#4fd1c5", light: "#81e6d9", belly: "#e6d2b5", dark: "#2c7a7b", eye: "#1e293b", cheek: "#ef4444", tongue: "#ef4444", glow: "#81e6d9" },
-        { main: "#60a5fa", light: "#93c5fd", belly: "#dbeafe", dark: "#1d4ed8", eye: "#1e1b4b", cheek: "#f43f5e", tongue: "#ef4444", glow: "#93c5fd" },
-        { main: "#fb923c", light: "#fdba74", belly: "#ffedd5", dark: "#c2410c", eye: "#1e293b", cheek: "#ef4444", tongue: "#ef4444", glow: "#fdba74" },
-      ];
       const BOT_NAMES = ["Viper", "CobraX", "Neon", "Sly", "Nagini", "Zara", "Flash", "Kobra"];
+
+      function randomAssortedPalette() {
+        const hue = Math.floor(Math.random() * 360);
+        const sat = 78 + Math.floor(Math.random() * 20);
+        const light = 54 + Math.floor(Math.random() * 14);
+        const cheekHue = (hue + 145 + Math.floor(Math.random() * 70)) % 360;
+        return {
+          main: `hsl(${hue}, ${sat}%, ${light}%)`,
+          light: `hsl(${hue}, ${Math.min(100, sat + 8)}%, ${Math.min(82, light + 16)}%)`,
+          belly: `hsl(${(hue + 32) % 360}, 62%, 78%)`,
+          dark: `hsl(${hue}, ${sat}%, ${Math.max(22, light - 24)}%)`,
+          eye: "#1e1b4b",
+          cheek: `hsl(${cheekHue}, 92%, 60%)`,
+          tongue: `hsl(${(hue + 180) % 360}, 92%, 58%)`,
+          glow: `hsl(${hue}, 100%, 66%)`,
+        };
+      }
 
       let selectedColor = "pastel_green";
       let selectedBg = "abyss";
@@ -599,7 +608,7 @@ SCRIPT_BLOCK = dedent(
       function spawnBot(index) {
         const a = Math.random() * Math.PI * 2;
         const d = 240 + Math.random() * (WORLD_R - 340);
-        const pal = BOT_COLORS[index % BOT_COLORS.length];
+        const pal = randomAssortedPalette();
         const name = BOT_NAMES[index % BOT_NAMES.length];
         const sc = 8 + Math.floor(Math.random() * 18);
         return makeSnake(Math.cos(a) * d, Math.sin(a) * d, Math.random() * Math.PI * 2, sc, pal, name, false);
@@ -982,7 +991,6 @@ SCRIPT_BLOCK = dedent(
         const total = s.segs.length;
         const stride = total > 140 ? 2 : 1;
 
-        // Aura brilhante psicodélica atrás do corpo
         if ((isAcid || isNeon || s.boost) && total > 2) {
           targetCtx.save();
           targetCtx.globalAlpha = s.boost ? 0.34 : (isAcid ? 0.24 : 0.16);
@@ -1114,7 +1122,6 @@ SCRIPT_BLOCK = dedent(
         ctx.fillStyle = theme.bg;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // Pulsação psicodélica suave de fundo
         if (isAcid || isNeon) {
           const pulseAlpha = 0.08 + Math.sin(tickCount * 0.06) * 0.04;
           ctx.fillStyle = isAcid ? `hsla(${psyHue(0)}, 100%, 55%, ${pulseAlpha})` : `hsla(${psyHue(200)}, 90%, 55%, ${pulseAlpha * 0.7})`;
