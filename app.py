@@ -183,11 +183,13 @@ STYLE_BLOCK = dedent(
         white-space: nowrap;
       }
       .yt-mini {
-        width: 1px;
-        height: 1px;
-        opacity: 0.01;
+        width: 120px;
+        height: 68px;
+        opacity: 0.005;
         pointer-events: none;
         position: absolute;
+        bottom: 0;
+        left: 0;
         border: none;
       }
       .kill-popup {
@@ -457,8 +459,8 @@ BODY_BLOCK = dedent(
         <iframe
           id="ytMusicFrame"
           class="yt-mini"
-          src="https://www.youtube.com/embed/QlFyRBqtLmQ?enablejsapi=1&playsinline=1&loop=1&playlist=QlFyRBqtLmQ"
-          allow="autoplay; encrypted-media"
+          src=""
+          allow="autoplay; encrypted-media; accelerometer; clipboard-write; gyroscope; picture-in-picture"
           playsinline
           referrerpolicy="strict-origin-when-cross-origin"
         ></iframe>
@@ -618,11 +620,17 @@ SCRIPT_BLOCK = dedent(
 
       let musicDisabled = false;
       let musicPlaying = false;
-      let matchMusicRetryTimer = null;
-      const YT_URL = "https://www.youtube.com/embed/QlFyRBqtLmQ?enablejsapi=1&playsinline=1&loop=1&playlist=QlFyRBqtLmQ";
+      let matchMusicTimers = [];
+      const YT_AUTOPLAY_URL = "https://www.youtube.com/embed/QlFyRBqtLmQ?autoplay=1&enablejsapi=1&playsinline=1&loop=1&playlist=QlFyRBqtLmQ";
 
       if (AUDIO_MP3_URL) {
         directAudio.src = AUDIO_MP3_URL;
+      }
+
+      function clearMatchMusicTimers() {
+        while (matchMusicTimers.length) {
+          clearTimeout(matchMusicTimers.pop());
+        }
       }
 
       function sendYtCommand(func) {
@@ -633,58 +641,91 @@ SCRIPT_BLOCK = dedent(
         );
       }
 
+      function syncMusicButtonLabel() {
+        musicToggleBtn.textContent = musicPlaying ? "🔊 Need Me: Pausar" : "🎵 Need Me: Tocar";
+      }
+
       function applyMusicDisabled(disabled) {
         musicDisabled = disabled;
         menuMusicMode.value = disabled ? "disabled" : "enabled";
         musicBar.classList.toggle("disabled-mode", disabled);
         if (disabled) {
           musicPlaying = false;
-          if (matchMusicRetryTimer) clearTimeout(matchMusicRetryTimer);
+          clearMatchMusicTimers();
           directAudio.pause();
           sendYtCommand("pauseVideo");
-          ytMusicFrame.src = "about:blank";
-          musicToggleBtn.textContent = "🎵 Need Me: Tocar";
-        } else if (!AUDIO_MP3_URL && (!ytMusicFrame.src || ytMusicFrame.src === "about:blank")) {
-          ytMusicFrame.src = YT_URL;
+          ytMusicFrame.src = "";
+          syncMusicButtonLabel();
         }
       }
 
-      function setMusicState(play) {
+      function triggerMatchMusicOnStart() {
+        if (musicDisabled || menuMusicMode.value === "disabled") {
+          musicPlaying = false;
+          syncMusicButtonLabel();
+          return;
+        }
+        clearMatchMusicTimers();
+        musicPlaying = true;
+        syncMusicButtonLabel();
+
+        if (AUDIO_MP3_URL) {
+          directAudio.currentTime = 0;
+          directAudio.play().catch(() => {});
+          return;
+        }
+
+        // Recarrega o iframe com autoplay=1 e dispara playVideo em intervalos curtos
+        ytMusicFrame.src = "";
+        const t0 = setTimeout(() => {
+          if (!musicPlaying || musicDisabled) return;
+          ytMusicFrame.src = YT_AUTOPLAY_URL;
+        }, 30);
+        matchMusicTimers.push(t0);
+
+        for (const delay of [350, 850, 1600]) {
+          const timer = setTimeout(() => {
+            if (!musicPlaying || musicDisabled) return;
+            sendYtCommand("unMute");
+            sendYtCommand("setVolume", [100]);
+            sendYtCommand("playVideo");
+          }, delay);
+          matchMusicTimers.push(timer);
+        }
+      }
+
+      function toggleMusicManual() {
         if (musicDisabled || menuMusicMode.value === "disabled") return;
-        musicPlaying = play;
-        if (play) {
-          if (!AUDIO_MP3_URL && (!ytMusicFrame.src || ytMusicFrame.src === "about:blank")) {
-            ytMusicFrame.src = YT_URL;
-          }
-          if (AUDIO_MP3_URL) {
-            directAudio.play().catch(() => {});
-          }
-          sendYtCommand("playVideo");
-          if (matchMusicRetryTimer) clearTimeout(matchMusicRetryTimer);
-          matchMusicRetryTimer = setTimeout(() => {
-            if (musicPlaying && !musicDisabled) {
-              sendYtCommand("playVideo");
-            }
-          }, 450);
-        } else {
-          if (matchMusicRetryTimer) clearTimeout(matchMusicRetryTimer);
+        if (musicPlaying) {
+          musicPlaying = false;
+          clearMatchMusicTimers();
           directAudio.pause();
           sendYtCommand("pauseVideo");
+          syncMusicButtonLabel();
+        } else {
+          musicPlaying = true;
+          syncMusicButtonLabel();
+          if (AUDIO_MP3_URL) {
+            directAudio.play().catch(() => {});
+          } else {
+            if (!ytMusicFrame.src) {
+              ytMusicFrame.src = YT_AUTOPLAY_URL;
+            }
+            sendYtCommand("unMute");
+            sendYtCommand("setVolume", [100]);
+            sendYtCommand("playVideo");
+          }
         }
-        musicToggleBtn.textContent = play ? "🔊 Need Me: Pausar" : "🎵 Need Me: Tocar";
       }
 
       menuMusicMode.addEventListener("change", () => {
         const isDisabled = menuMusicMode.value === "disabled";
         applyMusicDisabled(isDisabled);
-        if (isDisabled) {
-          setMusicState(false);
-        }
       });
 
       musicToggleBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        setMusicState(!musicPlaying);
+        toggleMusicManual();
         focusCanvas();
       });
 
@@ -894,7 +935,7 @@ SCRIPT_BLOCK = dedent(
         const musicEnabledInMenu = menuMusicMode.value !== "disabled";
         applyMusicDisabled(!musicEnabledInMenu);
         if (musicEnabledInMenu) {
-          setMusicState(true);
+          triggerMatchMusicOnStart();
         }
 
         const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.neon_green;
