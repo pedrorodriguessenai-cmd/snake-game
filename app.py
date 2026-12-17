@@ -183,14 +183,14 @@ STYLE_BLOCK = dedent(
         white-space: nowrap;
       }
       .yt-mini {
-        width: 120px;
-        height: 68px;
-        opacity: 0.005;
-        pointer-events: none;
+        width: 160px;
+        height: 90px;
+        opacity: 0.01;
         position: absolute;
-        bottom: 0;
-        left: 0;
+        bottom: 4px;
+        left: 4px;
         border: none;
+        z-index: 1;
       }
       .kill-popup {
         position: absolute;
@@ -459,7 +459,7 @@ BODY_BLOCK = dedent(
         <iframe
           id="ytMusicFrame"
           class="yt-mini"
-          src=""
+          src="https://www.youtube.com/embed/QlFyRBqtLmQ?enablejsapi=1&playsinline=1&loop=1&playlist=QlFyRBqtLmQ"
           allow="autoplay; encrypted-media; accelerometer; clipboard-write; gyroscope; picture-in-picture"
           playsinline
           referrerpolicy="strict-origin-when-cross-origin"
@@ -568,6 +568,7 @@ SCRIPT_BLOCK = dedent(
     <script>
     (() => {
       const INITIAL_MOBILE_CONTROLS = "__INITIAL_MOBILE_CONTROLS__";
+      // Coloque aqui a URL direta de um arquivo .mp3 / .ogg para tocar a música no <audio>
       const AUDIO_MP3_URL = "";
 
       const gameBox = document.getElementById("gameBox");
@@ -614,23 +615,22 @@ SCRIPT_BLOCK = dedent(
       const BOT_COUNT = 14;
       const MIN_SCORE_FOR_NITRO = 4;
       const BASE_SEGS = 18;
-      const STORAGE_KEY = "guerrilha_mufasa_final_v17_hi";
+      const STORAGE_KEY = "guerrilha_mufasa_final_v18_hi";
       let highScore = Number(localStorage.getItem(STORAGE_KEY) || 0);
       hiEl.textContent = String(highScore);
 
       let musicDisabled = false;
       let musicPlaying = false;
-      let matchMusicTimers = [];
-      const YT_AUTOPLAY_URL = "https://www.youtube.com/embed/QlFyRBqtLmQ?autoplay=1&enablejsapi=1&playsinline=1&loop=1&playlist=QlFyRBqtLmQ";
+      let beatTimer = null;
+      let audioCtx = null;
+      let beatStep = 0;
 
       if (AUDIO_MP3_URL) {
         directAudio.src = AUDIO_MP3_URL;
       }
 
-      function clearMatchMusicTimers() {
-        while (matchMusicTimers.length) {
-          clearTimeout(matchMusicTimers.pop());
-        }
+      function syncMusicButtonLabel() {
+        musicToggleBtn.textContent = musicPlaying ? "🔊 Need Me: Pausar" : "🎵 Need Me: Tocar";
       }
 
       function sendYtCommand(func) {
@@ -641,8 +641,43 @@ SCRIPT_BLOCK = dedent(
         );
       }
 
-      function syncMusicButtonLabel() {
-        musicToggleBtn.textContent = musicPlaying ? "🔊 Need Me: Pausar" : "🎵 Need Me: Tocar";
+      function startSynthLoop() {
+        stopSynthLoop();
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        const notes = [220, 261.63, 293.66, 329.63, 392.0, 329.63, 293.66, 261.63];
+        beatTimer = setInterval(() => {
+          if (!musicPlaying || musicDisabled || AUDIO_MP3_URL || !audioCtx) return;
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume().catch(() => {});
+          }
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(notes[beatStep % notes.length], now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.24);
+          beatStep += 1;
+        }, 260);
+      }
+
+      function stopSynthLoop() {
+        if (beatTimer) {
+          clearInterval(beatTimer);
+          beatTimer = null;
+        }
       }
 
       function applyMusicDisabled(disabled) {
@@ -651,10 +686,9 @@ SCRIPT_BLOCK = dedent(
         musicBar.classList.toggle("disabled-mode", disabled);
         if (disabled) {
           musicPlaying = false;
-          clearMatchMusicTimers();
+          stopSynthLoop();
           directAudio.pause();
           sendYtCommand("pauseVideo");
-          ytMusicFrame.src = "";
           syncMusicButtonLabel();
         }
       }
@@ -665,40 +699,24 @@ SCRIPT_BLOCK = dedent(
           syncMusicButtonLabel();
           return;
         }
-        clearMatchMusicTimers();
         musicPlaying = true;
         syncMusicButtonLabel();
 
         if (AUDIO_MP3_URL) {
           directAudio.currentTime = 0;
           directAudio.play().catch(() => {});
-          return;
+        } else {
+          startSynthLoop();
         }
-
-        // Recarrega o iframe com autoplay=1 e dispara playVideo em intervalos curtos
-        ytMusicFrame.src = "";
-        const t0 = setTimeout(() => {
-          if (!musicPlaying || musicDisabled) return;
-          ytMusicFrame.src = YT_AUTOPLAY_URL;
-        }, 30);
-        matchMusicTimers.push(t0);
-
-        for (const delay of [350, 850, 1600]) {
-          const timer = setTimeout(() => {
-            if (!musicPlaying || musicDisabled) return;
-            sendYtCommand("unMute");
-            sendYtCommand("setVolume", [100]);
-            sendYtCommand("playVideo");
-          }, delay);
-          matchMusicTimers.push(timer);
-        }
+        sendYtCommand("unMute");
+        sendYtCommand("playVideo");
       }
 
       function toggleMusicManual() {
         if (musicDisabled || menuMusicMode.value === "disabled") return;
         if (musicPlaying) {
           musicPlaying = false;
-          clearMatchMusicTimers();
+          stopSynthLoop();
           directAudio.pause();
           sendYtCommand("pauseVideo");
           syncMusicButtonLabel();
@@ -708,19 +726,15 @@ SCRIPT_BLOCK = dedent(
           if (AUDIO_MP3_URL) {
             directAudio.play().catch(() => {});
           } else {
-            if (!ytMusicFrame.src) {
-              ytMusicFrame.src = YT_AUTOPLAY_URL;
-            }
-            sendYtCommand("unMute");
-            sendYtCommand("setVolume", [100]);
-            sendYtCommand("playVideo");
+            startSynthLoop();
           }
+          sendYtCommand("unMute");
+          sendYtCommand("playVideo");
         }
       }
 
       menuMusicMode.addEventListener("change", () => {
-        const isDisabled = menuMusicMode.value === "disabled";
-        applyMusicDisabled(isDisabled);
+        applyMusicDisabled(menuMusicMode.value === "disabled");
       });
 
       musicToggleBtn.addEventListener("click", (e) => {
@@ -1178,399 +1192,4 @@ SCRIPT_BLOCK = dedent(
 
         s.segs.unshift({ x: nx, y: ny });
 
-        const desiredSegs = Math.max(10, Math.floor(BASE_SEGS + s.score * 0.85));
-        while (s.segs.length > desiredSegs) s.segs.pop();
-
-        s.radius = Math.min(18, 10.5 + Math.min(s.score, 120) * 0.035);
-
-        if (s.boost) emitNitroSparks(s);
-
-        for (let i = foods.length - 1; i >= 0; i--) {
-          const f = foods[i];
-          const dx = nx - f.x;
-          const dy = ny - f.y;
-          const hitR = s.radius + f.r + 3;
-          if (dx * dx + dy * dy < hitR * hitR) {
-            s.score += f.value;
-            foods.splice(i, 1);
-          }
-        }
-      }
-
-      function checkCollisions() {
-        const all = [player, ...bots];
-        const pHead = player.segs[0];
-
-        if (Math.hypot(pHead.x, pHead.y) > WORLD_R) {
-          endGame();
-          return;
-        }
-
-        for (const b of bots) {
-          const maxHitDist = player.radius + b.radius - 3;
-          const maxSq = maxHitDist * maxHitDist;
-          for (let i = 2; i < b.segs.length; i += 2) {
-            const seg = b.segs[i];
-            const dx = pHead.x - seg.x;
-            const dy = pHead.y - seg.y;
-            if (dx * dx + dy * dy < maxSq) {
-              endGame();
-              return;
-            }
-          }
-        }
-
-        for (let bi = bots.length - 1; bi >= 0; bi--) {
-          const b = bots[bi];
-          const bh = b.segs[0];
-          let dead = Math.hypot(bh.x, bh.y) > WORLD_R;
-          let killedByPlayer = false;
-
-          if (!dead) {
-            const maxHitDist = b.radius + player.radius - 3;
-            const maxSq = maxHitDist * maxHitDist;
-            for (let i = 2; i < player.segs.length; i += 2) {
-              const seg = player.segs[i];
-              const dx = bh.x - seg.x;
-              const dy = bh.y - seg.y;
-              if (dx * dx + dy * dy < maxSq) {
-                dead = true;
-                killedByPlayer = true;
-                break;
-              }
-            }
-          }
-          if (!dead) {
-            for (const other of all) {
-              if (other === b || other === player) continue;
-              const maxHitDist = b.radius + other.radius - 3;
-              const maxSq = maxHitDist * maxHitDist;
-              for (let i = 2; i < other.segs.length; i += 3) {
-                const seg = other.segs[i];
-                const dx = bh.x - seg.x;
-                const dy = bh.y - seg.y;
-                if (dx * dx + dy * dy < maxSq) {
-                  dead = true;
-                  break;
-                }
-              }
-              if (dead) break;
-            }
-          }
-
-          if (dead) {
-            dropFoodFromSnake(b);
-            if (killedByPlayer) {
-              kills += 1;
-              player.score += 12;
-              triggerAbatePopup();
-            }
-            bots.splice(bi, 1);
-            bots.push(spawnBot(Math.floor(Math.random() * 100)));
-          }
-        }
-      }
-
-      function endGame() {
-        gameOver = true;
-        mobileNitroHeld = false;
-        mouseDownBoost = false;
-        abatePopupEl.classList.remove("show");
-        dropFoodFromSnake(player);
-        const finalScore = Math.floor(player.score);
-        if (finalScore > highScore) {
-          highScore = finalScore;
-          localStorage.setItem(STORAGE_KEY, String(highScore));
-        }
-        hiEl.textContent = String(highScore);
-        finalLenEl.textContent = String(finalScore);
-        finalKillsEl.textContent = String(kills);
-        finalHiEl.textContent = String(highScore);
-        nitroEl.textContent = "";
-        overOverlay.classList.add("show");
-      }
-
-      function updateSparks() {
-        for (let i = sparks.length - 1; i >= 0; i--) {
-          const sp = sparks[i];
-          sp.x += sp.vx;
-          sp.y += sp.vy;
-          sp.life -= 0.055;
-          if (sp.life <= 0) sparks.splice(i, 1);
-        }
-      }
-
-      function renderSnakeToContext(targetCtx, s, showNickAboveHead) {
-        if (!s || !s.segs.length) return;
-        targetCtx.save();
-        targetCtx.lineCap = "round";
-        targetCtx.lineJoin = "round";
-
-        const isAcid = psyMode === "psy_acid";
-        const isNeon = psyMode === "psy_neon";
-        const total = s.segs.length;
-        const stride = total > 140 ? 2 : 1;
-
-        if ((isAcid || isNeon || s.boost) && total > 2) {
-          targetCtx.save();
-          targetCtx.globalAlpha = s.boost ? 0.36 : (isAcid ? 0.25 : 0.18);
-          targetCtx.strokeStyle = isAcid ? psyColor((s.hueOffset || 0) + 60, 100, 62) : s.pal.glow;
-          targetCtx.lineWidth = s.radius * (s.boost ? 2.9 : 2.5);
-          targetCtx.beginPath();
-          targetCtx.moveTo(s.segs[0].x, s.segs[0].y);
-          for (let i = 2; i < total; i += Math.max(2, stride * 2)) {
-            targetCtx.lineTo(s.segs[i].x, s.segs[i].y);
-          }
-          targetCtx.stroke();
-          targetCtx.restore();
-        }
-
-        for (let i = total - 1; i >= stride; i -= stride) {
-          const p1 = s.segs[i];
-          const p2 = s.segs[Math.max(0, i - stride)];
-          const neckFactor = i < 4 ? 0.9 - i * 0.03 : 0.8;
-          const taper = i < 4 ? neckFactor : Math.max(0.32, neckFactor * (1 - ((i - 3) / Math.max(1, total - 3)) * 0.58));
-          const w = s.radius * 2 * taper;
-
-          let bodyCol = s.boost ? s.pal.light : s.pal.main;
-          if (isAcid) {
-            bodyCol = psyColor((s.hueOffset || 0) + i * 11, 98, s.boost ? 70 : 60);
-          } else if (isNeon && s.boost) {
-            bodyCol = psyColor(i * 15, 100, 68);
-          }
-
-          targetCtx.strokeStyle = bodyCol;
-          targetCtx.lineWidth = w;
-          targetCtx.beginPath();
-          targetCtx.moveTo(p1.x, p1.y);
-          targetCtx.lineTo(p2.x, p2.y);
-          targetCtx.stroke();
-
-          if (w > 6) {
-            targetCtx.strokeStyle = isAcid ? psyColor((s.hueOffset || 0) + i * 11 + 120, 100, 76) : (s.boost ? "#fef9c3" : s.pal.belly);
-            targetCtx.globalAlpha = s.boost ? 0.9 : 0.72;
-            targetCtx.lineWidth = w * 0.34;
-            targetCtx.beginPath();
-            targetCtx.moveTo(p1.x, p1.y);
-            targetCtx.lineTo(p2.x, p2.y);
-            targetCtx.stroke();
-            targetCtx.globalAlpha = 1;
-          }
-        }
-
-        const tail = s.segs[total - 1];
-        targetCtx.fillStyle = isAcid ? psyColor((s.hueOffset || 0) + total * 11, 98, 60) : s.pal.main;
-        targetCtx.beginPath();
-        targetCtx.arc(tail.x, tail.y, s.radius * 0.32, 0, Math.PI * 2);
-        targetCtx.fill();
-
-        const h = s.segs[0];
-        const pulse = (s.boost || isAcid) ? 1 + Math.sin(tickCount * 0.45) * 0.08 : 1;
-        const hr = s.radius * 1.18 * pulse;
-
-        targetCtx.save();
-        targetCtx.translate(h.x, h.y);
-        targetCtx.rotate(s.angle);
-
-        if (s.boost || isNeon || isAcid) {
-          targetCtx.strokeStyle = isAcid ? psyColor(0, 100, 70) : "#fde047";
-          targetCtx.globalAlpha = s.boost ? 0.75 : 0.42;
-          targetCtx.lineWidth = 3;
-          targetCtx.beginPath();
-          targetCtx.arc(0, 0, hr * 1.32, 0, Math.PI * 2);
-          targetCtx.stroke();
-          targetCtx.globalAlpha = 1;
-        }
-
-        const tongueWave = Math.sin(tickCount * 0.16);
-        if (tongueWave > -0.25) {
-          const ext = hr * (0.95 + Math.max(0, tongueWave) * 0.45);
-          targetCtx.strokeStyle = isAcid ? psyColor(180, 100, 62) : s.pal.tongue;
-          targetCtx.lineWidth = Math.max(2.2, hr * 0.14);
-          targetCtx.beginPath();
-          targetCtx.moveTo(hr * 0.85, hr * 0.12);
-          targetCtx.lineTo(hr * 0.85 + ext, hr * 0.22);
-          targetCtx.lineTo(hr * 0.85 + ext + 6, hr * 0.1);
-          targetCtx.moveTo(hr * 0.85 + ext, hr * 0.22);
-          targetCtx.lineTo(hr * 0.85 + ext + 6, hr * 0.36);
-          targetCtx.stroke();
-        }
-
-        targetCtx.fillStyle = "#ffffff";
-        for (const side of [-1, 1]) {
-          targetCtx.beginPath();
-          targetCtx.moveTo(hr * 0.78, side * hr * 0.24);
-          targetCtx.lineTo(hr * 0.94, side * hr * 0.18);
-          targetCtx.lineTo(hr * 0.84, side * hr * 0.32);
-          targetCtx.closePath();
-          targetCtx.fill();
-        }
-
-        targetCtx.fillStyle = isAcid ? psyColor(s.hueOffset || 0, 98, 62) : (s.boost ? s.pal.light : s.pal.main);
-        targetCtx.beginPath();
-        targetCtx.ellipse(hr * 0.1, 0, hr * 1.15, hr * 0.96, 0, 0, Math.PI * 2);
-        targetCtx.fill();
-
-        for (const side of [-1, 1]) {
-          const ex = hr * 0.22;
-          const ey = side * hr * 0.42;
-
-          targetCtx.fillStyle = isAcid ? psyColor(90, 100, 62) : s.pal.cheek;
-          targetCtx.beginPath();
-          targetCtx.arc(ex - hr * 0.08, ey + side * hr * 0.22, hr * 0.24, 0, Math.PI * 2);
-          targetCtx.fill();
-
-          targetCtx.fillStyle = s.pal.eye;
-          targetCtx.beginPath();
-          targetCtx.arc(ex + hr * 0.14, ey, hr * 0.24, 0, Math.PI * 2);
-          targetCtx.fill();
-        }
-
-        targetCtx.restore();
-
-        if (showNickAboveHead && s.name) {
-          targetCtx.save();
-          targetCtx.font = "800 12px 'Segoe UI', Roboto, Arial, sans-serif";
-          targetCtx.textAlign = "center";
-          targetCtx.textBaseline = "bottom";
-          const labelY = h.y - hr - 8;
-          targetCtx.lineWidth = 3.5;
-          targetCtx.strokeStyle = "rgba(2, 6, 23, 0.85)";
-          targetCtx.strokeText(s.name, h.x, labelY);
-          targetCtx.fillStyle = s.isPlayer ? "#ffffff" : "#e2e8f0";
-          targetCtx.fillText(s.name, h.x, labelY);
-          targetCtx.restore();
-        }
-
-        targetCtx.restore();
-      }
-
-      function drawSnake(s) {
-        renderSnakeToContext(ctx, s, true);
-      }
-
-      function drawWorld() {
-        const theme = BG_THEMES[selectedBg] || BG_THEMES.abyss;
-        const isAcid = psyMode === "psy_acid";
-        const isNeon = psyMode === "psy_neon";
-
-        ctx.fillStyle = theme.bg;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        if (isAcid || isNeon) {
-          const pulseAlpha = 0.08 + Math.sin(tickCount * 0.06) * 0.04;
-          ctx.fillStyle = isAcid ? `hsla(${psyHue(0)}, 100%, 55%, ${pulseAlpha})` : `hsla(${psyHue(200)}, 90%, 55%, ${pulseAlpha * 0.7})`;
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-        }
-
-        ctx.save();
-        ctx.translate(canvas.width / 2 - camX, canvas.height / 2 - camY);
-
-        const step = 60;
-        const startX = Math.floor((camX - canvas.width / 2) / step) * step;
-        const startY = Math.floor((camY - canvas.height / 2) / step) * step;
-        ctx.strokeStyle = isAcid ? `hsla(${psyHue(40)}, 95%, 60%, 0.16)` : theme.grid;
-        ctx.lineWidth = 1;
-        for (let x = startX; x < camX + canvas.width / 2 + step; x += step) {
-          ctx.beginPath(); ctx.moveTo(x, camY - canvas.height / 2); ctx.lineTo(x, camY + canvas.height / 2); ctx.stroke();
-        }
-        for (let y = startY; y < camY + canvas.height / 2 + step; y += step) {
-          ctx.beginPath(); ctx.moveTo(camX - canvas.width / 2, y); ctx.lineTo(camX + canvas.width / 2, y); ctx.stroke();
-        }
-
-        ctx.strokeStyle = isAcid ? psyColor(0, 100, 62) : theme.ring;
-        ctx.lineWidth = 6;
-        ctx.beginPath();
-        ctx.arc(0, 0, WORLD_R, 0, Math.PI * 2);
-        ctx.stroke();
-
-        for (const f of foods) {
-          const glowR = f.r * (1.75 + Math.sin(tickCount * 0.12 + (f.phase || 0)) * 0.35);
-          const col = isAcid ? psyColor((f.phase || 0) * 60, 100, 65) : f.color;
-
-          ctx.globalAlpha = 0.25;
-          ctx.fillStyle = col;
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, glowR, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.globalAlpha = 1;
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        for (const sp of sparks) {
-          ctx.globalAlpha = Math.max(0, sp.life);
-          ctx.fillStyle = sp.color;
-          ctx.beginPath();
-          ctx.arc(sp.x, sp.y, 4.8 * sp.life + 1, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-
-        for (const b of bots) drawSnake(b);
-        if (player && !gameOver) drawSnake(player);
-
-        ctx.restore();
-      }
-
-      function updateHud() {
-        const sc = Math.floor(player.score);
-        lenEl.textContent = String(sc);
-        killEl.textContent = String(kills);
-        nitroEl.innerHTML = player.boost ? '<span class="nitro-tag">⚡ NITRO ATIVO</span>' : "";
-        if (sc > highScore) {
-          highScore = sc;
-          hiEl.textContent = String(highScore);
-        }
-
-        const list = [player, ...bots]
-          .slice()
-          .sort((a, b) => b.score - a.score)
-          .slice(0, 5);
-        boardEl.innerHTML =
-          "<div><b>Ranking</b></div>" +
-          list
-            .map((s, i) => `<div>${i + 1}. ${s.name}: ${Math.floor(s.score)}</div>`)
-            .join("");
-      }
-
-      function loop() {
-        tickCount += 1;
-        if (!inMenu && !gameOver && player) {
-          updateSnake(player, false);
-          for (const b of bots) updateSnake(b, true);
-          checkCollisions();
-          updateSparks();
-          if (foods.length < 220) spawnRandomFoods(24);
-          camX += (player.segs[0].x - camX) * 0.14;
-          camY += (player.segs[0].y - camY) * 0.14;
-          updateHud();
-        } else if (inMenu) {
-          selectedBg = menuBgTheme.value;
-          psyMode = menuPsyMode.value;
-          if (tickCount % 3 === 0) drawPreviewSnake();
-        }
-        drawWorld();
-        requestAnimationFrame(loop);
-      }
-
-      drawPreviewSnake();
-      requestAnimationFrame(loop);
-    })();
-    </script>
-    </body>
-    """
-).replace("__INITIAL_MOBILE_CONTROLS__", default_mobile_controls)
-
-FULL_HTML = (
-    "<!DOCTYPE html><html lang='pt-BR'><head><meta charset='UTF-8'/>"
-    "<meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover'/>"
-    + STYLE_BLOCK
-    + BODY_BLOCK
-    + SCRIPT_BLOCK
-    + "</html>"
-)
-
-components.html(FULL_HTML, height=iframe_h, scrolling=False)
+        const desiredSegs = Math.max(10, Math.floor(BASE_SEGS + s.score * 0
