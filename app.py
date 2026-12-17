@@ -14,8 +14,10 @@ st.markdown(
         """
         <style>
             .block-container {
-                padding-top: 0.75rem;
-                padding-bottom: 0.75rem;
+                padding-top: 0.35rem;
+                padding-bottom: 0.35rem;
+                padding-left: 0.35rem;
+                padding-right: 0.35rem;
                 max-width: 1120px;
                 margin: 0 auto;
             }
@@ -43,15 +45,19 @@ STYLE_BLOCK = dedent(
         user-select: text;
         -webkit-user-select: text;
       }
-      body {
+      html, body {
         margin: 0;
-        padding: 4px 8px;
+        padding: 0;
+        width: 100%;
         background: transparent;
-        font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        font-family: 'Segoe UI', Roboto, -apple-system, Arial, sans-serif;
+        overflow-x: hidden;
+      }
+      body {
         display: flex;
         flex-direction: column;
         align-items: center;
-        width: 100%;
+        padding: 2px 4px;
       }
       .game-box {
         position: relative;
@@ -65,13 +71,17 @@ STYLE_BLOCK = dedent(
         border: 2px solid #1e293b;
         transition: max-width 0.2s ease, height 0.2s ease;
       }
+      /* Ajuste exato para iPhone 13 e celulares em pé */
       .game-box.screen-mobile-portrait {
-        max-width: 430px;
-        height: 700px;
+        max-width: 100%;
+        width: 100%;
+        height: 600px;
       }
+      /* Ajuste para celular deitado */
       .game-box.screen-mobile-landscape {
-        max-width: 820px;
-        height: 460px;
+        max-width: 100%;
+        width: 100%;
+        height: 340px;
       }
       canvas {
         width: 100%;
@@ -83,17 +93,17 @@ STYLE_BLOCK = dedent(
       }
       .hud {
         position: absolute;
-        top: 12px;
-        left: 14px;
+        top: 10px;
+        left: 10px;
         color: #f8fafc;
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 700;
         background: rgba(15, 23, 42, 0.72);
         backdrop-filter: blur(4px);
-        padding: 8px 12px;
+        padding: 7px 10px;
         border-radius: 10px;
         pointer-events: none;
-        line-height: 1.5;
+        line-height: 1.45;
         border: 1px solid rgba(148, 163, 184, 0.2);
         z-index: 5;
       }
@@ -103,17 +113,17 @@ STYLE_BLOCK = dedent(
       }
       .leaderboard {
         position: absolute;
-        top: 12px;
-        right: 14px;
+        top: 10px;
+        right: 10px;
         color: #e2e8f0;
-        font-size: 12px;
+        font-size: 11px;
         background: rgba(15, 23, 42, 0.72);
         backdrop-filter: blur(4px);
-        padding: 8px 12px;
+        padding: 7px 10px;
         border-radius: 10px;
-        min-width: 132px;
+        min-width: 116px;
         pointer-events: none;
-        line-height: 1.45;
+        line-height: 1.4;
         border: 1px solid rgba(148, 163, 184, 0.2);
         z-index: 5;
       }
@@ -122,19 +132,19 @@ STYLE_BLOCK = dedent(
       }
       .music-bar {
         position: absolute;
-        top: 54px;
+        top: 10px;
         left: 50%;
         transform: translateX(-50%);
         display: flex;
         align-items: center;
         gap: 6px;
-        background: rgba(15, 23, 42, 0.82);
+        background: rgba(15, 23, 42, 0.88);
         backdrop-filter: blur(4px);
-        border: 1px solid rgba(148, 163, 184, 0.28);
+        border: 1px solid rgba(148, 163, 184, 0.32);
         border-radius: 999px;
         padding: 4px 10px;
-        z-index: 15;
-        max-width: calc(100% - 28px);
+        z-index: 16;
+        max-width: calc(100% - 20px);
       }
       .music-bar.disabled-mode {
         display: none;
@@ -143,38 +153,63 @@ STYLE_BLOCK = dedent(
         background: transparent;
         border: none;
         color: #f8fafc;
-        font-size: 11.5px;
+        font-size: 11px;
         font-weight: 700;
         cursor: pointer;
         padding: 2px 4px;
         white-space: nowrap;
       }
       .music-disable-btn {
-        background: rgba(248, 113, 113, 0.18);
-        border: 1px solid rgba(248, 113, 113, 0.45);
+        background: rgba(248, 113, 113, 0.2);
+        border: 1px solid rgba(248, 113, 113, 0.5);
         color: #fca5a5;
-        font-size: 10.5px;
+        font-size: 10px;
         font-weight: 700;
         border-radius: 999px;
         cursor: pointer;
         padding: 2px 7px;
         white-space: nowrap;
       }
-      .yt-mini {
-        width: 1px;
-        height: 1px;
-        opacity: 0.01;
-        pointer-events: none;
+      /* Player compacto visível para o Safari/iPhone 13 liberar o áudio */
+      .yt-drawer {
         position: absolute;
+        top: 48px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 240px;
+        background: rgba(2, 6, 23, 0.94);
+        border: 1px solid #334155;
+        border-radius: 10px;
+        padding: 6px;
+        z-index: 16;
+        display: none;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      }
+      .yt-drawer.open {
+        display: block;
+      }
+      .yt-drawer iframe {
+        width: 100%;
+        height: 128px;
+        border: none;
+        border-radius: 6px;
+        display: block;
+      }
+      .yt-drawer-hint {
+        color: #cbd5e1;
+        font-size: 10px;
+        text-align: center;
+        margin-top: 4px;
+        line-height: 1.25;
       }
       .kill-popup {
         position: absolute;
-        top: 96px;
+        top: 108px;
         left: 50%;
         transform: translateX(-50%) translateY(6px);
         background: rgba(22, 163, 74, 0.92);
         color: #ffffff;
-        font-size: 16px;
+        font-size: 15px;
         font-weight: 900;
         letter-spacing: 0.5px;
         padding: 6px 16px;
@@ -193,7 +228,7 @@ STYLE_BLOCK = dedent(
       .overlay {
         position: absolute;
         inset: 0;
-        background: rgba(2, 6, 23, 0.82);
+        background: rgba(2, 6, 23, 0.84);
         backdrop-filter: blur(4px);
         display: flex;
         align-items: center;
@@ -201,7 +236,7 @@ STYLE_BLOCK = dedent(
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.22s ease;
-        padding: 12px;
+        padding: 10px;
         z-index: 20;
       }
       .overlay.show {
@@ -211,21 +246,22 @@ STYLE_BLOCK = dedent(
       .modal {
         background: #0f172a;
         color: #f8fafc;
-        padding: 14px 18px;
+        padding: 14px 16px;
         border-radius: 16px;
         text-align: center;
         width: 100%;
-        max-width: 410px;
-        max-height: 97%;
+        max-width: 400px;
+        max-height: 98%;
         overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
         border: 1px solid #334155;
         box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
       }
       .title-3d {
         margin: 0 0 6px;
-        font-size: 21px;
+        font-size: 20px;
         font-weight: 900;
-        letter-spacing: 0.8px;
+        letter-spacing: 0.6px;
         text-transform: uppercase;
         color: #f8fafc;
         text-shadow:
@@ -248,12 +284,12 @@ STYLE_BLOCK = dedent(
         background: rgba(2, 6, 23, 0.65);
         border: 1px solid #1e293b;
         border-radius: 12px;
-        padding: 5px;
+        padding: 4px;
         margin-bottom: 8px;
       }
       #snakePreviewCanvas {
-        width: 190px;
-        height: 76px;
+        width: 184px;
+        height: 70px;
         display: block;
         cursor: default;
       }
@@ -270,12 +306,12 @@ STYLE_BLOCK = dedent(
       }
       .menu-group input[type="text"] {
         width: 100%;
-        padding: 7px 11px;
+        padding: 8px 11px;
         border-radius: 10px;
         border: 1px solid #475569;
         background: #1e293b;
         color: #f8fafc;
-        font-size: 13px;
+        font-size: 15px;
         font-weight: 600;
         outline: none;
       }
@@ -292,25 +328,20 @@ STYLE_BLOCK = dedent(
         border-radius: 10px;
         border: 2px solid rgba(255, 255, 255, 0.22);
         cursor: pointer;
-        transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
         padding: 0;
-      }
-      .swatch-btn:hover {
-        transform: scale(1.07);
       }
       .swatch-btn.active {
         border-color: #ffffff;
         box-shadow: 0 0 0 2px #38bdf8, 0 0 14px rgba(56, 189, 248, 0.75);
-        transform: scale(1.08);
       }
       .menu-group select {
         width: 100%;
-        padding: 7px 11px;
+        padding: 8px 10px;
         border-radius: 10px;
         border: 1px solid #475569;
         background: #1e293b;
         color: #f8fafc;
-        font-size: 13px;
+        font-size: 13.5px;
         font-weight: 600;
         cursor: pointer;
         outline: none;
@@ -318,12 +349,12 @@ STYLE_BLOCK = dedent(
       .btn-primary {
         margin-top: 6px;
         width: 100%;
-        padding: 10px 18px;
+        padding: 11px 16px;
         border: none;
         border-radius: 10px;
         background: linear-gradient(135deg, #22c55e, #16a34a);
         color: #052e16;
-        font-size: 15px;
+        font-size: 15.5px;
         font-weight: 800;
         cursor: pointer;
         box-shadow: 0 4px 16px rgba(34, 197, 94, 0.35);
@@ -362,15 +393,15 @@ STYLE_BLOCK = dedent(
       }
       .mobile-nitro-btn {
         position: absolute;
-        left: 20px;
-        bottom: 24px;
-        width: 78px;
-        height: 78px;
+        left: 16px;
+        bottom: 20px;
+        width: 74px;
+        height: 74px;
         border-radius: 50%;
         border: 2px solid #fef08a;
         background: radial-gradient(circle at 35% 30%, #fde047, #f59e0b);
         color: #111827;
-        font-size: 12.5px;
+        font-size: 12px;
         font-weight: 900;
         cursor: pointer;
         box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
@@ -380,17 +411,17 @@ STYLE_BLOCK = dedent(
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        line-height: 1.15;
+        line-height: 1.1;
       }
       .mobile-nitro-btn:active {
         transform: scale(0.94);
       }
       .joy-zone {
         position: absolute;
-        right: 18px;
-        bottom: 18px;
-        width: 112px;
-        height: 112px;
+        right: 14px;
+        bottom: 14px;
+        width: 106px;
+        height: 106px;
         border-radius: 50%;
         background: rgba(15, 23, 42, 0.58);
         border: 2px solid rgba(226, 232, 240, 0.35);
@@ -400,12 +431,12 @@ STYLE_BLOCK = dedent(
       }
       .joy-knob {
         position: absolute;
-        width: 44px;
-        height: 44px;
+        width: 42px;
+        height: 42px;
         left: 50%;
         top: 50%;
-        margin-left: -22px;
-        margin-top: -22px;
+        margin-left: -21px;
+        margin-top: -21px;
         border-radius: 50%;
         background: radial-gradient(circle at 35% 30%, #ffffff, #38bdf8);
         border: 2px solid #e0f2fe;
@@ -414,32 +445,24 @@ STYLE_BLOCK = dedent(
         transform: translate(0px, 0px);
       }
       .hint {
-        margin-top: 8px;
-        font-size: 12.5px;
+        margin-top: 6px;
+        font-size: 11.5px;
         color: #94a3b8;
         text-align: center;
+        padding: 0 6px;
       }
 
       @media (max-width: 640px) {
-        .game-box {
-          height: 540px;
-          border-radius: 12px;
-        }
-        .hud {
-          font-size: 11.5px;
-          padding: 6px 10px;
-          top: 10px;
-          left: 10px;
-        }
-        .leaderboard {
-          font-size: 11px;
-          padding: 6px 10px;
-          min-width: 114px;
-          top: 10px;
-          right: 10px;
-        }
         .music-bar {
-          top: 66px;
+          top: auto;
+          bottom: 108px;
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        .yt-drawer {
+          top: auto;
+          bottom: 144px;
+          width: 224px;
         }
       }
     </style>
@@ -457,17 +480,23 @@ BODY_BLOCK = dedent(
           Recorde: <span id="hiVal">0</span><br>
           <span id="nitroStatus"></span>
         </div>
+
         <div class="music-bar" id="musicBar">
-          <button type="button" class="music-btn" id="musicToggleBtn">🎵 Need Me: Tocar</button>
-          <button type="button" class="music-disable-btn" id="musicDisableBtn" title="Desabilitar música">✕ Desabilitar</button>
+          <button type="button" class="music-btn" id="musicToggleBtn">🎵 Need Me: Abrir/Tocar</button>
+          <button type="button" class="music-disable-btn" id="musicDisableBtn" title="Desabilitar música">✕ Off</button>
         </div>
-        <iframe
-          id="ytMusicFrame"
-          class="yt-mini"
-          src="https://www.youtube.com/embed/QlFyRBqtLmQ?enablejsapi=1&loop=1&playlist=QlFyRBqtLmQ"
-          allow="autoplay; encrypted-media"
-          referrerpolicy="strict-origin-when-cross-origin"
-        ></iframe>
+
+        <div class="yt-drawer" id="ytDrawer">
+          <iframe
+            id="ytMusicFrame"
+            src="https://www.youtube.com/embed/QlFyRBqtLmQ?enablejsapi=1&playsinline=1&loop=1&playlist=QlFyRBqtLmQ"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            playsinline
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+          <div class="yt-drawer-hint">No iPhone, dê Play no vídeo acima para liberar o som</div>
+        </div>
+
         <div class="leaderboard" id="board"></div>
         <div class="kill-popup" id="abatePopup">+1 abate</div>
 
@@ -487,7 +516,7 @@ BODY_BLOCK = dedent(
             <p class="menu-sub">Escolha seu nick, a cor da cobra e configure a partida</p>
 
             <div class="preview-box">
-              <canvas id="snakePreviewCanvas" width="190" height="76"></canvas>
+              <canvas id="snakePreviewCanvas" width="184" height="70"></canvas>
             </div>
 
             <div class="menu-group">
@@ -517,8 +546,8 @@ BODY_BLOCK = dedent(
               <label for="menuScreenMode">📐 Formato da Tela (PC ou Celular)</label>
               <select id="menuScreenMode">
                 <option value="pc">PC — Tela Widescreen Completa</option>
-                <option value="mobile_portrait">Celular — Tela Vertical (Retrato)</option>
-                <option value="mobile_landscape">Celular — Tela Horizontal (Paisagem)</option>
+                <option value="mobile_portrait">Celular — Tela Vertical (iPhone 13)</option>
+                <option value="mobile_landscape">Celular — Tela Horizontal</option>
               </select>
             </div>
 
@@ -542,9 +571,9 @@ BODY_BLOCK = dedent(
             </div>
 
             <div class="menu-group">
-              <label for="menuMusicMode">🎵 Música do Jogo (Need Me — xaviersobased)</label>
+              <label for="menuMusicMode">🎵 Música (Need Me — xaviersobased)</label>
               <select id="menuMusicMode">
-                <option value="enabled">Habilitada (Toca durante a partida)</option>
+                <option value="enabled">Habilitada (Abrir miniplayer)</option>
                 <option value="disabled">Desabilitada (Sem música)</option>
               </select>
             </div>
@@ -552,7 +581,7 @@ BODY_BLOCK = dedent(
             <div class="menu-group">
               <label for="menuMobileMode">📱 Controles na Tela (Celular)</label>
               <select id="menuMobileMode">
-                <option value="off">Desligado (Teclado + Clique do Mouse)</option>
+                <option value="off">Desligado (Teclado + Mouse)</option>
                 <option value="on">Ligado (Nitro à Esquerda + Joystick à Direita)</option>
               </select>
             </div>
@@ -574,7 +603,7 @@ BODY_BLOCK = dedent(
       </div>
 
       <div class="hint">
-        PC: <b>A/D</b> ou <b>←/→</b> viram, <b>W/↑/Espaço</b> ou <b>Clique do Mouse</b> ativam o <b>Nitro</b>. Celular: escolha o formato da tela e ative os controles na tela se quiser.
+        iPhone 13: o modo vertical já ajusta a tela automaticamente. Para som no iOS, toque em <b>Abrir/Tocar</b> e aperte <b>Play</b> no miniplayer.
       </div>
     """
 )
@@ -596,6 +625,7 @@ SCRIPT_BLOCK = dedent(
       const boardEl = document.getElementById("board");
       const abatePopupEl = document.getElementById("abatePopup");
       const musicBar = document.getElementById("musicBar");
+      const ytDrawer = document.getElementById("ytDrawer");
       const musicToggleBtn = document.getElementById("musicToggleBtn");
       const musicDisableBtn = document.getElementById("musicDisableBtn");
       const ytMusicFrame = document.getElementById("ytMusicFrame");
@@ -625,39 +655,40 @@ SCRIPT_BLOCK = dedent(
       const BOT_COUNT = 14;
       const MIN_SCORE_FOR_NITRO = 4;
       const BASE_SEGS = 18;
-      const STORAGE_KEY = "guerrilha_mufasa_final_v13_hi";
+      const STORAGE_KEY = "guerrilha_mufasa_final_v14_hi";
       let highScore = Number(localStorage.getItem(STORAGE_KEY) || 0);
       hiEl.textContent = String(highScore);
 
-      let musicDisabled = false;
-      let musicPlaying = false;
-
-      function sendYtCommand(func) {
-        if (!ytMusicFrame || !ytMusicFrame.contentWindow) return;
-        ytMusicFrame.contentWindow.postMessage(
-          JSON.stringify({ event: "command", func, args: [] }),
-          "*"
-        );
+      // Detecta iPhone/celular automaticamente ao abrir
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const isMobileDevice = isIOS || /Android/i.test(navigator.userAgent) || window.innerWidth <= 640;
+      if (isMobileDevice) {
+        menuScreenMode.value = window.innerWidth > window.innerHeight ? "mobile_landscape" : "mobile_portrait";
+        menuMobileMode.value = "on";
       }
+
+      let musicDisabled = false;
+      let ytDrawerOpen = false;
+      const YT_URL = "https://www.youtube.com/embed/QlFyRBqtLmQ?enablejsapi=1&playsinline=1&loop=1&playlist=QlFyRBqtLmQ";
 
       function applyMusicDisabled(disabled) {
         musicDisabled = disabled;
         menuMusicMode.value = disabled ? "disabled" : "enabled";
         musicBar.classList.toggle("disabled-mode", disabled);
         if (disabled) {
-          musicPlaying = false;
-          sendYtCommand("pauseVideo");
+          ytDrawerOpen = false;
+          ytDrawer.classList.remove("open");
           ytMusicFrame.src = "about:blank";
         } else if (!ytMusicFrame.src || ytMusicFrame.src === "about:blank") {
-          ytMusicFrame.src = "https://www.youtube.com/embed/QlFyRBqtLmQ?enablejsapi=1&loop=1&playlist=QlFyRBqtLmQ";
+          ytMusicFrame.src = YT_URL;
         }
       }
 
-      function setMusicState(play) {
+      function toggleYtDrawer() {
         if (musicDisabled) return;
-        musicPlaying = play;
-        sendYtCommand(play ? "playVideo" : "pauseVideo");
-        musicToggleBtn.textContent = play ? "🔊 Need Me: Pausar" : "🎵 Need Me: Tocar";
+        ytDrawerOpen = !ytDrawerOpen;
+        ytDrawer.classList.toggle("open", ytDrawerOpen);
+        musicToggleBtn.textContent = ytDrawerOpen ? "🎵 Need Me: Esconder" : "🎵 Need Me: Abrir/Tocar";
       }
 
       menuMusicMode.addEventListener("change", () => {
@@ -666,8 +697,7 @@ SCRIPT_BLOCK = dedent(
 
       musicToggleBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        setMusicState(!musicPlaying);
-        focusCanvas();
+        toggleYtDrawer();
       });
 
       musicDisableBtn.addEventListener("click", (e) => {
@@ -723,7 +753,7 @@ SCRIPT_BLOCK = dedent(
       let selectedColor = "neon_green";
       let selectedBg = "abyss";
       let psyMode = "psy_neon";
-      let mobileControlsEnabled = false;
+      let mobileControlsEnabled = menuMobileMode.value === "on";
       let abatePopupTimer = null;
 
       let player = null;
@@ -748,7 +778,20 @@ SCRIPT_BLOCK = dedent(
       let mobileNitroHeld = false;
 
       function syncStreamlitFrameHeight(mode) {
-        const targetH = mode === "mobile_portrait" ? 765 : mode === "mobile_landscape" ? 535 : 675;
+        let vh = 640;
+        try {
+          if (window.parent && window.parent.innerHeight) vh = window.parent.innerHeight;
+        } catch (_) {}
+
+        let boxH = 600;
+        if (mode === "mobile_portrait") {
+          boxH = Math.max(460, Math.min(620, vh - 96));
+        } else if (mode === "mobile_landscape") {
+          boxH = Math.max(260, Math.min(390, vh - 60));
+        }
+        gameBox.style.height = boxH + "px";
+
+        const targetH = boxH + 56;
         try {
           if (window.parent && window.parent.document) {
             const iframes = window.parent.document.querySelectorAll('iframe[title="streamlit.components.v1.html"]');
@@ -772,8 +815,8 @@ SCRIPT_BLOCK = dedent(
         }
         syncStreamlitFrameHeight(mode);
 
-        canvas.width = Math.max(280, gameBox.clientWidth || 780);
-        canvas.height = Math.max(240, gameBox.clientHeight || 530);
+        canvas.width = Math.max(260, gameBox.clientWidth || 360);
+        canvas.height = Math.max(240, gameBox.clientHeight || 560);
       }
       menuScreenMode.addEventListener("change", () => {
         if (menuScreenMode.value !== "pc" && menuMobileMode.value === "off") {
@@ -782,6 +825,7 @@ SCRIPT_BLOCK = dedent(
         resize();
       });
       window.addEventListener("resize", resize);
+      window.addEventListener("orientationchange", () => setTimeout(resize, 200));
       resize();
 
       function focusCanvas() {
@@ -827,8 +871,8 @@ SCRIPT_BLOCK = dedent(
         const segs = [];
         for (let i = 0; i < 18; i++) {
           const t = i / 17;
-          const x = 145 - i * 6.2;
-          const y = 40 + Math.sin(t * Math.PI * 1.4) * 13;
+          const x = 140 - i * 6;
+          const y = 37 + Math.sin(t * Math.PI * 1.4) * 12;
           segs.push({ x, y });
         }
 
@@ -837,7 +881,7 @@ SCRIPT_BLOCK = dedent(
           pal,
           angle: Math.atan2(segs[0].y - segs[1].y, segs[0].x - segs[1].x),
           segs,
-          radius: 10,
+          radius: 9.5,
           boost: psyMode !== "clean",
         };
         renderSnakeToContext(pCtx, sample, false);
@@ -905,8 +949,10 @@ SCRIPT_BLOCK = dedent(
 
         const wantMusic = menuMusicMode.value !== "disabled";
         applyMusicDisabled(!wantMusic);
-        if (wantMusic) {
-          setMusicState(true);
+        if (wantMusic && !ytDrawerOpen) {
+          ytDrawerOpen = true;
+          ytDrawer.classList.add("open");
+          musicToggleBtn.textContent = "🎵 Need Me: Esconder";
         }
 
         const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.neon_green;
@@ -1537,11 +1583,11 @@ SCRIPT_BLOCK = dedent(
 
 FULL_HTML = (
     "<!DOCTYPE html><html lang='pt-BR'><head><meta charset='UTF-8'/>"
-    "<meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no'/>"
+    "<meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover'/>"
     + STYLE_BLOCK
     + BODY_BLOCK
     + SCRIPT_BLOCK
     + "</html>"
 )
 
-components.html(FULL_HTML, height=675, scrolling=False)
+components.html(FULL_HTML, height=660, scrolling=False)
