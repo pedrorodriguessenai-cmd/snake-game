@@ -106,6 +106,50 @@ STYLE_BLOCK = dedent(
       .leaderboard b {
         color: #38bdf8;
       }
+      .music-bar {
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(15, 23, 42, 0.82);
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(148, 163, 184, 0.28);
+        border-radius: 999px;
+        padding: 4px 10px;
+        z-index: 15;
+      }
+      .music-bar.disabled-mode {
+        display: none;
+      }
+      .music-btn {
+        background: transparent;
+        border: none;
+        color: #f8fafc;
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 2px 4px;
+      }
+      .music-disable-btn {
+        background: rgba(248, 113, 113, 0.18);
+        border: 1px solid rgba(248, 113, 113, 0.45);
+        color: #fca5a5;
+        font-size: 10.5px;
+        font-weight: 700;
+        border-radius: 999px;
+        cursor: pointer;
+        padding: 2px 7px;
+      }
+      .yt-mini {
+        width: 1px;
+        height: 1px;
+        opacity: 0.01;
+        pointer-events: none;
+        position: absolute;
+      }
       .kill-popup {
         position: absolute;
         top: 64px;
@@ -373,6 +417,17 @@ BODY_BLOCK = dedent(
           Recorde: <span id="hiVal">0</span><br>
           <span id="nitroStatus"></span>
         </div>
+        <div class="music-bar" id="musicBar">
+          <button type="button" class="music-btn" id="musicToggleBtn">🎵 Need Me: Tocar</button>
+          <button type="button" class="music-disable-btn" id="musicDisableBtn" title="Desabilitar música">✕ Desabilitar</button>
+        </div>
+        <iframe
+          id="ytMusicFrame"
+          class="yt-mini"
+          src="https://www.youtube.com/embed/QlFyRBqtLmQ?enablejsapi=1&loop=1&playlist=QlFyRBqtLmQ"
+          allow="autoplay; encrypted-media"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
         <div class="leaderboard" id="board"></div>
         <div class="kill-popup" id="abatePopup">+1 abate</div>
 
@@ -438,6 +493,14 @@ BODY_BLOCK = dedent(
             </div>
 
             <div class="menu-group">
+              <label for="menuMusicMode">🎵 Música do Jogo (Need Me — xaviersobased)</label>
+              <select id="menuMusicMode">
+                <option value="enabled">Habilitada (Toca durante a partida)</option>
+                <option value="disabled">Desabilitada (Sem música)</option>
+              </select>
+            </div>
+
+            <div class="menu-group">
               <label for="menuMobileMode">📱 Controles na Tela (Celular)</label>
               <select id="menuMobileMode">
                 <option value="off">Desligado (Teclado + Clique do Mouse)</option>
@@ -482,12 +545,17 @@ SCRIPT_BLOCK = dedent(
       const nitroEl = document.getElementById("nitroStatus");
       const boardEl = document.getElementById("board");
       const abatePopupEl = document.getElementById("abatePopup");
+      const musicBar = document.getElementById("musicBar");
+      const musicToggleBtn = document.getElementById("musicToggleBtn");
+      const musicDisableBtn = document.getElementById("musicDisableBtn");
+      const ytMusicFrame = document.getElementById("ytMusicFrame");
 
       const menuOverlay = document.getElementById("menuOverlay");
       const overOverlay = document.getElementById("overOverlay");
       const menuNick = document.getElementById("menuNick");
       const menuPsyMode = document.getElementById("menuPsyMode");
       const menuBgTheme = document.getElementById("menuBgTheme");
+      const menuMusicMode = document.getElementById("menuMusicMode");
       const menuMobileMode = document.getElementById("menuMobileMode");
       const startBtn = document.getElementById("startBtn");
       const restartBtn = document.getElementById("restartBtn");
@@ -503,11 +571,59 @@ SCRIPT_BLOCK = dedent(
       const mobileNitroBtn = document.getElementById("mobileNitroBtn");
 
       const WORLD_R = 1450;
+      const BOT_COUNT = 14;
       const MIN_SCORE_FOR_NITRO = 4;
       const BASE_SEGS = 18;
-      const STORAGE_KEY = "guerrilha_mufasa_final_v10_hi";
+      const STORAGE_KEY = "guerrilha_mufasa_final_v12_hi";
       let highScore = Number(localStorage.getItem(STORAGE_KEY) || 0);
       hiEl.textContent = String(highScore);
+
+      let musicDisabled = false;
+      let musicPlaying = false;
+
+      function sendYtCommand(func) {
+        if (!ytMusicFrame || !ytMusicFrame.contentWindow) return;
+        ytMusicFrame.contentWindow.postMessage(
+          JSON.stringify({ event: "command", func, args: [] }),
+          "*"
+        );
+      }
+
+      function applyMusicDisabled(disabled) {
+        musicDisabled = disabled;
+        menuMusicMode.value = disabled ? "disabled" : "enabled";
+        musicBar.classList.toggle("disabled-mode", disabled);
+        if (disabled) {
+          musicPlaying = false;
+          sendYtCommand("pauseVideo");
+          ytMusicFrame.src = "about:blank";
+        } else if (!ytMusicFrame.src || ytMusicFrame.src === "about:blank") {
+          ytMusicFrame.src = "https://www.youtube.com/embed/QlFyRBqtLmQ?enablejsapi=1&loop=1&playlist=QlFyRBqtLmQ";
+        }
+      }
+
+      function setMusicState(play) {
+        if (musicDisabled) return;
+        musicPlaying = play;
+        sendYtCommand(play ? "playVideo" : "pauseVideo");
+        musicToggleBtn.textContent = play ? "🔊 Need Me: Pausar" : "🎵 Need Me: Tocar";
+      }
+
+      menuMusicMode.addEventListener("change", () => {
+        applyMusicDisabled(menuMusicMode.value === "disabled");
+      });
+
+      musicToggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setMusicState(!musicPlaying);
+        focusCanvas();
+      });
+
+      musicDisableBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        applyMusicDisabled(true);
+        focusCanvas();
+      });
 
       const PLAYER_PALETTES = {
         neon_green:    { main: "#39ff14", light: "#8aff70", belly: "#e9d5a1", dark: "#169c00", eye: "#171738", cheek: "#ff2a55", tongue: "#ff1e42", glow: "#39ff14" },
@@ -531,7 +647,10 @@ SCRIPT_BLOCK = dedent(
         crimson_void: { bg: "#17070c", grid: "rgba(251, 113, 133, 0.11)", ring: "#fb7185" },
       };
 
-      const BOT_NAMES = ["Viper", "CobraX", "Neon", "Sly", "Nagini", "Zara", "Flash", "Kobra"];
+      const BOT_NAMES = [
+        "Viper", "CobraX", "Neon", "Sly", "Nagini", "Zara", "Flash", "Kobra",
+        "Mamba", "Venom", "Psy", "Rex", "Volt", "Luna"
+      ];
 
       function randomAssortedPalette() {
         const hue = Math.floor(Math.random() * 360);
@@ -665,7 +784,7 @@ SCRIPT_BLOCK = dedent(
       }
 
       function spawnFood(x, y, value, color) {
-        if (foods.length > 420) return;
+        if (foods.length > 460) return;
         foods.push({
           x,
           y,
@@ -689,7 +808,7 @@ SCRIPT_BLOCK = dedent(
         const d = 240 + Math.random() * (WORLD_R - 340);
         const pal = randomAssortedPalette();
         const name = BOT_NAMES[index % BOT_NAMES.length];
-        const sc = 8 + Math.floor(Math.random() * 18);
+        const sc = 8 + Math.floor(Math.random() * 20);
         return makeSnake(Math.cos(a) * d, Math.sin(a) * d, Math.random() * Math.PI * 2, sc, pal, name, false);
       }
 
@@ -702,13 +821,19 @@ SCRIPT_BLOCK = dedent(
         mobileNitroHeld = false;
         abatePopupEl.classList.remove("show");
 
+        const wantMusic = menuMusicMode.value !== "disabled";
+        applyMusicDisabled(!wantMusic);
+        if (wantMusic) {
+          setMusicState(true);
+        }
+
         const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.neon_green;
         player = makeSnake(0, 0, 0, 10, pal, getCleanNick(), true);
         bots = [];
-        for (let i = 0; i < 7; i++) bots.push(spawnBot(i));
+        for (let i = 0; i < BOT_COUNT; i++) bots.push(spawnBot(i));
         foods = [];
         sparks = [];
-        spawnRandomFoods(220);
+        spawnRandomFoods(240);
         kills = 0;
         inMenu = false;
         gameOver = false;
@@ -1307,7 +1432,7 @@ SCRIPT_BLOCK = dedent(
           for (const b of bots) updateSnake(b, true);
           checkCollisions();
           updateSparks();
-          if (foods.length < 200) spawnRandomFoods(20);
+          if (foods.length < 220) spawnRandomFoods(24);
           camX += (player.segs[0].x - camX) * 0.14;
           camY += (player.segs[0].y - camY) * 0.14;
           updateHud();
