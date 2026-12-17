@@ -48,7 +48,7 @@ STYLE_BLOCK = dedent(
         position: relative;
         width: 100%;
         max-width: 780px;
-        height: 520px;
+        height: 530px;
         border-radius: 14px;
         overflow: hidden;
         background: #0b1120;
@@ -68,7 +68,7 @@ STYLE_BLOCK = dedent(
         top: 12px;
         left: 14px;
         color: #f8fafc;
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 700;
         background: rgba(15, 23, 42, 0.72);
         backdrop-filter: blur(4px);
@@ -77,10 +77,11 @@ STYLE_BLOCK = dedent(
         pointer-events: none;
         line-height: 1.5;
         border: 1px solid rgba(148, 163, 184, 0.2);
+        z-index: 5;
       }
       .nitro-tag {
         color: #fde047;
-        text-shadow: 0 0 8px rgba(250, 204, 21, 0.85);
+        text-shadow: 0 0 10px rgba(250, 204, 21, 0.95);
       }
       .leaderboard {
         position: absolute;
@@ -92,10 +93,11 @@ STYLE_BLOCK = dedent(
         backdrop-filter: blur(4px);
         padding: 8px 12px;
         border-radius: 10px;
-        min-width: 145px;
+        min-width: 140px;
         pointer-events: none;
         line-height: 1.5;
         border: 1px solid rgba(148, 163, 184, 0.2);
+        z-index: 5;
       }
       .leaderboard b {
         color: #38bdf8;
@@ -103,7 +105,7 @@ STYLE_BLOCK = dedent(
       .overlay {
         position: absolute;
         inset: 0;
-        background: rgba(2, 6, 23, 0.78);
+        background: rgba(2, 6, 23, 0.82);
         backdrop-filter: blur(4px);
         display: flex;
         align-items: center;
@@ -111,7 +113,8 @@ STYLE_BLOCK = dedent(
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.22s ease;
-        padding: 16px;
+        padding: 14px;
+        z-index: 20;
       }
       .overlay.show {
         opacity: 1;
@@ -120,57 +123,105 @@ STYLE_BLOCK = dedent(
       .modal {
         background: #0f172a;
         color: #f8fafc;
-        padding: 24px 22px;
+        padding: 18px 20px;
         border-radius: 16px;
         text-align: center;
         width: 100%;
-        max-width: 360px;
+        max-width: 395px;
+        max-height: 96%;
+        overflow-y: auto;
         border: 1px solid #334155;
-        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
       }
-      .modal h2 {
-        margin: 0 0 8px;
-        font-size: 23px;
-        font-weight: 800;
-        letter-spacing: 0.4px;
+      .title-3d {
+        margin: 0 0 6px;
+        font-size: 22px;
+        font-weight: 900;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: #f8fafc;
+        text-shadow:
+          0 1px 0 #cbd5e1,
+          0 2px 0 #94a3b8,
+          0 3px 0 #64748b,
+          0 4px 0 #475569,
+          0 5px 0 #334155,
+          0 8px 14px rgba(0, 0, 0, 0.75);
       }
       .menu-sub {
-        margin: 0 0 16px;
-        font-size: 13px;
+        margin: 0 0 10px;
+        font-size: 12.5px;
         color: #94a3b8;
+      }
+      .preview-box {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(2, 6, 23, 0.65);
+        border: 1px solid #1e293b;
+        border-radius: 12px;
+        padding: 6px;
+        margin-bottom: 10px;
+      }
+      #snakePreviewCanvas {
+        width: 190px;
+        height: 82px;
+        display: block;
+        cursor: default;
       }
       .menu-group {
         text-align: left;
-        margin-bottom: 14px;
+        margin-bottom: 10px;
       }
       .menu-group label {
         display: block;
         font-size: 12px;
         font-weight: 700;
         color: #cbd5e1;
-        margin-bottom: 6px;
+        margin-bottom: 5px;
+      }
+      .color-swatches {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+      }
+      .swatch-btn {
+        height: 34px;
+        border-radius: 10px;
+        border: 2px solid rgba(255, 255, 255, 0.18);
+        cursor: pointer;
+        transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+        padding: 0;
+      }
+      .swatch-btn:hover {
+        transform: scale(1.06);
+      }
+      .swatch-btn.active {
+        border-color: #ffffff;
+        box-shadow: 0 0 0 2px #38bdf8, 0 0 12px rgba(56, 189, 248, 0.6);
+        transform: scale(1.08);
       }
       .menu-group select {
         width: 100%;
-        padding: 10px 12px;
+        padding: 8px 12px;
         border-radius: 10px;
         border: 1px solid #475569;
         background: #1e293b;
         color: #f8fafc;
-        font-size: 14px;
+        font-size: 13.5px;
         font-weight: 600;
         cursor: pointer;
         outline: none;
       }
       .btn-primary {
-        margin-top: 8px;
+        margin-top: 6px;
         width: 100%;
-        padding: 12px 18px;
+        padding: 11px 18px;
         border: none;
         border-radius: 10px;
         background: linear-gradient(135deg, #22c55e, #16a34a);
         color: #052e16;
-        font-size: 16px;
+        font-size: 15.5px;
         font-weight: 800;
         cursor: pointer;
         box-shadow: 0 4px 16px rgba(34, 197, 94, 0.35);
@@ -183,7 +234,7 @@ STYLE_BLOCK = dedent(
         border-radius: 10px;
         background: #1e293b;
         color: #e2e8f0;
-        font-size: 14px;
+        font-size: 13.5px;
         font-weight: 700;
         cursor: pointer;
       }
@@ -194,71 +245,72 @@ STYLE_BLOCK = dedent(
         margin: 6px 0;
         font-size: 15px;
       }
-      .mobile-panel {
-        margin-top: 12px;
-        width: 100%;
-        max-width: 780px;
-        display: flex;
-        gap: 18px;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        padding: 6px 12px;
+
+      .in-game-mobile {
+        display: none;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 10;
+      }
+      .in-game-mobile.enabled {
+        display: block;
       }
       .joy-zone {
-        position: relative;
-        width: 126px;
-        height: 126px;
+        position: absolute;
+        left: 20px;
+        bottom: 20px;
+        width: 118px;
+        height: 118px;
         border-radius: 50%;
-        background: rgba(15, 23, 42, 0.85);
-        border: 2px solid #334155;
-        box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
+        background: rgba(15, 23, 42, 0.58);
+        border: 2px solid rgba(226, 232, 240, 0.35);
+        box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.5);
         touch-action: none;
-        flex-shrink: 0;
+        pointer-events: all;
       }
       .joy-knob {
         position: absolute;
-        width: 48px;
-        height: 48px;
+        width: 46px;
+        height: 46px;
         left: 50%;
         top: 50%;
-        margin-left: -24px;
-        margin-top: -24px;
+        margin-left: -23px;
+        margin-top: -23px;
         border-radius: 50%;
-        background: radial-gradient(circle at 35% 30%, #67e8f9, #0284c7);
+        background: radial-gradient(circle at 35% 30%, #ffffff, #38bdf8);
         border: 2px solid #e0f2fe;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
         pointer-events: none;
         transform: translate(0px, 0px);
       }
-      .controls {
+      .mobile-nitro-btn {
+        position: absolute;
+        right: 22px;
+        bottom: 26px;
+        width: 82px;
+        height: 82px;
+        border-radius: 50%;
+        border: 2px solid #fef08a;
+        background: radial-gradient(circle at 35% 30%, #fde047, #f59e0b);
+        color: #111827;
+        font-size: 13px;
+        font-weight: 900;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
+        touch-action: none;
+        pointer-events: all;
         display: flex;
-        gap: 10px;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
-        flex-wrap: wrap;
+        line-height: 1.15;
       }
-      .ctrl-btn {
-        background: #1e293b;
-        color: #f8fafc;
-        border: 1px solid #334155;
-        border-radius: 10px;
-        padding: 10px 16px;
-        font-size: 14px;
-        font-weight: 700;
-        cursor: pointer;
-        touch-action: none;
-      }
-      .ctrl-btn:active {
-        background: #334155;
-      }
-      .ctrl-boost {
-        background: linear-gradient(135deg, #facc15, #f59e0b);
-        color: #111827;
-        border-color: #eab308;
+      .mobile-nitro-btn:active {
+        transform: scale(0.94);
       }
       .hint {
-        margin-top: 6px;
+        margin-top: 8px;
         font-size: 12.5px;
         color: #94a3b8;
         text-align: center;
@@ -280,21 +332,46 @@ BODY_BLOCK = dedent(
         </div>
         <div class="leaderboard" id="board"></div>
 
+        <div class="in-game-mobile" id="inGameMobile">
+          <div class="joy-zone" id="joyZone" aria-label="Joystick">
+            <div class="joy-knob" id="joyKnob"></div>
+          </div>
+          <button type="button" class="mobile-nitro-btn" id="mobileNitroBtn">
+            <span>⚡</span>
+            <span>NITRO</span>
+          </button>
+        </div>
+
         <div class="overlay show" id="menuOverlay">
           <div class="modal">
-            <h2>🐍 GUERRILHA DO MUFASA</h2>
-            <p class="menu-sub">Configure sua cobra e o fundo antes de começar</p>
+            <h2 class="title-3d">🐍 GUERRILHA DO MUFASA</h2>
+            <p class="menu-sub">Escolha a cor, o brilho psicodélico e os controles</p>
+
+            <div class="preview-box">
+              <canvas id="snakePreviewCanvas" width="190" height="82"></canvas>
+            </div>
+
             <div class="menu-group">
-              <label for="menuSnakeColor">🎨 Cor da Cobra</label>
-              <select id="menuSnakeColor">
-                <option value="pastel_green">Verde Suave (Estilo 3D)</option>
-                <option value="cyan">Ciano Suave</option>
-                <option value="crimson">Vermelho Suave</option>
-                <option value="gold">Amarelo Ouro</option>
-                <option value="violet">Lilás / Violeta</option>
-                <option value="coral">Coral Suave</option>
+              <label>🎨 Escolha a Cor Olhando a Cobra</label>
+              <div class="color-swatches" id="colorSwatches">
+                <button type="button" class="swatch-btn active" data-color="pastel_green" style="background:#68d37b" title="Verde Suave"></button>
+                <button type="button" class="swatch-btn" data-color="cyan" style="background:#4fd1c5" title="Ciano Suave"></button>
+                <button type="button" class="swatch-btn" data-color="crimson" style="background:#f87171" title="Vermelho Suave"></button>
+                <button type="button" class="swatch-btn" data-color="gold" style="background:#facc15" title="Amarelo Ouro"></button>
+                <button type="button" class="swatch-btn" data-color="violet" style="background:#a78bfa" title="Lilás"></button>
+                <button type="button" class="swatch-btn" data-color="coral" style="background:#fb923c" title="Coral"></button>
+              </div>
+            </div>
+
+            <div class="menu-group">
+              <label for="menuPsyMode">✨ Efeitos Brilhantes & Psicodelia</label>
+              <select id="menuPsyMode">
+                <option value="psy_neon">Psicodélico Neon (Brilho + Ondas)</option>
+                <option value="psy_acid">Ácido Arco-Íris (Cores Pulsantes)</option>
+                <option value="clean">Brilho Suave Clássico</option>
               </select>
             </div>
+
             <div class="menu-group">
               <label for="menuBgTheme">🌌 Cor de Fundo</label>
               <select id="menuBgTheme">
@@ -304,6 +381,15 @@ BODY_BLOCK = dedent(
                 <option value="crimson_void">Nebulosa Rubi (Vinho Escuro)</option>
               </select>
             </div>
+
+            <div class="menu-group">
+              <label for="menuMobileMode">📱 Controles na Tela (Celular)</label>
+              <select id="menuMobileMode">
+                <option value="off">Desligado (Teclado + Clique do Mouse)</option>
+                <option value="on">Ligado (Joystick + Botão Nitro na Tela)</option>
+              </select>
+            </div>
+
             <button type="button" class="btn-primary" id="startBtn">▶ Iniciar Partida</button>
           </div>
         </div>
@@ -315,23 +401,13 @@ BODY_BLOCK = dedent(
             <p>Abates: <b id="finalKills">0</b></p>
             <p>Recorde: <b id="finalHi">0</b></p>
             <button type="button" class="btn-primary" id="restartBtn">↻ Jogar Novamente</button>
-            <button type="button" class="btn-secondary" id="openMenuBtn">☰ Trocar Cores no Menu</button>
+            <button type="button" class="btn-secondary" id="openMenuBtn">☰ Voltar ao Menu</button>
           </div>
         </div>
       </div>
 
-      <div class="mobile-panel">
-        <div class="joy-zone" id="joyZone" aria-label="Joystick analógico">
-          <div class="joy-knob" id="joyKnob"></div>
-        </div>
-        <div class="controls">
-          <button type="button" class="ctrl-btn" id="btnLeft">↺ Esq (A/←)</button>
-          <button type="button" class="ctrl-btn ctrl-boost" id="btnBoost">⚡ Nitro (W/Espaço)</button>
-          <button type="button" class="ctrl-btn" id="btnRight">↻ Dir (D/→)</button>
-        </div>
-      </div>
       <div class="hint">
-        Celular: use o <b>Joystick</b> (arraste longe do centro para Nitro). PC: <b>A/D</b> ou <b>←/→</b> para virar e <b>W/↑/Espaço</b> para <b>Nitro</b>.
+        PC: <b>A/D</b> ou <b>←/→</b> viram, <b>W/↑/Espaço</b> ou <b>Clique do Mouse</b> ativam o <b>Nitro</b>. Celular: ative o <b>Joystick + Nitro</b> no menu.
       </div>
     """
 )
@@ -342,6 +418,9 @@ SCRIPT_BLOCK = dedent(
     (() => {
       const canvas = document.getElementById("gameCanvas");
       const ctx = canvas.getContext("2d");
+      const previewCanvas = document.getElementById("snakePreviewCanvas");
+      const pCtx = previewCanvas.getContext("2d");
+
       const lenEl = document.getElementById("lenVal");
       const killEl = document.getElementById("killVal");
       const hiEl = document.getElementById("hiVal");
@@ -350,8 +429,9 @@ SCRIPT_BLOCK = dedent(
 
       const menuOverlay = document.getElementById("menuOverlay");
       const overOverlay = document.getElementById("overOverlay");
-      const menuSnakeColor = document.getElementById("menuSnakeColor");
+      const menuPsyMode = document.getElementById("menuPsyMode");
       const menuBgTheme = document.getElementById("menuBgTheme");
+      const menuMobileMode = document.getElementById("menuMobileMode");
       const startBtn = document.getElementById("startBtn");
       const restartBtn = document.getElementById("restartBtn");
       const openMenuBtn = document.getElementById("openMenuBtn");
@@ -360,13 +440,15 @@ SCRIPT_BLOCK = dedent(
       const finalKillsEl = document.getElementById("finalKills");
       const finalHiEl = document.getElementById("finalHi");
 
+      const inGameMobile = document.getElementById("inGameMobile");
       const joyZone = document.getElementById("joyZone");
       const joyKnob = document.getElementById("joyKnob");
+      const mobileNitroBtn = document.getElementById("mobileNitroBtn");
 
       const WORLD_R = 1450;
       const MIN_SCORE_FOR_NITRO = 4;
       const BASE_SEGS = 18;
-      const STORAGE_KEY = "guerrilha_mufasa_v3_hi";
+      const STORAGE_KEY = "guerrilha_mufasa_psy_v6_hi";
       let highScore = Number(localStorage.getItem(STORAGE_KEY) || 0);
       hiEl.textContent = String(highScore);
 
@@ -380,10 +462,10 @@ SCRIPT_BLOCK = dedent(
       };
 
       const BG_THEMES = {
-        abyss:        { bg: "#070d1a", grid: "rgba(56, 189, 248, 0.08)", ring: "#38bdf8" },
-        obsidian:     { bg: "#0b0d10", grid: "rgba(148, 163, 184, 0.08)", ring: "#f87171" },
-        forest:       { bg: "#071610", grid: "rgba(52, 211, 153, 0.08)", ring: "#34d399" },
-        crimson_void: { bg: "#17070c", grid: "rgba(251, 113, 133, 0.08)", ring: "#fb7185" },
+        abyss:        { bg: "#070d1a", grid: "rgba(56, 189, 248, 0.11)", ring: "#38bdf8" },
+        obsidian:     { bg: "#0b0d10", grid: "rgba(148, 163, 184, 0.11)", ring: "#f87171" },
+        forest:       { bg: "#071610", grid: "rgba(52, 211, 153, 0.11)", ring: "#34d399" },
+        crimson_void: { bg: "#17070c", grid: "rgba(251, 113, 133, 0.11)", ring: "#fb7185" },
       };
 
       const BOT_COLORS = [
@@ -398,6 +480,8 @@ SCRIPT_BLOCK = dedent(
 
       let selectedColor = "pastel_green";
       let selectedBg = "abyss";
+      let psyMode = "psy_neon";
+      let mobileControlsEnabled = false;
 
       let player = null;
       let bots = [];
@@ -411,24 +495,64 @@ SCRIPT_BLOCK = dedent(
       let tickCount = 0;
 
       const keys = { left: false, right: false, boost: false };
+      let mouseDownBoost = false;
       let mouseActive = false;
       let mouseScreenX = 0;
       let mouseScreenY = 0;
 
-      // Joystick analógico
       let joyActive = false;
       let joyAngle = 0;
-      let joyBoost = false;
+      let mobileNitroHeld = false;
 
       function resize() {
         canvas.width = canvas.clientWidth || 780;
-        canvas.height = canvas.clientHeight || 520;
+        canvas.height = canvas.clientHeight || 530;
       }
       window.addEventListener("resize", resize);
       resize();
 
       function focusCanvas() {
         try { canvas.focus({ preventScroll: true }); } catch (_) { canvas.focus(); }
+      }
+
+      document.querySelectorAll(".swatch-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".swatch-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedColor = btn.dataset.color;
+          drawPreviewSnake();
+        });
+      });
+
+      function psyHue(offset) {
+        return ((tickCount * 4 + offset) % 360 + 360) % 360;
+      }
+
+      function psyColor(offset, sat, light) {
+        return `hsl(${psyHue(offset)}, ${sat || 95}%, ${light || 62}%)`;
+      }
+
+      function drawPreviewSnake() {
+        psyMode = menuPsyMode.value;
+        const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.pastel_green;
+        pCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+
+        const segs = [];
+        for (let i = 0; i < 18; i++) {
+          const t = i / 17;
+          const x = 145 - i * 6.2;
+          const y = 44 + Math.sin(t * Math.PI * 1.4) * 14;
+          segs.push({ x, y });
+        }
+
+        const sample = {
+          pal,
+          angle: Math.atan2(segs[0].y - segs[1].y, segs[0].x - segs[1].x),
+          segs,
+          radius: 10.5,
+          boost: psyMode !== "clean",
+        };
+        renderSnakeToContext(pCtx, sample);
       }
 
       function makeSnake(x, y, angle, initialScore, pal, name, isPlayer) {
@@ -448,6 +572,7 @@ SCRIPT_BLOCK = dedent(
           boost: false,
           aiTimer: 0,
           nitroDrainAcc: 0,
+          hueOffset: Math.floor(Math.random() * 360),
         };
       }
 
@@ -458,7 +583,8 @@ SCRIPT_BLOCK = dedent(
           y,
           value: value || 1,
           r: value > 1 ? 6.5 : 4.2,
-          color: color || `hsl(${Math.floor(Math.random() * 360)}, 92%, 64%)`,
+          color: color || `hsl(${Math.floor(Math.random() * 360)}, 95%, 64%)`,
+          phase: Math.random() * Math.PI * 2,
         });
       }
 
@@ -480,10 +606,14 @@ SCRIPT_BLOCK = dedent(
       }
 
       function startMatch() {
-        selectedColor = menuSnakeColor.value;
         selectedBg = menuBgTheme.value;
-        const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.pastel_green;
+        psyMode = menuPsyMode.value;
+        mobileControlsEnabled = menuMobileMode.value === "on";
+        inGameMobile.classList.toggle("enabled", mobileControlsEnabled);
+        resetJoystick();
+        mobileNitroHeld = false;
 
+        const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.pastel_green;
         player = makeSnake(0, 0, 0, 10, pal, "Mufasa", true);
         bots = [];
         for (let i = 0; i < 7; i++) bots.push(spawnBot(i));
@@ -506,8 +636,12 @@ SCRIPT_BLOCK = dedent(
       function showMenu() {
         inMenu = true;
         gameOver = false;
+        mobileNitroHeld = false;
+        mouseDownBoost = false;
+        resetJoystick();
         overOverlay.classList.remove("show");
         menuOverlay.classList.add("show");
+        drawPreviewSnake();
       }
 
       startBtn.addEventListener("click", startMatch);
@@ -545,12 +679,13 @@ SCRIPT_BLOCK = dedent(
         if (window.parent && window.parent !== window) bindKeys(window.parent);
       } catch (_) {}
 
-      canvas.addEventListener("pointerdown", () => {
+      canvas.addEventListener("mousedown", (e) => {
+        if (e.button !== 0) return;
         focusCanvas();
-        if (!inMenu && !gameOver) keys.boost = true;
+        if (!inMenu && !gameOver) mouseDownBoost = true;
       });
-      window.addEventListener("pointerup", () => {
-        keys.boost = false;
+      window.addEventListener("mouseup", () => {
+        mouseDownBoost = false;
       });
       canvas.addEventListener("mousemove", (e) => {
         const rect = canvas.getBoundingClientRect();
@@ -559,15 +694,14 @@ SCRIPT_BLOCK = dedent(
         mouseActive = true;
       });
 
-      // Controle do Joystick analógico (pointer + touch)
       function updateJoystick(clientX, clientY) {
         const rect = joyZone.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
         const maxR = rect.width * 0.36;
 
-        let dx = clientX - cx;
-        let dy = clientY - cy;
+        const dx = clientX - cx;
+        const dy = clientY - cy;
         const dist = Math.hypot(dx, dy);
 
         if (dist > 4) {
@@ -577,7 +711,6 @@ SCRIPT_BLOCK = dedent(
           keys.left = false;
           keys.right = false;
         }
-        joyBoost = dist > maxR * 0.85;
 
         const clamped = Math.min(dist, maxR);
         const kx = dist > 0.001 ? (dx / dist) * clamped : 0;
@@ -587,12 +720,12 @@ SCRIPT_BLOCK = dedent(
 
       function resetJoystick() {
         joyActive = false;
-        joyBoost = false;
         joyKnob.style.transform = "translate(0px, 0px)";
       }
 
       joyZone.addEventListener("pointerdown", (e) => {
         e.preventDefault();
+        e.stopPropagation();
         focusCanvas();
         joyZone.setPointerCapture(e.pointerId);
         updateJoystick(e.clientX, e.clientY);
@@ -600,6 +733,7 @@ SCRIPT_BLOCK = dedent(
       joyZone.addEventListener("pointermove", (e) => {
         if (!joyZone.hasPointerCapture(e.pointerId)) return;
         e.preventDefault();
+        e.stopPropagation();
         updateJoystick(e.clientX, e.clientY);
       });
       joyZone.addEventListener("pointerup", (e) => {
@@ -608,22 +742,20 @@ SCRIPT_BLOCK = dedent(
       });
       joyZone.addEventListener("pointercancel", resetJoystick);
 
-      function bindHoldBtn(id, prop) {
-        const el = document.getElementById(id);
-        el.addEventListener("pointerdown", (e) => {
-          e.preventDefault();
-          focusCanvas();
-          keys[prop] = true;
-          if (prop === "left" || prop === "right") { mouseActive = false; joyActive = false; }
-        });
-        const stop = () => { keys[prop] = false; };
-        el.addEventListener("pointerup", stop);
-        el.addEventListener("pointerleave", stop);
-        el.addEventListener("pointercancel", stop);
-      }
-      bindHoldBtn("btnLeft", "left");
-      bindHoldBtn("btnRight", "right");
-      bindHoldBtn("btnBoost", "boost");
+      mobileNitroBtn.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        focusCanvas();
+        mobileNitroBtn.setPointerCapture(e.pointerId);
+        mobileNitroHeld = true;
+      });
+      mobileNitroBtn.addEventListener("pointerup", (e) => {
+        if (mobileNitroBtn.hasPointerCapture(e.pointerId)) mobileNitroBtn.releasePointerCapture(e.pointerId);
+        mobileNitroHeld = false;
+      });
+      mobileNitroBtn.addEventListener("pointercancel", () => {
+        mobileNitroHeld = false;
+      });
 
       function dropFoodFromSnake(s) {
         const step = Math.max(2, Math.floor(s.segs.length / 26));
@@ -633,7 +765,7 @@ SCRIPT_BLOCK = dedent(
             seg.x + (Math.random() - 0.5) * 14,
             seg.y + (Math.random() - 0.5) * 14,
             3,
-            s.pal.light
+            psyMode === "psy_acid" ? psyColor(i * 18, 98, 65) : s.pal.light
           );
         }
       }
@@ -646,10 +778,10 @@ SCRIPT_BLOCK = dedent(
 
       function emitNitroSparks(s) {
         const tail = s.segs[s.segs.length - 1];
-        if (!tail || sparks.length > 90) return;
-        for (let i = 0; i < 2; i++) {
-          const spread = (Math.random() - 0.5) * 1.2;
-          const spd = 1.2 + Math.random() * 2.2;
+        if (!tail || sparks.length > 120) return;
+        for (let i = 0; i < 3; i++) {
+          const spread = (Math.random() - 0.5) * 1.35;
+          const spd = 1.4 + Math.random() * 2.4;
           const backAngle = s.angle + Math.PI + spread;
           sparks.push({
             x: tail.x + (Math.random() - 0.5) * s.radius,
@@ -657,7 +789,7 @@ SCRIPT_BLOCK = dedent(
             vx: Math.cos(backAngle) * spd,
             vy: Math.sin(backAngle) * spd,
             life: 1,
-            color: i % 2 === 0 ? "#fef08a" : s.pal.light,
+            color: psyMode === "psy_acid" ? psyColor(i * 95 + tickCount * 6, 100, 65) : (i % 2 === 0 ? "#fef08a" : s.pal.light),
           });
         }
       }
@@ -678,10 +810,9 @@ SCRIPT_BLOCK = dedent(
             s.angle += Math.max(-0.098, Math.min(0.098, diff));
           }
 
-          const wantsBoost = keys.boost || joyBoost;
+          const wantsBoost = keys.boost || mouseDownBoost || (mobileControlsEnabled && mobileNitroHeld);
           s.boost = wantsBoost && s.score > MIN_SCORE_FOR_NITRO;
 
-          // Nitro consome tamanho/pontos de forma visível e solta orbe atrás
           if (s.boost) {
             s.score = Math.max(MIN_SCORE_FOR_NITRO, s.score - 0.14);
             s.nitroDrainAcc += 0.14;
@@ -720,7 +851,6 @@ SCRIPT_BLOCK = dedent(
 
         s.segs.unshift({ x: nx, y: ny });
 
-        // Tamanho real reflete imediatamente o score (cresce ao comer, diminui no nitro)
         const desiredSegs = Math.max(10, Math.floor(BASE_SEGS + s.score * 0.85));
         while (s.segs.length > desiredSegs) s.segs.pop();
 
@@ -815,6 +945,8 @@ SCRIPT_BLOCK = dedent(
 
       function endGame() {
         gameOver = true;
+        mobileNitroHeld = false;
+        mouseDownBoost = false;
         dropFoodFromSnake(player);
         const finalScore = Math.floor(player.score);
         if (finalScore > highScore) {
@@ -839,15 +971,31 @@ SCRIPT_BLOCK = dedent(
         }
       }
 
-      // Desenho otimizado da cobra (sem gradientes/sombras pesadas por segmento para não travar)
-      function drawSnake(s) {
+      function renderSnakeToContext(targetCtx, s) {
         if (!s || !s.segs.length) return;
-        ctx.save();
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
+        targetCtx.save();
+        targetCtx.lineCap = "round";
+        targetCtx.lineJoin = "round";
 
+        const isAcid = psyMode === "psy_acid";
+        const isNeon = psyMode === "psy_neon";
         const total = s.segs.length;
         const stride = total > 140 ? 2 : 1;
+
+        // Aura brilhante psicodélica atrás do corpo
+        if ((isAcid || isNeon || s.boost) && total > 2) {
+          targetCtx.save();
+          targetCtx.globalAlpha = s.boost ? 0.34 : (isAcid ? 0.24 : 0.16);
+          targetCtx.strokeStyle = isAcid ? psyColor((s.hueOffset || 0) + 60, 100, 62) : s.pal.glow;
+          targetCtx.lineWidth = s.radius * (s.boost ? 2.85 : 2.45);
+          targetCtx.beginPath();
+          targetCtx.moveTo(s.segs[0].x, s.segs[0].y);
+          for (let i = 2; i < total; i += Math.max(2, stride * 2)) {
+            targetCtx.lineTo(s.segs[i].x, s.segs[i].y);
+          }
+          targetCtx.stroke();
+          targetCtx.restore();
+        }
 
         for (let i = total - 1; i >= stride; i -= stride) {
           const p1 = s.segs[i];
@@ -856,101 +1004,122 @@ SCRIPT_BLOCK = dedent(
           const taper = i < 4 ? neckFactor : Math.max(0.32, neckFactor * (1 - ((i - 3) / Math.max(1, total - 3)) * 0.58));
           const w = s.radius * 2 * taper;
 
-          ctx.strokeStyle = s.boost ? s.pal.light : s.pal.main;
-          ctx.lineWidth = w;
-          ctx.beginPath();
-          ctx.moveTo(p1.x, p1.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.stroke();
+          let bodyCol = s.boost ? s.pal.light : s.pal.main;
+          if (isAcid) {
+            bodyCol = psyColor((s.hueOffset || 0) + i * 11, 98, s.boost ? 70 : 60);
+          } else if (isNeon && s.boost) {
+            bodyCol = psyColor(i * 15, 100, 68);
+          }
+
+          targetCtx.strokeStyle = bodyCol;
+          targetCtx.lineWidth = w;
+          targetCtx.beginPath();
+          targetCtx.moveTo(p1.x, p1.y);
+          targetCtx.lineTo(p2.x, p2.y);
+          targetCtx.stroke();
 
           if (w > 6) {
-            ctx.strokeStyle = s.boost ? "#fef9c3" : s.pal.belly;
-            ctx.globalAlpha = s.boost ? 0.85 : 0.68;
-            ctx.lineWidth = w * 0.34;
-            ctx.beginPath();
-            ctx.moveTo(p1.x, p1.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.stroke();
-            ctx.globalAlpha = 1;
+            targetCtx.strokeStyle = isAcid ? psyColor((s.hueOffset || 0) + i * 11 + 120, 100, 76) : (s.boost ? "#fef9c3" : s.pal.belly);
+            targetCtx.globalAlpha = s.boost ? 0.9 : 0.72;
+            targetCtx.lineWidth = w * 0.34;
+            targetCtx.beginPath();
+            targetCtx.moveTo(p1.x, p1.y);
+            targetCtx.lineTo(p2.x, p2.y);
+            targetCtx.stroke();
+            targetCtx.globalAlpha = 1;
           }
         }
 
         const tail = s.segs[total - 1];
-        ctx.fillStyle = s.pal.main;
-        ctx.beginPath();
-        ctx.arc(tail.x, tail.y, s.radius * 0.32, 0, Math.PI * 2);
-        ctx.fill();
+        targetCtx.fillStyle = isAcid ? psyColor((s.hueOffset || 0) + total * 11, 98, 60) : s.pal.main;
+        targetCtx.beginPath();
+        targetCtx.arc(tail.x, tail.y, s.radius * 0.32, 0, Math.PI * 2);
+        targetCtx.fill();
 
         const h = s.segs[0];
-        const pulse = s.boost ? 1 + Math.sin(tickCount * 0.45) * 0.08 : 1;
+        const pulse = (s.boost || isAcid) ? 1 + Math.sin(tickCount * 0.45) * 0.08 : 1;
         const hr = s.radius * 1.18 * pulse;
 
-        ctx.save();
-        ctx.translate(h.x, h.y);
-        ctx.rotate(s.angle);
+        targetCtx.save();
+        targetCtx.translate(h.x, h.y);
+        targetCtx.rotate(s.angle);
 
-        if (s.boost) {
-          ctx.strokeStyle = "#fde047";
-          ctx.globalAlpha = 0.55;
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.arc(0, 0, hr * 1.32, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.globalAlpha = 1;
+        if (s.boost || isNeon || isAcid) {
+          targetCtx.strokeStyle = isAcid ? psyColor(0, 100, 70) : "#fde047";
+          targetCtx.globalAlpha = s.boost ? 0.75 : 0.42;
+          targetCtx.lineWidth = 3;
+          targetCtx.beginPath();
+          targetCtx.arc(0, 0, hr * 1.32, 0, Math.PI * 2);
+          targetCtx.stroke();
+          targetCtx.globalAlpha = 1;
         }
 
         const tongueWave = Math.sin(tickCount * 0.16);
         if (tongueWave > -0.25) {
           const ext = hr * (0.95 + Math.max(0, tongueWave) * 0.45);
-          ctx.strokeStyle = s.pal.tongue;
-          ctx.lineWidth = Math.max(2.2, hr * 0.14);
-          ctx.beginPath();
-          ctx.moveTo(hr * 0.85, hr * 0.12);
-          ctx.lineTo(hr * 0.85 + ext, hr * 0.22);
-          ctx.lineTo(hr * 0.85 + ext + 6, hr * 0.1);
-          ctx.moveTo(hr * 0.85 + ext, hr * 0.22);
-          ctx.lineTo(hr * 0.85 + ext + 6, hr * 0.36);
-          ctx.stroke();
+          targetCtx.strokeStyle = isAcid ? psyColor(180, 100, 62) : s.pal.tongue;
+          targetCtx.lineWidth = Math.max(2.2, hr * 0.14);
+          targetCtx.beginPath();
+          targetCtx.moveTo(hr * 0.85, hr * 0.12);
+          targetCtx.lineTo(hr * 0.85 + ext, hr * 0.22);
+          targetCtx.lineTo(hr * 0.85 + ext + 6, hr * 0.1);
+          targetCtx.moveTo(hr * 0.85 + ext, hr * 0.22);
+          targetCtx.lineTo(hr * 0.85 + ext + 6, hr * 0.36);
+          targetCtx.stroke();
         }
 
-        ctx.fillStyle = "#ffffff";
+        targetCtx.fillStyle = "#ffffff";
         for (const side of [-1, 1]) {
-          ctx.beginPath();
-          ctx.moveTo(hr * 0.78, side * hr * 0.24);
-          ctx.lineTo(hr * 0.94, side * hr * 0.18);
-          ctx.lineTo(hr * 0.84, side * hr * 0.32);
-          ctx.closePath();
-          ctx.fill();
+          targetCtx.beginPath();
+          targetCtx.moveTo(hr * 0.78, side * hr * 0.24);
+          targetCtx.lineTo(hr * 0.94, side * hr * 0.18);
+          targetCtx.lineTo(hr * 0.84, side * hr * 0.32);
+          targetCtx.closePath();
+          targetCtx.fill();
         }
 
-        ctx.fillStyle = s.boost ? s.pal.light : s.pal.main;
-        ctx.beginPath();
-        ctx.ellipse(hr * 0.1, 0, hr * 1.15, hr * 0.96, 0, 0, Math.PI * 2);
-        ctx.fill();
+        targetCtx.fillStyle = isAcid ? psyColor(s.hueOffset || 0, 98, 62) : (s.boost ? s.pal.light : s.pal.main);
+        targetCtx.beginPath();
+        targetCtx.ellipse(hr * 0.1, 0, hr * 1.15, hr * 0.96, 0, 0, Math.PI * 2);
+        targetCtx.fill();
 
         for (const side of [-1, 1]) {
           const ex = hr * 0.22;
           const ey = side * hr * 0.42;
 
-          ctx.fillStyle = s.pal.cheek;
-          ctx.beginPath();
-          ctx.arc(ex - hr * 0.08, ey + side * hr * 0.22, hr * 0.24, 0, Math.PI * 2);
-          ctx.fill();
+          targetCtx.fillStyle = isAcid ? psyColor(90, 100, 62) : s.pal.cheek;
+          targetCtx.beginPath();
+          targetCtx.arc(ex - hr * 0.08, ey + side * hr * 0.22, hr * 0.24, 0, Math.PI * 2);
+          targetCtx.fill();
 
-          ctx.fillStyle = s.pal.eye;
-          ctx.beginPath();
-          ctx.arc(ex + hr * 0.14, ey, hr * 0.24, 0, Math.PI * 2);
-          ctx.fill();
+          targetCtx.fillStyle = s.pal.eye;
+          targetCtx.beginPath();
+          targetCtx.arc(ex + hr * 0.14, ey, hr * 0.24, 0, Math.PI * 2);
+          targetCtx.fill();
         }
 
-        ctx.restore();
-        ctx.restore();
+        targetCtx.restore();
+        targetCtx.restore();
+      }
+
+      function drawSnake(s) {
+        renderSnakeToContext(ctx, s);
       }
 
       function drawWorld() {
         const theme = BG_THEMES[selectedBg] || BG_THEMES.abyss;
+        const isAcid = psyMode === "psy_acid";
+        const isNeon = psyMode === "psy_neon";
+
         ctx.fillStyle = theme.bg;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Pulsação psicodélica suave de fundo
+        if (isAcid || isNeon) {
+          const pulseAlpha = 0.08 + Math.sin(tickCount * 0.06) * 0.04;
+          ctx.fillStyle = isAcid ? `hsla(${psyHue(0)}, 100%, 55%, ${pulseAlpha})` : `hsla(${psyHue(200)}, 90%, 55%, ${pulseAlpha * 0.7})`;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
 
         ctx.save();
         ctx.translate(canvas.width / 2 - camX, canvas.height / 2 - camY);
@@ -958,7 +1127,7 @@ SCRIPT_BLOCK = dedent(
         const step = 60;
         const startX = Math.floor((camX - canvas.width / 2) / step) * step;
         const startY = Math.floor((camY - canvas.height / 2) / step) * step;
-        ctx.strokeStyle = theme.grid;
+        ctx.strokeStyle = isAcid ? `hsla(${psyHue(40)}, 95%, 60%, 0.16)` : theme.grid;
         ctx.lineWidth = 1;
         for (let x = startX; x < camX + canvas.width / 2 + step; x += step) {
           ctx.beginPath(); ctx.moveTo(x, camY - canvas.height / 2); ctx.lineTo(x, camY + canvas.height / 2); ctx.stroke();
@@ -967,14 +1136,23 @@ SCRIPT_BLOCK = dedent(
           ctx.beginPath(); ctx.moveTo(camX - canvas.width / 2, y); ctx.lineTo(camX + canvas.width / 2, y); ctx.stroke();
         }
 
-        ctx.strokeStyle = theme.ring;
+        ctx.strokeStyle = isAcid ? psyColor(0, 100, 62) : theme.ring;
         ctx.lineWidth = 6;
         ctx.beginPath();
         ctx.arc(0, 0, WORLD_R, 0, Math.PI * 2);
         ctx.stroke();
 
         for (const f of foods) {
-          ctx.fillStyle = f.color;
+          const glowR = f.r * (1.75 + Math.sin(tickCount * 0.12 + (f.phase || 0)) * 0.35);
+          const col = isAcid ? psyColor((f.phase || 0) * 60, 100, 65) : f.color;
+
+          ctx.globalAlpha = 0.25;
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, glowR, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.globalAlpha = 1;
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
           ctx.fill();
@@ -984,7 +1162,7 @@ SCRIPT_BLOCK = dedent(
           ctx.globalAlpha = Math.max(0, sp.life);
           ctx.fillStyle = sp.color;
           ctx.beginPath();
-          ctx.arc(sp.x, sp.y, 4 * sp.life + 1, 0, Math.PI * 2);
+          ctx.arc(sp.x, sp.y, 4.8 * sp.life + 1, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.globalAlpha = 1;
@@ -1027,11 +1205,16 @@ SCRIPT_BLOCK = dedent(
           camX += (player.segs[0].x - camX) * 0.14;
           camY += (player.segs[0].y - camY) * 0.14;
           updateHud();
+        } else if (inMenu) {
+          selectedBg = menuBgTheme.value;
+          psyMode = menuPsyMode.value;
+          if (tickCount % 3 === 0) drawPreviewSnake();
         }
         drawWorld();
         requestAnimationFrame(loop);
       }
 
+      drawPreviewSnake();
       requestAnimationFrame(loop);
     })();
     </script>
@@ -1048,4 +1231,4 @@ FULL_HTML = (
     + "</html>"
 )
 
-components.html(FULL_HTML, height=710, scrolling=False)
+components.html(FULL_HTML, height=580, scrolling=False)
