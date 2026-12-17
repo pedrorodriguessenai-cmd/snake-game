@@ -35,6 +35,10 @@ STYLE_BLOCK = dedent(
         user-select: none;
         -webkit-user-select: none;
       }
+      input, textarea {
+        user-select: text;
+        -webkit-user-select: text;
+      }
       body {
         margin: 0;
         padding: 0;
@@ -102,6 +106,29 @@ STYLE_BLOCK = dedent(
       .leaderboard b {
         color: #38bdf8;
       }
+      .kill-popup {
+        position: absolute;
+        top: 64px;
+        left: 50%;
+        transform: translateX(-50%) translateY(6px);
+        background: rgba(22, 163, 74, 0.92);
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 900;
+        letter-spacing: 0.5px;
+        padding: 6px 16px;
+        border-radius: 999px;
+        border: 2px solid #bbf7d0;
+        box-shadow: 0 6px 20px rgba(34, 197, 94, 0.5);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        z-index: 12;
+      }
+      .kill-popup.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0px);
+      }
       .overlay {
         position: absolute;
         inset: 0;
@@ -123,7 +150,7 @@ STYLE_BLOCK = dedent(
       .modal {
         background: #0f172a;
         color: #f8fafc;
-        padding: 18px 20px;
+        padding: 16px 20px;
         border-radius: 16px;
         text-align: center;
         width: 100%;
@@ -171,22 +198,36 @@ STYLE_BLOCK = dedent(
       }
       .menu-group {
         text-align: left;
-        margin-bottom: 10px;
+        margin-bottom: 9px;
       }
       .menu-group label {
         display: block;
         font-size: 12px;
         font-weight: 700;
         color: #cbd5e1;
-        margin-bottom: 5px;
+        margin-bottom: 4px;
+      }
+      .menu-group input[type="text"] {
+        width: 100%;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid #475569;
+        background: #1e293b;
+        color: #f8fafc;
+        font-size: 13.5px;
+        font-weight: 600;
+        outline: none;
+      }
+      .menu-group input[type="text"]:focus {
+        border-color: #38bdf8;
       }
       .color-swatches {
         display: grid;
         grid-template-columns: repeat(6, 1fr);
-        gap: 8px;
+        gap: 7px;
       }
       .swatch-btn {
-        height: 34px;
+        height: 32px;
         border-radius: 10px;
         border: 2px solid rgba(255, 255, 255, 0.22);
         cursor: pointer;
@@ -240,6 +281,7 @@ STYLE_BLOCK = dedent(
       }
       .over-title {
         color: #f87171 !important;
+        font-size: 19px !important;
       }
       .modal p {
         margin: 6px 0;
@@ -332,6 +374,7 @@ BODY_BLOCK = dedent(
           <span id="nitroStatus"></span>
         </div>
         <div class="leaderboard" id="board"></div>
+        <div class="kill-popup" id="killPopup">+1 abate</div>
 
         <div class="in-game-mobile" id="inGameMobile">
           <button type="button" class="mobile-nitro-btn" id="mobileNitroBtn">
@@ -346,10 +389,15 @@ BODY_BLOCK = dedent(
         <div class="overlay show" id="menuOverlay">
           <div class="modal">
             <h2 class="title-3d">🐍 GUERRILHA DO MUFASA</h2>
-            <p class="menu-sub">Escolha uma cor vibrante para sua cobra e configure a partida</p>
+            <p class="menu-sub">Escolha seu nick, a cor da cobra e configure a partida</p>
 
             <div class="preview-box">
               <canvas id="snakePreviewCanvas" width="190" height="82"></canvas>
+            </div>
+
+            <div class="menu-group">
+              <label for="menuNick">🏷️ Seu Nick</label>
+              <input type="text" id="menuNick" maxlength="16" placeholder="Ex: Mufasa" value="Mufasa" />
             </div>
 
             <div class="menu-group">
@@ -403,7 +451,7 @@ BODY_BLOCK = dedent(
 
         <div class="overlay" id="overOverlay">
           <div class="modal">
-            <h2 class="over-title">Fim de Jogo</h2>
+            <h2 class="over-title">Fim da vida, tente novamente</h2>
             <p>Tamanho final: <b id="finalLen">0</b></p>
             <p>Abates: <b id="finalKills">0</b></p>
             <p>Recorde: <b id="finalHi">0</b></p>
@@ -433,9 +481,11 @@ SCRIPT_BLOCK = dedent(
       const hiEl = document.getElementById("hiVal");
       const nitroEl = document.getElementById("nitroStatus");
       const boardEl = document.getElementById("board");
+      const killPopupEl = document.getElementById("killPopup");
 
       const menuOverlay = document.getElementById("menuOverlay");
       const overOverlay = document.getElementById("overOverlay");
+      const menuNick = document.getElementById("menuNick");
       const menuPsyMode = document.getElementById("menuPsyMode");
       const menuBgTheme = document.getElementById("menuBgTheme");
       const menuMobileMode = document.getElementById("menuMobileMode");
@@ -455,7 +505,7 @@ SCRIPT_BLOCK = dedent(
       const WORLD_R = 1450;
       const MIN_SCORE_FOR_NITRO = 4;
       const BASE_SEGS = 18;
-      const STORAGE_KEY = "guerrilha_mufasa_final_v8_hi";
+      const STORAGE_KEY = "guerrilha_mufasa_final_v9_hi";
       let highScore = Number(localStorage.getItem(STORAGE_KEY) || 0);
       hiEl.textContent = String(highScore);
 
@@ -504,6 +554,7 @@ SCRIPT_BLOCK = dedent(
       let selectedBg = "abyss";
       let psyMode = "psy_neon";
       let mobileControlsEnabled = false;
+      let killPopupTimer = null;
 
       let player = null;
       let bots = [];
@@ -537,6 +588,19 @@ SCRIPT_BLOCK = dedent(
         try { canvas.focus({ preventScroll: true }); } catch (_) { canvas.focus(); }
       }
 
+      function getCleanNick() {
+        const raw = (menuNick.value || "").trim();
+        return raw ? raw.slice(0, 16) : "Mufasa";
+      }
+
+      function triggerKillPopup() {
+        killPopupEl.classList.add("show");
+        if (killPopupTimer) clearTimeout(killPopupTimer);
+        killPopupTimer = setTimeout(() => {
+          killPopupEl.classList.remove("show");
+        }, 1250);
+      }
+
       document.querySelectorAll(".swatch-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".swatch-btn").forEach((b) => b.classList.remove("active"));
@@ -568,13 +632,14 @@ SCRIPT_BLOCK = dedent(
         }
 
         const sample = {
+          name: getCleanNick(),
           pal,
           angle: Math.atan2(segs[0].y - segs[1].y, segs[0].x - segs[1].x),
           segs,
           radius: 10.5,
           boost: psyMode !== "clean",
         };
-        renderSnakeToContext(pCtx, sample);
+        renderSnakeToContext(pCtx, sample, false);
       }
 
       function makeSnake(x, y, angle, initialScore, pal, name, isPlayer) {
@@ -634,9 +699,10 @@ SCRIPT_BLOCK = dedent(
         inGameMobile.classList.toggle("enabled", mobileControlsEnabled);
         resetJoystick();
         mobileNitroHeld = false;
+        killPopupEl.classList.remove("show");
 
         const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.neon_green;
-        player = makeSnake(0, 0, 0, 10, pal, "Mufasa", true);
+        player = makeSnake(0, 0, 0, 10, pal, getCleanNick(), true);
         bots = [];
         for (let i = 0; i < 7; i++) bots.push(spawnBot(i));
         foods = [];
@@ -669,8 +735,10 @@ SCRIPT_BLOCK = dedent(
       startBtn.addEventListener("click", startMatch);
       restartBtn.addEventListener("click", startMatch);
       openMenuBtn.addEventListener("click", showMenu);
+      menuNick.addEventListener("input", drawPreviewSnake);
 
       function setKey(e, down) {
+        if (document.activeElement === menuNick) return;
         const k = (e.key || "").toLowerCase();
         const c = e.code || "";
         const left = k === "arrowleft" || c === "ArrowLeft" || k === "a" || c === "KeyA";
@@ -958,6 +1026,7 @@ SCRIPT_BLOCK = dedent(
             if (killedByPlayer) {
               kills += 1;
               player.score += 12;
+              triggerKillPopup();
             }
             bots.splice(bi, 1);
             bots.push(spawnBot(Math.floor(Math.random() * 100)));
@@ -969,6 +1038,7 @@ SCRIPT_BLOCK = dedent(
         gameOver = true;
         mobileNitroHeld = false;
         mouseDownBoost = false;
+        killPopupEl.classList.remove("show");
         dropFoodFromSnake(player);
         const finalScore = Math.floor(player.score);
         if (finalScore > highScore) {
@@ -993,7 +1063,7 @@ SCRIPT_BLOCK = dedent(
         }
       }
 
-      function renderSnakeToContext(targetCtx, s) {
+      function renderSnakeToContext(targetCtx, s, showNickAboveHead) {
         if (!s || !s.segs.length) return;
         targetCtx.save();
         targetCtx.lineCap = "round";
@@ -1120,11 +1190,26 @@ SCRIPT_BLOCK = dedent(
         }
 
         targetCtx.restore();
+
+        if (showNickAboveHead && s.name) {
+          targetCtx.save();
+          targetCtx.font = "800 12px 'Segoe UI', Roboto, Arial, sans-serif";
+          targetCtx.textAlign = "center";
+          targetCtx.textBaseline = "bottom";
+          const labelY = h.y - hr - 8;
+          targetCtx.lineWidth = 3.5;
+          targetCtx.strokeStyle = "rgba(2, 6, 23, 0.85)";
+          targetCtx.strokeText(s.name, h.x, labelY);
+          targetCtx.fillStyle = s.isPlayer ? "#ffffff" : "#e2e8f0";
+          targetCtx.fillText(s.name, h.x, labelY);
+          targetCtx.restore();
+        }
+
         targetCtx.restore();
       }
 
       function drawSnake(s) {
-        renderSnakeToContext(ctx, s);
+        renderSnakeToContext(ctx, s, true);
       }
 
       function drawWorld() {
