@@ -194,8 +194,44 @@ STYLE_BLOCK = dedent(
         margin: 6px 0;
         font-size: 15px;
       }
+      .mobile-panel {
+        margin-top: 12px;
+        width: 100%;
+        max-width: 780px;
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding: 6px 12px;
+      }
+      .joy-zone {
+        position: relative;
+        width: 126px;
+        height: 126px;
+        border-radius: 50%;
+        background: rgba(15, 23, 42, 0.85);
+        border: 2px solid #334155;
+        box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
+        touch-action: none;
+        flex-shrink: 0;
+      }
+      .joy-knob {
+        position: absolute;
+        width: 48px;
+        height: 48px;
+        left: 50%;
+        top: 50%;
+        margin-left: -24px;
+        margin-top: -24px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #67e8f9, #0284c7);
+        border: 2px solid #e0f2fe;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+        pointer-events: none;
+        transform: translate(0px, 0px);
+      }
       .controls {
-        margin-top: 10px;
         display: flex;
         gap: 10px;
         align-items: center;
@@ -207,10 +243,14 @@ STYLE_BLOCK = dedent(
         color: #f8fafc;
         border: 1px solid #334155;
         border-radius: 10px;
-        padding: 10px 18px;
-        font-size: 14.5px;
+        padding: 10px 16px;
+        font-size: 14px;
         font-weight: 700;
         cursor: pointer;
+        touch-action: none;
+      }
+      .ctrl-btn:active {
+        background: #334155;
       }
       .ctrl-boost {
         background: linear-gradient(135deg, #facc15, #f59e0b);
@@ -218,7 +258,7 @@ STYLE_BLOCK = dedent(
         border-color: #eab308;
       }
       .hint {
-        margin-top: 8px;
+        margin-top: 6px;
         font-size: 12.5px;
         color: #94a3b8;
         text-align: center;
@@ -280,13 +320,18 @@ BODY_BLOCK = dedent(
         </div>
       </div>
 
-      <div class="controls">
-        <button type="button" class="ctrl-btn" id="btnLeft">↺ Esquerda (A / ←)</button>
-        <button type="button" class="ctrl-btn ctrl-boost" id="btnBoost">⚡ Nitro (W / Espaço)</button>
-        <button type="button" class="ctrl-btn" id="btnRight">↻ Direita (D / →)</button>
+      <div class="mobile-panel">
+        <div class="joy-zone" id="joyZone" aria-label="Joystick analógico">
+          <div class="joy-knob" id="joyKnob"></div>
+        </div>
+        <div class="controls">
+          <button type="button" class="ctrl-btn" id="btnLeft">↺ Esq (A/←)</button>
+          <button type="button" class="ctrl-btn ctrl-boost" id="btnBoost">⚡ Nitro (W/Espaço)</button>
+          <button type="button" class="ctrl-btn" id="btnRight">↻ Dir (D/→)</button>
+        </div>
       </div>
       <div class="hint">
-        Clique na arena para focar. Use <b>A/D</b> ou <b>←/→</b> para virar e <b>W/↑/Espaço</b> para <b>Nitro</b> (ou guie com o mouse).
+        Celular: use o <b>Joystick</b> (arraste longe do centro para Nitro). PC: <b>A/D</b> ou <b>←/→</b> para virar e <b>W/↑/Espaço</b> para <b>Nitro</b>.
       </div>
     """
 )
@@ -315,19 +360,23 @@ SCRIPT_BLOCK = dedent(
       const finalKillsEl = document.getElementById("finalKills");
       const finalHiEl = document.getElementById("finalHi");
 
+      const joyZone = document.getElementById("joyZone");
+      const joyKnob = document.getElementById("joyKnob");
+
       const WORLD_R = 1450;
-      const STORAGE_KEY = "guerrilha_mufasa_3d_smooth_hi_v1";
+      const MIN_SCORE_FOR_NITRO = 4;
+      const BASE_SEGS = 18;
+      const STORAGE_KEY = "guerrilha_mufasa_v3_hi";
       let highScore = Number(localStorage.getItem(STORAGE_KEY) || 0);
       hiEl.textContent = String(highScore);
 
-      // Cobrinha 3D lisa e arredondada: olho escuro, bochecha vermelha, ventre bege, presas e língua vermelha
       const PLAYER_PALETTES = {
-        pastel_green: { main: "#68d37b", light: "#8be89c", belly: "#d8b48a", dark: "#3d944d", eye: "#242449", cheek: "#ef4423", tongue: "#ef4423", glow: "rgba(139, 232, 156, 0.92)" },
-        cyan:         { main: "#4fd1c5", light: "#81e6d9", belly: "#e6d2b5", dark: "#2c7a7b", eye: "#1e293b", cheek: "#ef4444", tongue: "#ef4444", glow: "rgba(129, 230, 217, 0.92)" },
-        crimson:      { main: "#f87171", light: "#fca5a5", belly: "#f3d5b5", dark: "#b91c1c", eye: "#1e1b4b", cheek: "#fb923c", tongue: "#dc2626", glow: "rgba(252, 165, 165, 0.92)" },
-        gold:         { main: "#facc15", light: "#fde047", belly: "#fef3c7", dark: "#ca8a04", eye: "#1e293b", cheek: "#ef4444", tongue: "#ef4444", glow: "rgba(253, 224, 71, 0.95)" },
-        violet:       { main: "#a78bfa", light: "#c4b5fd", belly: "#ede9fe", dark: "#6d28d9", eye: "#1e1b4b", cheek: "#f43f5e", tongue: "#f43f5e", glow: "rgba(196, 181, 253, 0.92)" },
-        coral:        { main: "#fb923c", light: "#fdba74", belly: "#ffedd5", dark: "#c2410c", eye: "#1e293b", cheek: "#ef4444", tongue: "#ef4444", glow: "rgba(253, 186, 116, 0.92)" },
+        pastel_green: { main: "#68d37b", light: "#8be89c", belly: "#d8b48a", dark: "#3d944d", eye: "#242449", cheek: "#ef4423", tongue: "#ef4423", glow: "#8be89c" },
+        cyan:         { main: "#4fd1c5", light: "#81e6d9", belly: "#e6d2b5", dark: "#2c7a7b", eye: "#1e293b", cheek: "#ef4444", tongue: "#ef4444", glow: "#81e6d9" },
+        crimson:      { main: "#f87171", light: "#fca5a5", belly: "#f3d5b5", dark: "#b91c1c", eye: "#1e1b4b", cheek: "#fb923c", tongue: "#dc2626", glow: "#fca5a5" },
+        gold:         { main: "#facc15", light: "#fde047", belly: "#fef3c7", dark: "#ca8a04", eye: "#1e293b", cheek: "#ef4444", tongue: "#ef4444", glow: "#fde047" },
+        violet:       { main: "#a78bfa", light: "#c4b5fd", belly: "#ede9fe", dark: "#6d28d9", eye: "#1e1b4b", cheek: "#f43f5e", tongue: "#f43f5e", glow: "#c4b5fd" },
+        coral:        { main: "#fb923c", light: "#fdba74", belly: "#ffedd5", dark: "#c2410c", eye: "#1e293b", cheek: "#ef4444", tongue: "#ef4444", glow: "#fdba74" },
       };
 
       const BG_THEMES = {
@@ -338,12 +387,12 @@ SCRIPT_BLOCK = dedent(
       };
 
       const BOT_COLORS = [
-        { main: "#f87171", light: "#fca5a5", belly: "#f3d5b5", dark: "#b91c1c", eye: "#1e1b4b", cheek: "#fb923c", tongue: "#dc2626", glow: "rgba(252,165,165,0.75)" },
-        { main: "#facc15", light: "#fde047", belly: "#fef3c7", dark: "#ca8a04", eye: "#1e293b", cheek: "#ef4444", tongue: "#ef4444", glow: "rgba(253,224,71,0.75)" },
-        { main: "#a78bfa", light: "#c4b5fd", belly: "#ede9fe", dark: "#6d28d9", eye: "#1e1b4b", cheek: "#f43f5e", tongue: "#f43f5e", glow: "rgba(196,181,253,0.75)" },
-        { main: "#4fd1c5", light: "#81e6d9", belly: "#e6d2b5", dark: "#2c7a7b", eye: "#1e293b", cheek: "#ef4444", tongue: "#ef4444", glow: "rgba(129,230,217,0.75)" },
-        { main: "#60a5fa", light: "#93c5fd", belly: "#dbeafe", dark: "#1d4ed8", eye: "#1e1b4b", cheek: "#f43f5e", tongue: "#ef4444", glow: "rgba(147,197,253,0.75)" },
-        { main: "#fb923c", light: "#fdba74", belly: "#ffedd5", dark: "#c2410c", eye: "#1e293b", cheek: "#ef4444", tongue: "#ef4444", glow: "rgba(253,186,116,0.75)" },
+        { main: "#f87171", light: "#fca5a5", belly: "#f3d5b5", dark: "#b91c1c", eye: "#1e1b4b", cheek: "#fb923c", tongue: "#dc2626", glow: "#fca5a5" },
+        { main: "#facc15", light: "#fde047", belly: "#fef3c7", dark: "#ca8a04", eye: "#1e293b", cheek: "#ef4444", tongue: "#ef4444", glow: "#fde047" },
+        { main: "#a78bfa", light: "#c4b5fd", belly: "#ede9fe", dark: "#6d28d9", eye: "#1e1b4b", cheek: "#f43f5e", tongue: "#f43f5e", glow: "#c4b5fd" },
+        { main: "#4fd1c5", light: "#81e6d9", belly: "#e6d2b5", dark: "#2c7a7b", eye: "#1e293b", cheek: "#ef4444", tongue: "#ef4444", glow: "#81e6d9" },
+        { main: "#60a5fa", light: "#93c5fd", belly: "#dbeafe", dark: "#1d4ed8", eye: "#1e1b4b", cheek: "#f43f5e", tongue: "#ef4444", glow: "#93c5fd" },
+        { main: "#fb923c", light: "#fdba74", belly: "#ffedd5", dark: "#c2410c", eye: "#1e293b", cheek: "#ef4444", tongue: "#ef4444", glow: "#fdba74" },
       ];
       const BOT_NAMES = ["Viper", "CobraX", "Neon", "Sly", "Nagini", "Zara", "Flash", "Kobra"];
 
@@ -366,6 +415,11 @@ SCRIPT_BLOCK = dedent(
       let mouseScreenX = 0;
       let mouseScreenY = 0;
 
+      // Joystick analógico
+      let joyActive = false;
+      let joyAngle = 0;
+      let joyBoost = false;
+
       function resize() {
         canvas.width = canvas.clientWidth || 780;
         canvas.height = canvas.clientHeight || 520;
@@ -377,9 +431,10 @@ SCRIPT_BLOCK = dedent(
         try { canvas.focus({ preventScroll: true }); } catch (_) { canvas.focus(); }
       }
 
-      function makeSnake(x, y, angle, length, pal, name, isPlayer) {
+      function makeSnake(x, y, angle, initialScore, pal, name, isPlayer) {
         const segs = [];
-        for (let i = 0; i < length; i++) {
+        const len = BASE_SEGS + Math.floor(initialScore * 0.85);
+        for (let i = 0; i < len; i++) {
           segs.push({ x: x - Math.cos(angle) * i * 5.5, y: y - Math.sin(angle) * i * 5.5 });
         }
         return {
@@ -389,18 +444,20 @@ SCRIPT_BLOCK = dedent(
           angle,
           segs,
           radius: 11.5,
-          score: 0,
+          score: initialScore,
           boost: false,
           aiTimer: 0,
+          nitroDrainAcc: 0,
         };
       }
 
       function spawnFood(x, y, value, color) {
+        if (foods.length > 420) return;
         foods.push({
           x,
           y,
           value: value || 1,
-          r: value > 1 ? 6.8 : 4.4,
+          r: value > 1 ? 6.5 : 4.2,
           color: color || `hsl(${Math.floor(Math.random() * 360)}, 92%, 64%)`,
         });
       }
@@ -418,8 +475,8 @@ SCRIPT_BLOCK = dedent(
         const d = 240 + Math.random() * (WORLD_R - 340);
         const pal = BOT_COLORS[index % BOT_COLORS.length];
         const name = BOT_NAMES[index % BOT_NAMES.length];
-        const len = 20 + Math.floor(Math.random() * 20);
-        return makeSnake(Math.cos(a) * d, Math.sin(a) * d, Math.random() * Math.PI * 2, len, pal, name, false);
+        const sc = 8 + Math.floor(Math.random() * 18);
+        return makeSnake(Math.cos(a) * d, Math.sin(a) * d, Math.random() * Math.PI * 2, sc, pal, name, false);
       }
 
       function startMatch() {
@@ -427,18 +484,18 @@ SCRIPT_BLOCK = dedent(
         selectedBg = menuBgTheme.value;
         const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.pastel_green;
 
-        player = makeSnake(0, 0, 0, 26, pal, "Mufasa", true);
+        player = makeSnake(0, 0, 0, 10, pal, "Mufasa", true);
         bots = [];
-        for (let i = 0; i < 8; i++) bots.push(spawnBot(i));
+        for (let i = 0; i < 7; i++) bots.push(spawnBot(i));
         foods = [];
         sparks = [];
-        spawnRandomFoods(280);
+        spawnRandomFoods(220);
         kills = 0;
         inMenu = false;
         gameOver = false;
         camX = 0;
         camY = 0;
-        lenEl.textContent = "0";
+        lenEl.textContent = String(Math.floor(player.score));
         killEl.textContent = "0";
         nitroEl.textContent = "";
         menuOverlay.classList.remove("show");
@@ -468,8 +525,8 @@ SCRIPT_BLOCK = dedent(
           e.preventDefault();
           e.stopPropagation();
         }
-        if (left) { keys.left = down; if (down) mouseActive = false; }
-        if (right) { keys.right = down; if (down) mouseActive = false; }
+        if (left) { keys.left = down; if (down) { mouseActive = false; joyActive = false; } }
+        if (right) { keys.right = down; if (down) { mouseActive = false; joyActive = false; } }
         if (boost) keys.boost = down;
         if (down && (k === "enter" || k === " ")) {
           if (inMenu || gameOver) startMatch();
@@ -501,14 +558,55 @@ SCRIPT_BLOCK = dedent(
         mouseScreenY = e.clientY - rect.top;
         mouseActive = true;
       });
-      canvas.addEventListener("touchmove", (e) => {
+
+      // Controle do Joystick analógico (pointer + touch)
+      function updateJoystick(clientX, clientY) {
+        const rect = joyZone.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const maxR = rect.width * 0.36;
+
+        let dx = clientX - cx;
+        let dy = clientY - cy;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist > 4) {
+          joyAngle = Math.atan2(dy, dx);
+          joyActive = true;
+          mouseActive = false;
+          keys.left = false;
+          keys.right = false;
+        }
+        joyBoost = dist > maxR * 0.85;
+
+        const clamped = Math.min(dist, maxR);
+        const kx = dist > 0.001 ? (dx / dist) * clamped : 0;
+        const ky = dist > 0.001 ? (dy / dist) * clamped : 0;
+        joyKnob.style.transform = `translate(${kx.toFixed(1)}px, ${ky.toFixed(1)}px)`;
+      }
+
+      function resetJoystick() {
+        joyActive = false;
+        joyBoost = false;
+        joyKnob.style.transform = "translate(0px, 0px)";
+      }
+
+      joyZone.addEventListener("pointerdown", (e) => {
         e.preventDefault();
-        if (!e.touches.length) return;
-        const rect = canvas.getBoundingClientRect();
-        mouseScreenX = e.touches[0].clientX - rect.left;
-        mouseScreenY = e.touches[0].clientY - rect.top;
-        mouseActive = true;
-      }, { passive: false });
+        focusCanvas();
+        joyZone.setPointerCapture(e.pointerId);
+        updateJoystick(e.clientX, e.clientY);
+      });
+      joyZone.addEventListener("pointermove", (e) => {
+        if (!joyZone.hasPointerCapture(e.pointerId)) return;
+        e.preventDefault();
+        updateJoystick(e.clientX, e.clientY);
+      });
+      joyZone.addEventListener("pointerup", (e) => {
+        if (joyZone.hasPointerCapture(e.pointerId)) joyZone.releasePointerCapture(e.pointerId);
+        resetJoystick();
+      });
+      joyZone.addEventListener("pointercancel", resetJoystick);
 
       function bindHoldBtn(id, prop) {
         const el = document.getElementById(id);
@@ -516,7 +614,7 @@ SCRIPT_BLOCK = dedent(
           e.preventDefault();
           focusCanvas();
           keys[prop] = true;
-          if (prop === "left" || prop === "right") mouseActive = false;
+          if (prop === "left" || prop === "right") { mouseActive = false; joyActive = false; }
         });
         const stop = () => { keys[prop] = false; };
         el.addEventListener("pointerup", stop);
@@ -528,7 +626,8 @@ SCRIPT_BLOCK = dedent(
       bindHoldBtn("btnBoost", "boost");
 
       function dropFoodFromSnake(s) {
-        for (let i = 0; i < s.segs.length; i += 2) {
+        const step = Math.max(2, Math.floor(s.segs.length / 26));
+        for (let i = 0; i < s.segs.length; i += step) {
           const seg = s.segs[i];
           spawnFood(
             seg.x + (Math.random() - 0.5) * 14,
@@ -547,10 +646,10 @@ SCRIPT_BLOCK = dedent(
 
       function emitNitroSparks(s) {
         const tail = s.segs[s.segs.length - 1];
-        if (!tail) return;
-        for (let i = 0; i < 3; i++) {
-          const spread = (Math.random() - 0.5) * 1.4;
-          const spd = 1.2 + Math.random() * 2.4;
+        if (!tail || sparks.length > 90) return;
+        for (let i = 0; i < 2; i++) {
+          const spread = (Math.random() - 0.5) * 1.2;
+          const spd = 1.2 + Math.random() * 2.2;
           const backAngle = s.angle + Math.PI + spread;
           sparks.push({
             x: tail.x + (Math.random() - 0.5) * s.radius,
@@ -567,16 +666,32 @@ SCRIPT_BLOCK = dedent(
         if (s.isPlayer) {
           if (keys.left) s.angle -= 0.088;
           if (keys.right) s.angle += 0.088;
-          if (mouseActive && !keys.left && !keys.right) {
+
+          if (joyActive && !keys.left && !keys.right) {
+            const diff = normalizeAngle(joyAngle - s.angle);
+            s.angle += Math.max(-0.1, Math.min(0.1, diff));
+          } else if (mouseActive && !keys.left && !keys.right) {
             const cx = canvas.width / 2;
             const cy = canvas.height / 2;
             const desired = Math.atan2(mouseScreenY - cy, mouseScreenX - cx);
             const diff = normalizeAngle(desired - s.angle);
             s.angle += Math.max(-0.098, Math.min(0.098, diff));
           }
-          s.boost = keys.boost && s.segs.length > 14;
-          if (s.boost && tickCount % 4 === 0 && s.score > 0) {
-            s.score = Math.max(0, s.score - 0.25);
+
+          const wantsBoost = keys.boost || joyBoost;
+          s.boost = wantsBoost && s.score > MIN_SCORE_FOR_NITRO;
+
+          // Nitro consome tamanho/pontos de forma visível e solta orbe atrás
+          if (s.boost) {
+            s.score = Math.max(MIN_SCORE_FOR_NITRO, s.score - 0.14);
+            s.nitroDrainAcc += 0.14;
+            if (s.nitroDrainAcc >= 1.5) {
+              s.nitroDrainAcc = 0;
+              const tail = s.segs[s.segs.length - 1];
+              if (tail) spawnFood(tail.x, tail.y, 1, s.pal.light);
+            }
+          } else {
+            s.nitroDrainAcc = 0;
           }
         } else if (isBot) {
           s.aiTimer -= 1;
@@ -598,23 +713,27 @@ SCRIPT_BLOCK = dedent(
           s.boost = false;
         }
 
-        const speed = s.boost ? 4.7 : 2.75;
+        const speed = s.boost ? 4.75 : 2.75;
         const head = s.segs[0];
         const nx = head.x + Math.cos(s.angle) * speed;
         const ny = head.y + Math.sin(s.angle) * speed;
 
         s.segs.unshift({ x: nx, y: ny });
 
-        const desiredSegs = Math.max(14, Math.floor(26 + s.score * 0.9));
+        // Tamanho real reflete imediatamente o score (cresce ao comer, diminui no nitro)
+        const desiredSegs = Math.max(10, Math.floor(BASE_SEGS + s.score * 0.85));
         while (s.segs.length > desiredSegs) s.segs.pop();
 
-        s.radius = Math.min(19, 11 + s.score * 0.035);
+        s.radius = Math.min(18, 10.5 + Math.min(s.score, 120) * 0.035);
 
         if (s.boost) emitNitroSparks(s);
 
         for (let i = foods.length - 1; i >= 0; i--) {
           const f = foods[i];
-          if (Math.hypot(nx - f.x, ny - f.y) < s.radius + f.r + 3) {
+          const dx = nx - f.x;
+          const dy = ny - f.y;
+          const hitR = s.radius + f.r + 3;
+          if (dx * dx + dy * dy < hitR * hitR) {
             s.score += f.value;
             foods.splice(i, 1);
           }
@@ -631,9 +750,13 @@ SCRIPT_BLOCK = dedent(
         }
 
         for (const b of bots) {
+          const maxHitDist = player.radius + b.radius - 3;
+          const maxSq = maxHitDist * maxHitDist;
           for (let i = 2; i < b.segs.length; i += 2) {
             const seg = b.segs[i];
-            if (Math.hypot(pHead.x - seg.x, pHead.y - seg.y) < player.radius + b.radius - 3) {
+            const dx = pHead.x - seg.x;
+            const dy = pHead.y - seg.y;
+            if (dx * dx + dy * dy < maxSq) {
               endGame();
               return;
             }
@@ -647,9 +770,13 @@ SCRIPT_BLOCK = dedent(
           let killedByPlayer = false;
 
           if (!dead) {
+            const maxHitDist = b.radius + player.radius - 3;
+            const maxSq = maxHitDist * maxHitDist;
             for (let i = 2; i < player.segs.length; i += 2) {
               const seg = player.segs[i];
-              if (Math.hypot(bh.x - seg.x, bh.y - seg.y) < b.radius + player.radius - 3) {
+              const dx = bh.x - seg.x;
+              const dy = bh.y - seg.y;
+              if (dx * dx + dy * dy < maxSq) {
                 dead = true;
                 killedByPlayer = true;
                 break;
@@ -659,9 +786,13 @@ SCRIPT_BLOCK = dedent(
           if (!dead) {
             for (const other of all) {
               if (other === b || other === player) continue;
+              const maxHitDist = b.radius + other.radius - 3;
+              const maxSq = maxHitDist * maxHitDist;
               for (let i = 2; i < other.segs.length; i += 3) {
                 const seg = other.segs[i];
-                if (Math.hypot(bh.x - seg.x, bh.y - seg.y) < b.radius + other.radius - 3) {
+                const dx = bh.x - seg.x;
+                const dy = bh.y - seg.y;
+                if (dx * dx + dy * dy < maxSq) {
                   dead = true;
                   break;
                 }
@@ -703,30 +834,24 @@ SCRIPT_BLOCK = dedent(
           const sp = sparks[i];
           sp.x += sp.vx;
           sp.y += sp.vy;
-          sp.life -= 0.045;
+          sp.life -= 0.055;
           if (sp.life <= 0) sparks.splice(i, 1);
         }
       }
 
-      // Cobra 3D lisa e fofa baseada na imagem enviada:
-      // corpo liso com faixa bege inferior, cabeça redonda com bochecha vermelha, olho escuro, presas e língua bifurcada
+      // Desenho otimizado da cobra (sem gradientes/sombras pesadas por segmento para não travar)
       function drawSnake(s) {
         if (!s || !s.segs.length) return;
         ctx.save();
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
 
-        if (s.boost) {
-          ctx.shadowColor = s.pal.glow;
-          ctx.shadowBlur = 24;
-        }
-
         const total = s.segs.length;
+        const stride = total > 140 ? 2 : 1;
 
-        // Corpo liso e contínuo afinando suavemente até a cauda
-        for (let i = total - 1; i >= 1; i--) {
+        for (let i = total - 1; i >= stride; i -= stride) {
           const p1 = s.segs[i];
-          const p2 = s.segs[i - 1];
+          const p2 = s.segs[Math.max(0, i - stride)];
           const neckFactor = i < 4 ? 0.9 - i * 0.03 : 0.8;
           const taper = i < 4 ? neckFactor : Math.max(0.32, neckFactor * (1 - ((i - 3) / Math.max(1, total - 3)) * 0.58));
           const w = s.radius * 2 * taper;
@@ -738,10 +863,9 @@ SCRIPT_BLOCK = dedent(
           ctx.lineTo(p2.x, p2.y);
           ctx.stroke();
 
-          // Detalhe bege suave ao longo da lateral/ventre como na imagem
           if (w > 6) {
             ctx.strokeStyle = s.boost ? "#fef9c3" : s.pal.belly;
-            ctx.globalAlpha = 0.72;
+            ctx.globalAlpha = s.boost ? 0.85 : 0.68;
             ctx.lineWidth = w * 0.34;
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
@@ -751,23 +875,30 @@ SCRIPT_BLOCK = dedent(
           }
         }
 
-        // Ponta da cauda
         const tail = s.segs[total - 1];
         ctx.fillStyle = s.pal.main;
         ctx.beginPath();
         ctx.arc(tail.x, tail.y, s.radius * 0.32, 0, Math.PI * 2);
         ctx.fill();
 
-        // Cabeça lisa e arredondada
         const h = s.segs[0];
-        const pulse = s.boost ? 1 + Math.sin(tickCount * 0.45) * 0.07 : 1;
+        const pulse = s.boost ? 1 + Math.sin(tickCount * 0.45) * 0.08 : 1;
         const hr = s.radius * 1.18 * pulse;
 
         ctx.save();
         ctx.translate(h.x, h.y);
         ctx.rotate(s.angle);
 
-        // Língua vermelha bifurcada saindo para a frente/lado como na foto
+        if (s.boost) {
+          ctx.strokeStyle = "#fde047";
+          ctx.globalAlpha = 0.55;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(0, 0, hr * 1.32, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
         const tongueWave = Math.sin(tickCount * 0.16);
         if (tongueWave > -0.25) {
           const ext = hr * (0.95 + Math.max(0, tongueWave) * 0.45);
@@ -782,7 +913,6 @@ SCRIPT_BLOCK = dedent(
           ctx.stroke();
         }
 
-        // Presinhas brancas discretas na boca
         ctx.fillStyle = "#ffffff";
         for (const side of [-1, 1]) {
           ctx.beginPath();
@@ -793,29 +923,20 @@ SCRIPT_BLOCK = dedent(
           ctx.fill();
         }
 
-        // Cabeça 3D lisa com degradê suave
-        const headGrad = ctx.createRadialGradient(-hr * 0.25, -hr * 0.3, hr * 0.1, 0, 0, hr * 1.2);
-        headGrad.addColorStop(0, s.boost ? "#ffffff" : s.pal.light);
-        headGrad.addColorStop(0.55, s.pal.main);
-        headGrad.addColorStop(1, s.pal.dark);
-
-        ctx.fillStyle = headGrad;
+        ctx.fillStyle = s.boost ? s.pal.light : s.pal.main;
         ctx.beginPath();
         ctx.ellipse(hr * 0.1, 0, hr * 1.15, hr * 0.96, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Olho escuro redondo + bochecha vermelha redonda (como na foto)
         for (const side of [-1, 1]) {
           const ex = hr * 0.22;
           const ey = side * hr * 0.42;
 
-          // Bochecha vermelha
           ctx.fillStyle = s.pal.cheek;
           ctx.beginPath();
           ctx.arc(ex - hr * 0.08, ey + side * hr * 0.22, hr * 0.24, 0, Math.PI * 2);
           ctx.fill();
 
-          // Olho escuro redondo
           ctx.fillStyle = s.pal.eye;
           ctx.beginPath();
           ctx.arc(ex + hr * 0.14, ey, hr * 0.24, 0, Math.PI * 2);
@@ -854,28 +975,19 @@ SCRIPT_BLOCK = dedent(
 
         for (const f of foods) {
           ctx.fillStyle = f.color;
-          ctx.globalAlpha = 0.28;
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r * 2.1, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.globalAlpha = 1;
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
           ctx.fill();
         }
 
         for (const sp of sparks) {
-          ctx.save();
           ctx.globalAlpha = Math.max(0, sp.life);
           ctx.fillStyle = sp.color;
-          ctx.shadowColor = sp.color;
-          ctx.shadowBlur = 12;
           ctx.beginPath();
-          ctx.arc(sp.x, sp.y, 4.2 * sp.life + 1, 0, Math.PI * 2);
+          ctx.arc(sp.x, sp.y, 4 * sp.life + 1, 0, Math.PI * 2);
           ctx.fill();
-          ctx.restore();
         }
+        ctx.globalAlpha = 1;
 
         for (const b of bots) drawSnake(b);
         if (player && !gameOver) drawSnake(player);
@@ -911,7 +1023,7 @@ SCRIPT_BLOCK = dedent(
           for (const b of bots) updateSnake(b, true);
           checkCollisions();
           updateSparks();
-          if (foods.length < 240) spawnRandomFoods(24);
+          if (foods.length < 200) spawnRandomFoods(20);
           camX += (player.segs[0].x - camX) * 0.14;
           camY += (player.segs[0].y - camY) * 0.14;
           updateHud();
@@ -936,4 +1048,4 @@ FULL_HTML = (
     + "</html>"
 )
 
-components.html(FULL_HTML, height=640, scrolling=False)
+components.html(FULL_HTML, height=710, scrolling=False)
