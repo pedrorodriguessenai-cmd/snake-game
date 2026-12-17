@@ -3,7 +3,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 st.set_page_config(
-    page_title="Slither.io - Nitro & Menu",
+    page_title="GUERRILHA DO MUFASA",
     page_icon="🐍",
     layout="centered",
     initial_sidebar_state="collapsed",
@@ -130,8 +130,9 @@ STYLE_BLOCK = dedent(
       }
       .modal h2 {
         margin: 0 0 8px;
-        font-size: 25px;
+        font-size: 23px;
         font-weight: 800;
+        letter-spacing: 0.4px;
       }
       .menu-sub {
         margin: 0 0 16px;
@@ -241,13 +242,13 @@ BODY_BLOCK = dedent(
 
         <div class="overlay show" id="menuOverlay">
           <div class="modal">
-            <h2>🐍 Slither Arena</h2>
+            <h2>🐍 GUERRILHA DO MUFASA</h2>
             <p class="menu-sub">Configure sua cobra e o fundo antes de começar</p>
             <div class="menu-group">
               <label for="menuSnakeColor">🎨 Cor da Cobra</label>
               <select id="menuSnakeColor">
+                <option value="lime">Verde Folha (Estilo 3D)</option>
                 <option value="cyan">Ciano Neon</option>
-                <option value="emerald">Esmeralda</option>
                 <option value="crimson">Carmesim</option>
                 <option value="gold">Ouro</option>
                 <option value="violet">Violeta</option>
@@ -315,17 +316,18 @@ SCRIPT_BLOCK = dedent(
       const finalHiEl = document.getElementById("finalHi");
 
       const WORLD_R = 1450;
-      const STORAGE_KEY = "slither_pretty_hi_v1";
+      const STORAGE_KEY = "guerrilha_mufasa_3d_hi_v1";
       let highScore = Number(localStorage.getItem(STORAGE_KEY) || 0);
       hiEl.textContent = String(highScore);
 
+      // Paletas inspiradas em cobrinha 3D low-poly com ventre/faixa clara e íris vibrante
       const PLAYER_PALETTES = {
-        cyan:    { main: "#06b6d4", light: "#67e8f9", stripe: "#cffafe", dark: "#0e7490", glow: "rgba(34, 211, 238, 0.9)" },
-        emerald: { main: "#10b981", light: "#6ee7b7", stripe: "#d1fae5", dark: "#047857", glow: "rgba(52, 211, 153, 0.9)" },
-        crimson: { main: "#ef4444", light: "#fca5a5", stripe: "#fee2e2", dark: "#b91c1c", glow: "rgba(248, 113, 113, 0.9)" },
-        gold:    { main: "#f59e0b", light: "#fde047", stripe: "#fef9c3", dark: "#b45309", glow: "rgba(250, 204, 21, 0.95)" },
-        violet:  { main: "#8b5cf6", light: "#c4b5fd", stripe: "#ede9fe", dark: "#5b21b6", glow: "rgba(167, 139, 250, 0.9)" },
-        coral:   { main: "#f97316", light: "#fdba74", stripe: "#ffedd5", dark: "#c2410c", glow: "rgba(251, 146, 60, 0.9)" },
+        lime:    { main: "#84cc16", light: "#bef264", belly: "#eab308", dark: "#3f6212", iris: "#dc2626", glow: "rgba(190, 242, 100, 0.92)" },
+        cyan:    { main: "#06b6d4", light: "#67e8f9", belly: "#bae6fd", dark: "#155e75", iris: "#2563eb", glow: "rgba(34, 211, 238, 0.92)" },
+        crimson: { main: "#ef4444", light: "#fca5a5", belly: "#fde68a", dark: "#991b1b", iris: "#f59e0b", glow: "rgba(248, 113, 113, 0.92)" },
+        gold:    { main: "#eab308", light: "#fef08a", belly: "#fef9c3", dark: "#854d0e", iris: "#dc2626", glow: "rgba(250, 204, 21, 0.95)" },
+        violet:  { main: "#8b5cf6", light: "#c4b5fd", belly: "#f3e8ff", dark: "#5b21b6", iris: "#ec4899", glow: "rgba(167, 139, 250, 0.92)" },
+        coral:   { main: "#f97316", light: "#fdba74", belly: "#ffedd5", dark: "#9a3412", iris: "#dc2626", glow: "rgba(251, 146, 60, 0.92)" },
       };
 
       const BG_THEMES = {
@@ -336,16 +338,16 @@ SCRIPT_BLOCK = dedent(
       };
 
       const BOT_COLORS = [
-        { main: "#f43f5e", light: "#fda4af", stripe: "#ffe4e6", dark: "#be123c", glow: "rgba(251,113,133,0.75)" },
-        { main: "#eab308", light: "#fef08a", stripe: "#fefce8", dark: "#a16207", glow: "rgba(250,204,21,0.75)" },
-        { main: "#a855f7", light: "#e9d5ff", stripe: "#f3e8ff", dark: "#7e22ce", glow: "rgba(192,132,252,0.75)" },
-        { main: "#ec4899", light: "#fbcfe8", stripe: "#fce7f3", dark: "#be185d", glow: "rgba(244,114,182,0.75)" },
-        { main: "#3b82f6", light: "#93c5fd", stripe: "#dbeafe", dark: "#1d4ed8", glow: "rgba(96,165,250,0.75)" },
-        { main: "#14b8a6", light: "#99f6e4", stripe: "#ccfbf1", dark: "#0f766e", glow: "rgba(45,212,191,0.75)" },
+        { main: "#f43f5e", light: "#fda4af", belly: "#fecdd3", dark: "#9f1239", iris: "#facc15", glow: "rgba(251,113,133,0.75)" },
+        { main: "#eab308", light: "#fef08a", belly: "#fef9c3", dark: "#854d0e", iris: "#ef4444", glow: "rgba(250,204,21,0.75)" },
+        { main: "#a855f7", light: "#e9d5ff", belly: "#f3e8ff", dark: "#6b21a8", iris: "#38bdf8", glow: "rgba(192,132,252,0.75)" },
+        { main: "#22c55e", light: "#86efac", belly: "#fde68a", dark: "#166534", iris: "#ef4444", glow: "rgba(74,222,128,0.75)" },
+        { main: "#3b82f6", light: "#93c5fd", belly: "#dbeafe", dark: "#1e40af", iris: "#f59e0b", glow: "rgba(96,165,250,0.75)" },
+        { main: "#ec4899", light: "#fbcfe8", belly: "#fce7f3", dark: "#9d174d", iris: "#38bdf8", glow: "rgba(244,114,182,0.75)" },
       ];
       const BOT_NAMES = ["Viper", "CobraX", "Neon", "Sly", "Nagini", "Zara", "Flash", "Kobra"];
 
-      let selectedColor = "cyan";
+      let selectedColor = "lime";
       let selectedBg = "abyss";
 
       let player = null;
@@ -378,7 +380,7 @@ SCRIPT_BLOCK = dedent(
       function makeSnake(x, y, angle, length, pal, name, isPlayer) {
         const segs = [];
         for (let i = 0; i < length; i++) {
-          segs.push({ x: x - Math.cos(angle) * i * 5, y: y - Math.sin(angle) * i * 5 });
+          segs.push({ x: x - Math.cos(angle) * i * 5.5, y: y - Math.sin(angle) * i * 5.5 });
         }
         return {
           name,
@@ -386,7 +388,7 @@ SCRIPT_BLOCK = dedent(
           pal,
           angle,
           segs,
-          radius: 11,
+          radius: 11.5,
           score: 0,
           boost: false,
           aiTimer: 0,
@@ -423,9 +425,9 @@ SCRIPT_BLOCK = dedent(
       function startMatch() {
         selectedColor = menuSnakeColor.value;
         selectedBg = menuBgTheme.value;
-        const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.cyan;
+        const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.lime;
 
-        player = makeSnake(0, 0, 0, 26, pal, "Você", true);
+        player = makeSnake(0, 0, 0, 26, pal, "Mufasa", true);
         bots = [];
         for (let i = 0; i < 8; i++) bots.push(spawnBot(i));
         foods = [];
@@ -606,7 +608,7 @@ SCRIPT_BLOCK = dedent(
         const desiredSegs = Math.max(14, Math.floor(26 + s.score * 0.9));
         while (s.segs.length > desiredSegs) s.segs.pop();
 
-        s.radius = Math.min(20, 10.5 + s.score * 0.04);
+        s.radius = Math.min(19, 11 + s.score * 0.035);
 
         if (s.boost) emitNitroSparks(s);
 
@@ -706,7 +708,8 @@ SCRIPT_BLOCK = dedent(
         }
       }
 
-      // Cobra elegante e contínua (corpo fluido com brilho suave e olhos fofos/expressivos)
+      // Cobra proporcional inspirada na referência 3D low-poly:
+      // cabeça bem definida com olhos grandes e brilho, pescoço suave e corpo que afina até a cauda
       function drawSnake(s) {
         if (!s || !s.segs.length) return;
         ctx.save();
@@ -720,34 +723,36 @@ SCRIPT_BLOCK = dedent(
 
         const total = s.segs.length;
 
-        // Desenha o corpo como trilha contínua afinando suavemente até a ponta da cauda
+        // Corpo com proporção equilibrada (pescoço ~0.78x da cabeça, afinando até ~0.34x na cauda)
         for (let i = total - 1; i >= 1; i--) {
           const p1 = s.segs[i];
           const p2 = s.segs[i - 1];
-          const tailFactor = Math.max(0.28, 1 - (i / total) * 0.72);
-          const w = s.radius * 2 * tailFactor;
+          const t = i / Math.max(1, total - 1);
+          const neckDip = i < 4 ? 0.88 - i * 0.025 : 0.78;
+          const taper = i < 4 ? neckDip : Math.max(0.34, neckDip * (1 - ((i - 3) / Math.max(1, total - 3)) * 0.56));
+          const w = s.radius * 2 * taper;
 
-          // Contorno sutil escuro para destacar a cobra no fundo
+          // Sombra / contorno facetado sutil
           ctx.strokeStyle = s.pal.dark;
-          ctx.lineWidth = w + 2.5;
+          ctx.lineWidth = w + 2.4;
           ctx.beginPath();
           ctx.moveTo(p1.x, p1.y);
           ctx.lineTo(p2.x, p2.y);
           ctx.stroke();
 
-          // Corpo principal
-          ctx.strokeStyle = s.boost ? s.pal.light : s.pal.main;
+          // Face principal da cobra
+          ctx.strokeStyle = s.boost ? s.pal.light : (i % 2 === 0 ? s.pal.main : s.pal.light);
           ctx.lineWidth = w;
           ctx.beginPath();
           ctx.moveTo(p1.x, p1.y);
           ctx.lineTo(p2.x, p2.y);
           ctx.stroke();
 
-          // Faixa central elegante ao longo das costas
-          if (i % 2 === 0 && w > 8) {
-            ctx.strokeStyle = s.boost ? "#ffffff" : s.pal.stripe;
-            ctx.globalAlpha = s.boost ? 0.85 : 0.45;
-            ctx.lineWidth = w * 0.34;
+          // Faixa/ventre claro ao longo do corpo (lembrando o detalhe dourado/claro da foto)
+          if (w > 6) {
+            ctx.strokeStyle = s.boost ? "#ffffff" : s.pal.belly;
+            ctx.globalAlpha = s.boost ? 0.85 : 0.65;
+            ctx.lineWidth = w * 0.36;
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
@@ -756,51 +761,85 @@ SCRIPT_BLOCK = dedent(
           }
         }
 
-        // Ponta arredondada na cauda
+        // Ponta da cauda
         const tail = s.segs[total - 1];
         ctx.fillStyle = s.pal.main;
         ctx.beginPath();
-        ctx.arc(tail.x, tail.y, s.radius * 0.28, 0, Math.PI * 2);
+        ctx.arc(tail.x, tail.y, s.radius * 0.34, 0, Math.PI * 2);
         ctx.fill();
 
-        // Cabeça limpa e harmoniosa
+        // Cabeça proporcional com facetas suaves, focinho e olhos expressivos
         const h = s.segs[0];
-        const pulse = s.boost ? 1 + Math.sin(tickCount * 0.45) * 0.08 : 1;
-        const hr = s.radius * pulse;
+        const pulse = s.boost ? 1 + Math.sin(tickCount * 0.45) * 0.07 : 1;
+        const hr = s.radius * 1.18 * pulse;
 
         ctx.save();
         ctx.translate(h.x, h.y);
         ctx.rotate(s.angle);
 
-        const headGrad = ctx.createRadialGradient(-hr * 0.2, -hr * 0.25, hr * 0.1, 0, 0, hr * 1.15);
-        headGrad.addColorStop(0, s.boost ? "#ffffff" : s.pal.light);
-        headGrad.addColorStop(0.55, s.pal.main);
-        headGrad.addColorStop(1, s.pal.dark);
-
-        ctx.fillStyle = headGrad;
+        // Base facetada da cabeça (hexágono arredondado low-poly)
+        ctx.fillStyle = s.boost ? "#ffffff" : s.pal.main;
+        ctx.strokeStyle = s.pal.dark;
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.ellipse(hr * 0.12, 0, hr * 1.14, hr * 1.02, 0, 0, Math.PI * 2);
+        ctx.moveTo(hr * 1.18, 0);
+        ctx.lineTo(hr * 0.55, -hr * 0.78);
+        ctx.lineTo(-hr * 0.45, -hr * 0.92);
+        ctx.lineTo(-hr * 0.92, -hr * 0.48);
+        ctx.lineTo(-hr * 0.92, hr * 0.48);
+        ctx.lineTo(-hr * 0.45, hr * 0.92);
+        ctx.lineTo(hr * 0.55, hr * 0.78);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Faceta superior iluminada (efeito 3D)
+        ctx.fillStyle = s.boost ? "#fef9c3" : s.pal.light;
+        ctx.globalAlpha = 0.55;
+        ctx.beginPath();
+        ctx.moveTo(hr * 0.95, 0);
+        ctx.lineTo(hr * 0.45, -hr * 0.68);
+        ctx.lineTo(-hr * 0.35, -hr * 0.75);
+        ctx.lineTo(-hr * 0.1, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // Narinas no focinho
+        ctx.fillStyle = s.pal.dark;
+        ctx.beginPath();
+        ctx.arc(hr * 0.86, -hr * 0.2, hr * 0.08, 0, Math.PI * 2);
+        ctx.arc(hr * 0.86, hr * 0.2, hr * 0.08, 0, Math.PI * 2);
         ctx.fill();
 
-        // Olhos grandes, limpos e expressivos
+        // Olhos grandes com íris colorida e reflexo branco (inspirados na foto)
         for (const side of [-1, 1]) {
-          const ex = hr * 0.32;
-          const ey = side * hr * 0.48;
-          const er = hr * 0.36;
+          const ex = hr * 0.25;
+          const ey = side * hr * 0.58;
+          const er = hr * 0.42;
 
+          // Esclera branca
           ctx.fillStyle = "#ffffff";
           ctx.beginPath();
           ctx.arc(ex, ey, er, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.fillStyle = "#0f172a";
+          // Íris colorida
+          ctx.fillStyle = s.pal.iris;
           ctx.beginPath();
-          ctx.arc(ex + er * 0.28, ey, er * 0.52, 0, Math.PI * 2);
+          ctx.arc(ex + er * 0.22, ey + side * er * 0.08, er * 0.64, 0, Math.PI * 2);
           ctx.fill();
 
+          // Pupila escura
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath();
+          ctx.arc(ex + er * 0.34, ey + side * er * 0.1, er * 0.34, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Ponto de brilho branco
           ctx.fillStyle = "#ffffff";
           ctx.beginPath();
-          ctx.arc(ex + er * 0.1, ey - er * 0.22, er * 0.2, 0, Math.PI * 2);
+          ctx.arc(ex + er * 0.06, ey - er * 0.28, er * 0.22, 0, Math.PI * 2);
           ctx.fill();
         }
 
