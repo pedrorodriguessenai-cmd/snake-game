@@ -127,7 +127,7 @@ STYLE_BLOCK = dedent(
         border-radius: 16px;
         text-align: center;
         width: 100%;
-        max-width: 395px;
+        max-width: 410px;
         max-height: 96%;
         overflow-y: auto;
         border: 1px solid #334155;
@@ -188,17 +188,17 @@ STYLE_BLOCK = dedent(
       .swatch-btn {
         height: 34px;
         border-radius: 10px;
-        border: 2px solid rgba(255, 255, 255, 0.18);
+        border: 2px solid rgba(255, 255, 255, 0.22);
         cursor: pointer;
         transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
         padding: 0;
       }
       .swatch-btn:hover {
-        transform: scale(1.06);
+        transform: scale(1.07);
       }
       .swatch-btn.active {
         border-color: #ffffff;
-        box-shadow: 0 0 0 2px #38bdf8, 0 0 12px rgba(56, 189, 248, 0.6);
+        box-shadow: 0 0 0 2px #38bdf8, 0 0 14px rgba(56, 189, 248, 0.75);
         transform: scale(1.08);
       }
       .menu-group select {
@@ -246,6 +246,7 @@ STYLE_BLOCK = dedent(
         font-size: 15px;
       }
 
+      /* Joystick à DIREITA e Nitro à ESQUERDA */
       .in-game-mobile {
         display: none;
         position: absolute;
@@ -256,9 +257,34 @@ STYLE_BLOCK = dedent(
       .in-game-mobile.enabled {
         display: block;
       }
+      .mobile-nitro-btn {
+        position: absolute;
+        left: 22px;
+        bottom: 26px;
+        width: 82px;
+        height: 82px;
+        border-radius: 50%;
+        border: 2px solid #fef08a;
+        background: radial-gradient(circle at 35% 30%, #fde047, #f59e0b);
+        color: #111827;
+        font-size: 13px;
+        font-weight: 900;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
+        touch-action: none;
+        pointer-events: all;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        line-height: 1.15;
+      }
+      .mobile-nitro-btn:active {
+        transform: scale(0.94);
+      }
       .joy-zone {
         position: absolute;
-        left: 20px;
+        right: 20px;
         bottom: 20px;
         width: 118px;
         height: 118px;
@@ -284,31 +310,6 @@ STYLE_BLOCK = dedent(
         pointer-events: none;
         transform: translate(0px, 0px);
       }
-      .mobile-nitro-btn {
-        position: absolute;
-        right: 22px;
-        bottom: 26px;
-        width: 82px;
-        height: 82px;
-        border-radius: 50%;
-        border: 2px solid #fef08a;
-        background: radial-gradient(circle at 35% 30%, #fde047, #f59e0b);
-        color: #111827;
-        font-size: 13px;
-        font-weight: 900;
-        cursor: pointer;
-        box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
-        touch-action: none;
-        pointer-events: all;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        line-height: 1.15;
-      }
-      .mobile-nitro-btn:active {
-        transform: scale(0.94);
-      }
       .hint {
         margin-top: 8px;
         font-size: 12.5px;
@@ -333,33 +334,39 @@ BODY_BLOCK = dedent(
         <div class="leaderboard" id="board"></div>
 
         <div class="in-game-mobile" id="inGameMobile">
-          <div class="joy-zone" id="joyZone" aria-label="Joystick">
-            <div class="joy-knob" id="joyKnob"></div>
-          </div>
           <button type="button" class="mobile-nitro-btn" id="mobileNitroBtn">
             <span>⚡</span>
             <span>NITRO</span>
           </button>
+          <div class="joy-zone" id="joyZone" aria-label="Joystick">
+            <div class="joy-knob" id="joyKnob"></div>
+          </div>
         </div>
 
         <div class="overlay show" id="menuOverlay">
           <div class="modal">
             <h2 class="title-3d">🐍 GUERRILHA DO MUFASA</h2>
-            <p class="menu-sub">Escolha a cor da sua cobra; os rivais vêm em cores sortidas</p>
+            <p class="menu-sub">Escolha uma cor vibrante para sua cobra e configure a partida</p>
 
             <div class="preview-box">
               <canvas id="snakePreviewCanvas" width="190" height="82"></canvas>
             </div>
 
             <div class="menu-group">
-              <label>🎨 Escolha a Cor da Sua Cobra</label>
+              <label>🎨 Cores Animadas e Brilhantes da Cobra</label>
               <div class="color-swatches" id="colorSwatches">
-                <button type="button" class="swatch-btn active" data-color="pastel_green" style="background:#68d37b" title="Verde Suave"></button>
-                <button type="button" class="swatch-btn" data-color="cyan" style="background:#4fd1c5" title="Ciano Suave"></button>
-                <button type="button" class="swatch-btn" data-color="crimson" style="background:#f87171" title="Vermelho Suave"></button>
-                <button type="button" class="swatch-btn" data-color="gold" style="background:#facc15" title="Amarelo Ouro"></button>
-                <button type="button" class="swatch-btn" data-color="violet" style="background:#a78bfa" title="Lilás"></button>
-                <button type="button" class="swatch-btn" data-color="coral" style="background:#fb923c" title="Coral"></button>
+                <button type="button" class="swatch-btn active" data-color="neon_green" style="background:#39ff14" title="Verde Neon"></button>
+                <button type="button" class="swatch-btn" data-color="electric_cyan" style="background:#00f5ff" title="Ciano Elétrico"></button>
+                <button type="button" class="swatch-btn" data-color="hot_pink" style="background:#ff2a85" title="Rosa Choque"></button>
+                <button type="button" class="swatch-btn" data-color="sun_yellow" style="background:#ffe600" title="Amarelo Sol"></button>
+                <button type="button" class="swatch-btn" data-color="neon_purple" style="background:#b537ff" title="Roxo Neon"></button>
+                <button type="button" class="swatch-btn" data-color="bright_orange" style="background:#ff6b00" title="Laranja Brilhante"></button>
+                <button type="button" class="swatch-btn" data-color="electric_blue" style="background:#2979ff" title="Azul Elétrico"></button>
+                <button type="button" class="swatch-btn" data-color="laser_magenta" style="background:#ff00aa" title="Magenta Laser"></button>
+                <button type="button" class="swatch-btn" data-color="vibrant_lime" style="background:#aaff00" title="Limão Vibrante"></button>
+                <button type="button" class="swatch-btn" data-color="neon_coral" style="background:#ff4d4d" title="Coral Neon"></button>
+                <button type="button" class="swatch-btn" data-color="glow_aqua" style="background:#00ffaa" title="Turquesa Brilho"></button>
+                <button type="button" class="swatch-btn" data-color="radiant_gold" style="background:#ffbe0b" title="Ouro Radiante"></button>
               </div>
             </div>
 
@@ -386,7 +393,7 @@ BODY_BLOCK = dedent(
               <label for="menuMobileMode">📱 Controles na Tela (Celular)</label>
               <select id="menuMobileMode">
                 <option value="off">Desligado (Teclado + Clique do Mouse)</option>
-                <option value="on">Ligado (Joystick + Botão Nitro na Tela)</option>
+                <option value="on">Ligado (Nitro à Esquerda + Joystick à Direita)</option>
               </select>
             </div>
 
@@ -407,7 +414,7 @@ BODY_BLOCK = dedent(
       </div>
 
       <div class="hint">
-        PC: <b>A/D</b> ou <b>←/→</b> viram, <b>W/↑/Espaço</b> ou <b>Clique do Mouse</b> ativam o <b>Nitro</b>. Celular: ative o <b>Joystick + Nitro</b> no menu.
+        PC: <b>A/D</b> ou <b>←/→</b> viram, <b>W/↑/Espaço</b> ou <b>Clique do Mouse</b> ativam o <b>Nitro</b>. Celular: ative no menu para usar <b>Nitro (esquerda)</b> e <b>Joystick (direita)</b>.
       </div>
     """
 )
@@ -448,17 +455,23 @@ SCRIPT_BLOCK = dedent(
       const WORLD_R = 1450;
       const MIN_SCORE_FOR_NITRO = 4;
       const BASE_SEGS = 18;
-      const STORAGE_KEY = "guerrilha_mufasa_psy_v7_hi";
+      const STORAGE_KEY = "guerrilha_mufasa_final_v8_hi";
       let highScore = Number(localStorage.getItem(STORAGE_KEY) || 0);
       hiEl.textContent = String(highScore);
 
       const PLAYER_PALETTES = {
-        pastel_green: { main: "#68d37b", light: "#8be89c", belly: "#d8b48a", dark: "#3d944d", eye: "#242449", cheek: "#ef4423", tongue: "#ef4423", glow: "#8be89c" },
-        cyan:         { main: "#4fd1c5", light: "#81e6d9", belly: "#e6d2b5", dark: "#2c7a7b", eye: "#1e293b", cheek: "#ef4444", tongue: "#ef4444", glow: "#81e6d9" },
-        crimson:      { main: "#f87171", light: "#fca5a5", belly: "#f3d5b5", dark: "#b91c1c", eye: "#1e1b4b", cheek: "#fb923c", tongue: "#dc2626", glow: "#fca5a5" },
-        gold:         { main: "#facc15", light: "#fde047", belly: "#fef3c7", dark: "#ca8a04", eye: "#1e293b", cheek: "#ef4444", tongue: "#ef4444", glow: "#fde047" },
-        violet:       { main: "#a78bfa", light: "#c4b5fd", belly: "#ede9fe", dark: "#6d28d9", eye: "#1e1b4b", cheek: "#f43f5e", tongue: "#f43f5e", glow: "#c4b5fd" },
-        coral:        { main: "#fb923c", light: "#fdba74", belly: "#ffedd5", dark: "#c2410c", eye: "#1e293b", cheek: "#ef4444", tongue: "#ef4444", glow: "#fdba74" },
+        neon_green:    { main: "#39ff14", light: "#8aff70", belly: "#e9d5a1", dark: "#169c00", eye: "#171738", cheek: "#ff2a55", tongue: "#ff1e42", glow: "#39ff14" },
+        electric_cyan: { main: "#00f5ff", light: "#7cfaff", belly: "#f0e2c2", dark: "#008b99", eye: "#141e30", cheek: "#ff3b6b", tongue: "#ff2456", glow: "#00f5ff" },
+        hot_pink:      { main: "#ff2a85", light: "#ff7cb5", belly: "#f8dfc8", dark: "#9e0047", eye: "#1e1035", cheek: "#ffe600", tongue: "#ff0055", glow: "#ff2a85" },
+        sun_yellow:    { main: "#ffe600", light: "#fff37a", belly: "#fff7db", dark: "#b38f00", eye: "#1a1a2e", cheek: "#ff2e36", tongue: "#ff1e2d", glow: "#ffe600" },
+        neon_purple:   { main: "#b537ff", light: "#d68aff", belly: "#efe0ff", dark: "#6200b3", eye: "#160d29", cheek: "#00f5ff", tongue: "#ff2a85", glow: "#b537ff" },
+        bright_orange: { main: "#ff6b00", light: "#ffa35c", belly: "#ffe3c2", dark: "#a83800", eye: "#1d1226", cheek: "#ffe600", tongue: "#ff1a1a", glow: "#ff6b00" },
+        electric_blue: { main: "#2979ff", light: "#7ab0ff", belly: "#dceaff", dark: "#0d3fa8", eye: "#0f172a", cheek: "#ff4081", tongue: "#ff1744", glow: "#448aff" },
+        laser_magenta: { main: "#ff00aa", light: "#ff70d0", belly: "#ffd6f2", dark: "#990066", eye: "#1a0b2e", cheek: "#00ffcc", tongue: "#ff0066", glow: "#ff00aa" },
+        vibrant_lime:  { main: "#aaff00", light: "#ceff66", belly: "#f0ffd1", dark: "#5c9900", eye: "#16202a", cheek: "#ff3d7f", tongue: "#ff1f5a", glow: "#aaff00" },
+        neon_coral:    { main: "#ff4d4d", light: "#ff9494", belly: "#ffe0d6", dark: "#a61c1c", eye: "#1c1226", cheek: "#ffe600", tongue: "#ff0033", glow: "#ff4d4d" },
+        glow_aqua:     { main: "#00ffaa", light: "#7affd4", belly: "#dcfce7", dark: "#009966", eye: "#0f172a", cheek: "#ff477e", tongue: "#ff1e56", glow: "#00ffaa" },
+        radiant_gold:  { main: "#ffbe0b", light: "#ffd966", belly: "#fff3c4", dark: "#a67300", eye: "#1c162b", cheek: "#ff3366", tongue: "#ff1144", glow: "#ffbe0b" },
       };
 
       const BG_THEMES = {
@@ -472,22 +485,22 @@ SCRIPT_BLOCK = dedent(
 
       function randomAssortedPalette() {
         const hue = Math.floor(Math.random() * 360);
-        const sat = 78 + Math.floor(Math.random() * 20);
-        const light = 54 + Math.floor(Math.random() * 14);
+        const sat = 85 + Math.floor(Math.random() * 15);
+        const light = 56 + Math.floor(Math.random() * 14);
         const cheekHue = (hue + 145 + Math.floor(Math.random() * 70)) % 360;
         return {
           main: `hsl(${hue}, ${sat}%, ${light}%)`,
-          light: `hsl(${hue}, ${Math.min(100, sat + 8)}%, ${Math.min(82, light + 16)}%)`,
-          belly: `hsl(${(hue + 32) % 360}, 62%, 78%)`,
-          dark: `hsl(${hue}, ${sat}%, ${Math.max(22, light - 24)}%)`,
+          light: `hsl(${hue}, 100%, ${Math.min(84, light + 18)}%)`,
+          belly: `hsl(${(hue + 32) % 360}, 65%, 80%)`,
+          dark: `hsl(${hue}, ${sat}%, ${Math.max(24, light - 24)}%)`,
           eye: "#1e1b4b",
-          cheek: `hsl(${cheekHue}, 92%, 60%)`,
-          tongue: `hsl(${(hue + 180) % 360}, 92%, 58%)`,
+          cheek: `hsl(${cheekHue}, 95%, 62%)`,
+          tongue: `hsl(${(hue + 180) % 360}, 95%, 58%)`,
           glow: `hsl(${hue}, 100%, 66%)`,
         };
       }
 
-      let selectedColor = "pastel_green";
+      let selectedColor = "neon_green";
       let selectedBg = "abyss";
       let psyMode = "psy_neon";
       let mobileControlsEnabled = false;
@@ -543,7 +556,7 @@ SCRIPT_BLOCK = dedent(
 
       function drawPreviewSnake() {
         psyMode = menuPsyMode.value;
-        const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.pastel_green;
+        const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.neon_green;
         pCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
 
         const segs = [];
@@ -622,7 +635,7 @@ SCRIPT_BLOCK = dedent(
         resetJoystick();
         mobileNitroHeld = false;
 
-        const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.pastel_green;
+        const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.neon_green;
         player = makeSnake(0, 0, 0, 10, pal, "Mufasa", true);
         bots = [];
         for (let i = 0; i < 7; i++) bots.push(spawnBot(i));
@@ -993,9 +1006,9 @@ SCRIPT_BLOCK = dedent(
 
         if ((isAcid || isNeon || s.boost) && total > 2) {
           targetCtx.save();
-          targetCtx.globalAlpha = s.boost ? 0.34 : (isAcid ? 0.24 : 0.16);
+          targetCtx.globalAlpha = s.boost ? 0.36 : (isAcid ? 0.25 : 0.18);
           targetCtx.strokeStyle = isAcid ? psyColor((s.hueOffset || 0) + 60, 100, 62) : s.pal.glow;
-          targetCtx.lineWidth = s.radius * (s.boost ? 2.85 : 2.45);
+          targetCtx.lineWidth = s.radius * (s.boost ? 2.9 : 2.5);
           targetCtx.beginPath();
           targetCtx.moveTo(s.segs[0].x, s.segs[0].y);
           for (let i = 2; i < total; i += Math.max(2, stride * 2)) {
