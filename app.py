@@ -239,7 +239,6 @@ BODY_BLOCK = dedent(
         </div>
         <div class="leaderboard" id="board"></div>
 
-        <!-- Menu Inicial Antes de Começar a Partida -->
         <div class="overlay show" id="menuOverlay">
           <div class="modal">
             <h2>🐍 Slither Arena</h2>
@@ -248,11 +247,11 @@ BODY_BLOCK = dedent(
               <label for="menuSnakeColor">🎨 Cor da Cobra</label>
               <select id="menuSnakeColor">
                 <option value="cyan">Ciano Neon</option>
-                <option value="emerald">Esmeralda Selvagem</option>
-                <option value="crimson">Carmesim Real</option>
-                <option value="gold">Ouro Imperial</option>
-                <option value="violet">Violeta Elétrica</option>
-                <option value="coral">Coral Vibrante</option>
+                <option value="emerald">Esmeralda</option>
+                <option value="crimson">Carmesim</option>
+                <option value="gold">Ouro</option>
+                <option value="violet">Violeta</option>
+                <option value="coral">Coral</option>
               </select>
             </div>
             <div class="menu-group">
@@ -268,7 +267,6 @@ BODY_BLOCK = dedent(
           </div>
         </div>
 
-        <!-- Tela de Fim de Jogo -->
         <div class="overlay" id="overOverlay">
           <div class="modal">
             <h2 class="over-title">Fim de Jogo</h2>
@@ -317,17 +315,17 @@ SCRIPT_BLOCK = dedent(
       const finalHiEl = document.getElementById("finalHi");
 
       const WORLD_R = 1450;
-      const STORAGE_KEY = "slither_nitro_hi_v1";
+      const STORAGE_KEY = "slither_pretty_hi_v1";
       let highScore = Number(localStorage.getItem(STORAGE_KEY) || 0);
       hiEl.textContent = String(highScore);
 
       const PLAYER_PALETTES = {
-        cyan:    { main: "#06b6d4", light: "#67e8f9", dark: "#164e63", glow: "rgba(34, 211, 238, 0.85)" },
-        emerald: { main: "#10b981", light: "#6ee7b7", dark: "#064e3b", glow: "rgba(52, 211, 153, 0.85)" },
-        crimson: { main: "#ef4444", light: "#fca5a5", dark: "#7f1d1d", glow: "rgba(248, 113, 113, 0.85)" },
-        gold:    { main: "#f59e0b", light: "#fde047", dark: "#78350f", glow: "rgba(250, 204, 21, 0.9)" },
-        violet:  { main: "#8b5cf6", light: "#c4b5fd", dark: "#4c1d95", glow: "rgba(167, 139, 250, 0.85)" },
-        coral:   { main: "#f97316", light: "#fdba74", dark: "#7c2d12", glow: "rgba(251, 146, 60, 0.85)" },
+        cyan:    { main: "#06b6d4", light: "#67e8f9", stripe: "#cffafe", dark: "#0e7490", glow: "rgba(34, 211, 238, 0.9)" },
+        emerald: { main: "#10b981", light: "#6ee7b7", stripe: "#d1fae5", dark: "#047857", glow: "rgba(52, 211, 153, 0.9)" },
+        crimson: { main: "#ef4444", light: "#fca5a5", stripe: "#fee2e2", dark: "#b91c1c", glow: "rgba(248, 113, 113, 0.9)" },
+        gold:    { main: "#f59e0b", light: "#fde047", stripe: "#fef9c3", dark: "#b45309", glow: "rgba(250, 204, 21, 0.95)" },
+        violet:  { main: "#8b5cf6", light: "#c4b5fd", stripe: "#ede9fe", dark: "#5b21b6", glow: "rgba(167, 139, 250, 0.9)" },
+        coral:   { main: "#f97316", light: "#fdba74", stripe: "#ffedd5", dark: "#c2410c", glow: "rgba(251, 146, 60, 0.9)" },
       };
 
       const BG_THEMES = {
@@ -338,12 +336,12 @@ SCRIPT_BLOCK = dedent(
       };
 
       const BOT_COLORS = [
-        { main: "#ef4444", light: "#fca5a5", dark: "#7f1d1d", glow: "rgba(248,113,113,0.7)" },
-        { main: "#eab308", light: "#fef08a", dark: "#713f12", glow: "rgba(250,204,21,0.7)" },
-        { main: "#a855f7", light: "#e9d5ff", dark: "#581c87", glow: "rgba(192,132,252,0.7)" },
-        { main: "#ec4899", light: "#fbcfe8", dark: "#831843", glow: "rgba(244,114,182,0.7)" },
-        { main: "#3b82f6", light: "#93c5fd", dark: "#1e3a8a", glow: "rgba(96,165,250,0.7)" },
-        { main: "#14b8a6", light: "#99f6e4", dark: "#134e4a", glow: "rgba(45,212,191,0.7)" },
+        { main: "#f43f5e", light: "#fda4af", stripe: "#ffe4e6", dark: "#be123c", glow: "rgba(251,113,133,0.75)" },
+        { main: "#eab308", light: "#fef08a", stripe: "#fefce8", dark: "#a16207", glow: "rgba(250,204,21,0.75)" },
+        { main: "#a855f7", light: "#e9d5ff", stripe: "#f3e8ff", dark: "#7e22ce", glow: "rgba(192,132,252,0.75)" },
+        { main: "#ec4899", light: "#fbcfe8", stripe: "#fce7f3", dark: "#be185d", glow: "rgba(244,114,182,0.75)" },
+        { main: "#3b82f6", light: "#93c5fd", stripe: "#dbeafe", dark: "#1d4ed8", glow: "rgba(96,165,250,0.75)" },
+        { main: "#14b8a6", light: "#99f6e4", stripe: "#ccfbf1", dark: "#0f766e", glow: "rgba(45,212,191,0.75)" },
       ];
       const BOT_NAMES = ["Viper", "CobraX", "Neon", "Sly", "Nagini", "Zara", "Flash", "Kobra"];
 
@@ -380,7 +378,7 @@ SCRIPT_BLOCK = dedent(
       function makeSnake(x, y, angle, length, pal, name, isPlayer) {
         const segs = [];
         for (let i = 0; i < length; i++) {
-          segs.push({ x: x - Math.cos(angle) * i * 6, y: y - Math.sin(angle) * i * 6 });
+          segs.push({ x: x - Math.cos(angle) * i * 5, y: y - Math.sin(angle) * i * 5 });
         }
         return {
           name,
@@ -388,7 +386,7 @@ SCRIPT_BLOCK = dedent(
           pal,
           angle,
           segs,
-          radius: 10.5,
+          radius: 11,
           score: 0,
           boost: false,
           aiTimer: 0,
@@ -418,7 +416,7 @@ SCRIPT_BLOCK = dedent(
         const d = 240 + Math.random() * (WORLD_R - 340);
         const pal = BOT_COLORS[index % BOT_COLORS.length];
         const name = BOT_NAMES[index % BOT_NAMES.length];
-        const len = 18 + Math.floor(Math.random() * 20);
+        const len = 20 + Math.floor(Math.random() * 20);
         return makeSnake(Math.cos(a) * d, Math.sin(a) * d, Math.random() * Math.PI * 2, len, pal, name, false);
       }
 
@@ -427,7 +425,7 @@ SCRIPT_BLOCK = dedent(
         selectedBg = menuBgTheme.value;
         const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.cyan;
 
-        player = makeSnake(0, 0, 0, 24, pal, "Você", true);
+        player = makeSnake(0, 0, 0, 26, pal, "Você", true);
         bots = [];
         for (let i = 0; i < 8; i++) bots.push(spawnBot(i));
         foods = [];
@@ -472,8 +470,7 @@ SCRIPT_BLOCK = dedent(
         if (right) { keys.right = down; if (down) mouseActive = false; }
         if (boost) keys.boost = down;
         if (down && (k === "enter" || k === " ")) {
-          if (inMenu) startMatch();
-          else if (gameOver) startMatch();
+          if (inMenu || gameOver) startMatch();
         }
       }
 
@@ -606,10 +603,10 @@ SCRIPT_BLOCK = dedent(
 
         s.segs.unshift({ x: nx, y: ny });
 
-        const desiredSegs = Math.max(14, Math.floor(24 + s.score * 0.9));
+        const desiredSegs = Math.max(14, Math.floor(26 + s.score * 0.9));
         while (s.segs.length > desiredSegs) s.segs.pop();
 
-        s.radius = Math.min(21, 10 + s.score * 0.045);
+        s.radius = Math.min(20, 10.5 + s.score * 0.04);
 
         if (s.boost) emitNitroSparks(s);
 
@@ -709,66 +706,104 @@ SCRIPT_BLOCK = dedent(
         }
       }
 
+      // Cobra elegante e contínua (corpo fluido com brilho suave e olhos fofos/expressivos)
       function drawSnake(s) {
+        if (!s || !s.segs.length) return;
         ctx.save();
-        const pulse = s.boost ? 1 + Math.sin(tickCount * 0.45) * 0.14 : 1;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
 
-        // Aura brilhante quando o nitro está ativo
         if (s.boost) {
           ctx.shadowColor = s.pal.glow;
-          ctx.shadowBlur = 22;
+          ctx.shadowBlur = 24;
         }
 
-        // Corpo com escamas e relevo realista
-        for (let i = s.segs.length - 1; i >= 0; i -= 2) {
-          const seg = s.segs[i];
-          const taper = 1 - (i / Math.max(1, s.segs.length)) * 0.25;
-          const r = s.radius * taper * (i === 0 ? pulse : 1);
+        const total = s.segs.length;
 
-          const grad = ctx.createRadialGradient(seg.x - r * 0.3, seg.y - r * 0.3, r * 0.1, seg.x, seg.y, r);
-          grad.addColorStop(0, s.boost ? "#ffffff" : s.pal.light);
-          grad.addColorStop(0.45, i % 4 === 0 ? s.pal.light : s.pal.main);
-          grad.addColorStop(1, s.pal.dark);
+        // Desenha o corpo como trilha contínua afinando suavemente até a ponta da cauda
+        for (let i = total - 1; i >= 1; i--) {
+          const p1 = s.segs[i];
+          const p2 = s.segs[i - 1];
+          const tailFactor = Math.max(0.28, 1 - (i / total) * 0.72);
+          const w = s.radius * 2 * tailFactor;
 
-          ctx.fillStyle = grad;
+          // Contorno sutil escuro para destacar a cobra no fundo
+          ctx.strokeStyle = s.pal.dark;
+          ctx.lineWidth = w + 2.5;
           ctx.beginPath();
-          ctx.arc(seg.x, seg.y, r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+
+          // Corpo principal
+          ctx.strokeStyle = s.boost ? s.pal.light : s.pal.main;
+          ctx.lineWidth = w;
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+
+          // Faixa central elegante ao longo das costas
+          if (i % 2 === 0 && w > 8) {
+            ctx.strokeStyle = s.boost ? "#ffffff" : s.pal.stripe;
+            ctx.globalAlpha = s.boost ? 0.85 : 0.45;
+            ctx.lineWidth = w * 0.34;
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
         }
 
-        ctx.shadowBlur = 0;
+        // Ponta arredondada na cauda
+        const tail = s.segs[total - 1];
+        ctx.fillStyle = s.pal.main;
+        ctx.beginPath();
+        ctx.arc(tail.x, tail.y, s.radius * 0.28, 0, Math.PI * 2);
+        ctx.fill();
 
-        // Cabeça, língua bifurcada e olhos de serpente
+        // Cabeça limpa e harmoniosa
         const h = s.segs[0];
+        const pulse = s.boost ? 1 + Math.sin(tickCount * 0.45) * 0.08 : 1;
+        const hr = s.radius * pulse;
+
         ctx.save();
         ctx.translate(h.x, h.y);
         ctx.rotate(s.angle);
 
-        const tongueCycle = Math.sin(tickCount * 0.18);
-        if (tongueCycle > 0.35) {
-          const ext = s.radius * (0.9 + (tongueCycle - 0.35) * 1.1);
-          ctx.strokeStyle = "#f43f5e";
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(s.radius * 0.85, 0);
-          ctx.lineTo(s.radius * 0.85 + ext, 0);
-          ctx.lineTo(s.radius * 0.85 + ext + 5, -4);
-          ctx.moveTo(s.radius * 0.85 + ext, 0);
-          ctx.lineTo(s.radius * 0.85 + ext + 5, 4);
-          ctx.stroke();
-        }
+        const headGrad = ctx.createRadialGradient(-hr * 0.2, -hr * 0.25, hr * 0.1, 0, 0, hr * 1.15);
+        headGrad.addColorStop(0, s.boost ? "#ffffff" : s.pal.light);
+        headGrad.addColorStop(0.55, s.pal.main);
+        headGrad.addColorStop(1, s.pal.dark);
 
+        ctx.fillStyle = headGrad;
+        ctx.beginPath();
+        ctx.ellipse(hr * 0.12, 0, hr * 1.14, hr * 1.02, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Olhos grandes, limpos e expressivos
         for (const side of [-1, 1]) {
+          const ex = hr * 0.32;
+          const ey = side * hr * 0.48;
+          const er = hr * 0.36;
+
           ctx.fillStyle = "#ffffff";
           ctx.beginPath();
-          ctx.ellipse(s.radius * 0.32, side * s.radius * 0.42, s.radius * 0.35, s.radius * 0.28, 0, 0, Math.PI * 2);
+          ctx.arc(ex, ey, er, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.fillStyle = "#090d16";
+          ctx.fillStyle = "#0f172a";
           ctx.beginPath();
-          ctx.ellipse(s.radius * 0.44, side * s.radius * 0.42, s.radius * 0.11, s.radius * 0.21, 0, 0, Math.PI * 2);
+          ctx.arc(ex + er * 0.28, ey, er * 0.52, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(ex + er * 0.1, ey - er * 0.22, er * 0.2, 0, Math.PI * 2);
           ctx.fill();
         }
+
         ctx.restore();
         ctx.restore();
       }
@@ -793,14 +828,12 @@ SCRIPT_BLOCK = dedent(
           ctx.beginPath(); ctx.moveTo(camX - canvas.width / 2, y); ctx.lineTo(camX + canvas.width / 2, y); ctx.stroke();
         }
 
-        // Borda da arena
         ctx.strokeStyle = theme.ring;
         ctx.lineWidth = 6;
         ctx.beginPath();
         ctx.arc(0, 0, WORLD_R, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Orbes de energia com halo
         for (const f of foods) {
           ctx.fillStyle = f.color;
           ctx.globalAlpha = 0.28;
@@ -814,7 +847,6 @@ SCRIPT_BLOCK = dedent(
           ctx.fill();
         }
 
-        // Faíscas brilhantes do nitro
         for (const sp of sparks) {
           ctx.save();
           ctx.globalAlpha = Math.max(0, sp.life);
