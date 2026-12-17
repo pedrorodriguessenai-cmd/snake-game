@@ -95,6 +95,7 @@ STYLE_BLOCK = dedent(
         background: #0b1120;
         box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
         border: 2px solid #1e293b;
+        transform: translateZ(0);
       }
       canvas {
         width: 100%;
@@ -111,8 +112,7 @@ STYLE_BLOCK = dedent(
         color: #f8fafc;
         font-size: 11.5px;
         font-weight: 700;
-        background: rgba(15, 23, 42, 0.74);
-        backdrop-filter: blur(4px);
+        background: rgba(15, 23, 42, 0.82);
         padding: 6px 9px;
         border-radius: 9px;
         pointer-events: none;
@@ -122,7 +122,7 @@ STYLE_BLOCK = dedent(
       }
       .nitro-tag {
         color: #fde047;
-        text-shadow: 0 0 10px rgba(250, 204, 21, 0.95);
+        text-shadow: 0 0 8px rgba(250, 204, 21, 0.85);
       }
       .leaderboard {
         position: absolute;
@@ -130,11 +130,10 @@ STYLE_BLOCK = dedent(
         right: 8px;
         color: #e2e8f0;
         font-size: 10.5px;
-        background: rgba(15, 23, 42, 0.74);
-        backdrop-filter: blur(4px);
+        background: rgba(15, 23, 42, 0.82);
         padding: 6px 9px;
         border-radius: 9px;
-        min-width: 108px;
+        min-width: 104px;
         pointer-events: none;
         line-height: 1.35;
         border: 1px solid rgba(148, 163, 184, 0.2);
@@ -151,11 +150,10 @@ STYLE_BLOCK = dedent(
         display: flex;
         align-items: center;
         gap: 5px;
-        background: rgba(15, 23, 42, 0.88);
-        backdrop-filter: blur(4px);
-        border: 1px solid rgba(148, 163, 184, 0.32);
+        background: rgba(15, 23, 42, 0.92);
+        border: 1px solid rgba(148, 163, 184, 0.35);
         border-radius: 999px;
-        padding: 3px 9px;
+        padding: 4px 10px;
         z-index: 16;
         max-width: calc(100% - 16px);
       }
@@ -166,31 +164,34 @@ STYLE_BLOCK = dedent(
         background: transparent;
         border: none;
         color: #f8fafc;
-        font-size: 10.5px;
-        font-weight: 700;
+        font-size: 11px;
+        font-weight: 800;
         cursor: pointer;
-        padding: 2px 3px;
+        padding: 2px 4px;
         white-space: nowrap;
+        touch-action: manipulation;
       }
       .music-disable-btn {
-        background: rgba(248, 113, 113, 0.2);
+        background: rgba(248, 113, 113, 0.22);
         border: 1px solid rgba(248, 113, 113, 0.5);
         color: #fca5a5;
-        font-size: 9.5px;
+        font-size: 10px;
         font-weight: 700;
         border-radius: 999px;
         cursor: pointer;
         padding: 2px 6px;
         white-space: nowrap;
+        touch-action: manipulation;
       }
       .yt-mini {
-        width: 160px;
-        height: 90px;
-        opacity: 0.01;
+        width: 1px;
+        height: 1px;
+        opacity: 0.001;
         position: absolute;
-        bottom: 4px;
-        left: 4px;
+        bottom: 0;
+        left: 0;
         border: none;
+        pointer-events: none;
         z-index: 1;
       }
       .kill-popup {
@@ -198,7 +199,7 @@ STYLE_BLOCK = dedent(
         top: 52px;
         left: 50%;
         transform: translateX(-50%) translateY(6px);
-        background: rgba(22, 163, 74, 0.92);
+        background: rgba(22, 163, 74, 0.94);
         color: #ffffff;
         font-size: 14px;
         font-weight: 900;
@@ -219,14 +220,13 @@ STYLE_BLOCK = dedent(
       .overlay {
         position: absolute;
         inset: 0;
-        background: rgba(2, 6, 23, 0.84);
-        backdrop-filter: blur(4px);
+        background: rgba(2, 6, 23, 0.88);
         display: flex;
         align-items: center;
         justify-content: center;
         opacity: 0;
         pointer-events: none;
-        transition: opacity 0.22s ease;
+        transition: opacity 0.2s ease;
         padding: 8px;
         z-index: 20;
       }
@@ -255,12 +255,7 @@ STYLE_BLOCK = dedent(
         letter-spacing: 0.5px;
         text-transform: uppercase;
         color: #f8fafc;
-        text-shadow:
-          0 1px 0 #cbd5e1,
-          0 2px 0 #94a3b8,
-          0 3px 0 #64748b,
-          0 4px 0 #475569,
-          0 8px 14px rgba(0, 0, 0, 0.75);
+        text-shadow: 0 3px 0 #475569, 0 6px 12px rgba(0, 0, 0, 0.7);
       }
       .menu-sub {
         margin: 0 0 6px;
@@ -319,10 +314,11 @@ STYLE_BLOCK = dedent(
         border: 2px solid rgba(255, 255, 255, 0.22);
         cursor: pointer;
         padding: 0;
+        touch-action: manipulation;
       }
       .swatch-btn.active {
         border-color: #ffffff;
-        box-shadow: 0 0 0 2px #38bdf8, 0 0 12px rgba(56, 189, 248, 0.75);
+        box-shadow: 0 0 0 2px #38bdf8;
       }
       .menu-group select {
         width: 100%;
@@ -348,6 +344,7 @@ STYLE_BLOCK = dedent(
         font-weight: 800;
         cursor: pointer;
         box-shadow: 0 4px 16px rgba(34, 197, 94, 0.35);
+        touch-action: manipulation;
       }
       .btn-secondary {
         margin-top: 6px;
@@ -360,6 +357,7 @@ STYLE_BLOCK = dedent(
         font-size: 13px;
         font-weight: 700;
         cursor: pointer;
+        touch-action: manipulation;
       }
       .over-title {
         color: #f87171 !important;
@@ -413,9 +411,8 @@ STYLE_BLOCK = dedent(
         width: 96px;
         height: 96px;
         border-radius: 50%;
-        background: rgba(15, 23, 42, 0.58);
+        background: rgba(15, 23, 42, 0.65);
         border: 2px solid rgba(226, 232, 240, 0.35);
-        box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.5);
         touch-action: none;
         pointer-events: all;
       }
@@ -430,7 +427,6 @@ STYLE_BLOCK = dedent(
         border-radius: 50%;
         background: radial-gradient(circle at 35% 30%, #ffffff, #38bdf8);
         border: 2px solid #e0f2fe;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
         pointer-events: none;
         transform: translate(0px, 0px);
       }
@@ -451,7 +447,7 @@ BODY_BLOCK = dedent(
         </div>
 
         <div class="music-bar" id="musicBar">
-          <button type="button" class="music-btn" id="musicToggleBtn">🎵 Need Me: Tocar</button>
+          <button type="button" class="music-btn" id="musicToggleBtn">🔊 Som: Tocar</button>
           <button type="button" class="music-disable-btn" id="musicDisableBtn" title="Desabilitar música">✕ Off</button>
         </div>
 
@@ -575,6 +571,7 @@ BODY_BLOCK = dedent(
 RAW_JS = (
     "(() => {"
     "  const INITIAL_MOBILE_CONTROLS = '__INITIAL_MOBILE_CONTROLS__';"
+    "  const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.innerWidth <= 768);"
     "  const AUDIO_MP3_URLS = { need_me: '', sick_youth_sc: '' };"
     "  const TRACK_META = {"
     "    need_me: { label: 'Need Me', source: 'youtube', ytId: 'QlFyRBqtLmQ', notes: [220, 261.63, 293.66, 329.63, 392.0, 329.63, 293.66, 261.63], wave: 'triangle' },"
@@ -582,7 +579,7 @@ RAW_JS = (
     "  };"
     "  const gameBox = document.getElementById('gameBox');"
     "  const canvas = document.getElementById('gameCanvas');"
-    "  const ctx = canvas.getContext('2d');"
+    "  const ctx = canvas.getContext('2d', { alpha: false });"
     "  const previewCanvas = document.getElementById('snakePreviewCanvas');"
     "  const pCtx = previewCanvas.getContext('2d');"
     "  const lenEl = document.getElementById('lenVal');"
@@ -616,10 +613,10 @@ RAW_JS = (
     "  const mobileNitroBtn = document.getElementById('mobileNitroBtn');"
     "  menuMobileMode.value = INITIAL_MOBILE_CONTROLS;"
     "  const WORLD_R = 1450;"
-    "  const BOT_COUNT = 14;"
+    "  const BOT_COUNT = isTouchDevice ? 9 : 14;"
     "  const MIN_SCORE_FOR_NITRO = 4;"
     "  const BASE_SEGS = 18;"
-    "  const STORAGE_KEY = 'guerrilha_mufasa_final_v24_hi';"
+    "  const STORAGE_KEY = 'guerrilha_mufasa_final_v25_hi';"
     "  let highScore = Number(localStorage.getItem(STORAGE_KEY) || 0);"
     "  hiEl.textContent = String(highScore);"
     "  let musicDisabled = false;"
@@ -628,10 +625,18 @@ RAW_JS = (
     "  let beatTimer = null;"
     "  let audioCtx = null;"
     "  let beatStep = 0;"
+    "  let dprScale = 1;"
     "  function getActiveTrack() { return TRACK_META[activeTrackKey] || TRACK_META.need_me; }"
     "  function syncMusicButtonLabel() {"
     "    const lbl = getActiveTrack().label;"
     "    musicToggleBtn.textContent = musicPlaying ? ('🔊 ' + lbl + ': Pausar') : ('🎵 ' + lbl + ': Tocar');"
+    "  }"
+    "  function ensureAudioContextUnlocked() {"
+    "    const AC = window.AudioContext || window.webkitAudioContext;"
+    "    if (!AC) return null;"
+    "    if (!audioCtx) audioCtx = new AC();"
+    "    if (audioCtx.state === 'suspended') { audioCtx.resume().catch(() => {}); }"
+    "    return audioCtx;"
     "  }"
     "  function sendYtCommand(func) { if (!ytMusicFrame || !ytMusicFrame.contentWindow) return; ytMusicFrame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: [] }), '*'); }"
     "  function sendScCommand(method, value) {"
@@ -647,14 +652,19 @@ RAW_JS = (
     "  }"
     "  function playSelectedSource() {"
     "    const track = getActiveTrack();"
+    "    ensureAudioContextUnlocked();"
     "    stopSynthLoop();"
+    "    if (AUDIO_MP3_URLS[activeTrackKey] || '') {"
+    "      directAudio.play().catch(() => {});"
+    "    } else {"
+    "      startSynthLoop();"
+    "    }"
     "    if (track.source === 'soundcloud') {"
     "      sendYtCommand('pauseVideo');"
     "      sendScCommand('setVolume', 100);"
     "      sendScCommand('play');"
     "    } else {"
     "      sendScCommand('pause');"
-    "      if (AUDIO_MP3_URLS[activeTrackKey] || '') { directAudio.play().catch(() => {}); } else { startSynthLoop(); }"
     "      if (track.ytId) { sendYtCommand('unMute'); sendYtCommand('playVideo'); }"
     "    }"
     "  }"
@@ -681,25 +691,24 @@ RAW_JS = (
     "  }"
     "  function startSynthLoop() {"
     "    stopSynthLoop();"
-    "    const AC = window.AudioContext || window.webkitAudioContext;"
-    "    if (!AC) return;"
-    "    if (!audioCtx) audioCtx = new AC();"
-    "    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});"
+    "    const ctxAudio = ensureAudioContextUnlocked();"
+    "    if (!ctxAudio) return;"
     "    beatTimer = setInterval(() => {"
     "      const meta = getActiveTrack();"
     "      const mp3 = AUDIO_MP3_URLS[activeTrackKey] || '';"
-    "      if (!musicPlaying || musicDisabled || mp3 || !audioCtx) return;"
-    "      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});"
+    "      if (!musicPlaying || musicDisabled || mp3) return;"
+    "      const ctxNow = ensureAudioContextUnlocked();"
+    "      if (!ctxNow) return;"
     "      const notes = meta.notes;"
-    "      const now = audioCtx.currentTime;"
-    "      const osc = audioCtx.createOscillator();"
-    "      const gain = audioCtx.createGain();"
-    "      osc.type = meta.wave || 'triangle';"
+    "      const now = ctxNow.currentTime;"
+    "      const osc = ctxNow.createOscillator();"
+    "      const gain = ctxNow.createGain();"
+    "      osc.type = isTouchDevice ? 'sine' : (meta.wave || 'triangle');"
     "      osc.frequency.setValueAtTime(notes[beatStep % notes.length], now);"
     "      gain.gain.setValueAtTime(0.001, now);"
-    "      gain.gain.exponentialRampToValueAtTime(0.04, now + 0.02);"
+    "      gain.gain.exponentialRampToValueAtTime(isTouchDevice ? 0.065 : 0.04, now + 0.02);"
     "      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.22);"
-    "      osc.connect(gain); gain.connect(audioCtx.destination);"
+    "      osc.connect(gain); gain.connect(ctxNow.destination);"
     "      osc.start(now); osc.stop(now + 0.24);"
     "      beatStep += 1;"
     "    }, 250);"
@@ -717,7 +726,6 @@ RAW_JS = (
     "    activeTrackKey = TRACK_META[sel] ? sel : 'need_me';"
     "    musicPlaying = true;"
     "    applyTrackSource(activeTrackKey, true);"
-    "    if (getActiveTrack().source !== 'soundcloud' && !(AUDIO_MP3_URLS[activeTrackKey] || '')) startSynthLoop();"
     "  }"
     "  function toggleMusicManual() {"
     "    if (musicDisabled || menuMusicMode.value === 'disabled') return;"
@@ -781,10 +789,18 @@ RAW_JS = (
     "  let abatePopupTimer = null;"
     "  let player = null, bots = [], foods = [], sparks = [];"
     "  let kills = 0, inMenu = true, gameOver = false, camX = 0, camY = 0, tickCount = 0;"
+    "  let viewW = 360, viewH = 560;"
     "  const keys = { left: false, right: false, boost: false };"
     "  let mouseDownBoost = false, mouseActive = false, mouseScreenX = 0, mouseScreenY = 0;"
     "  let joyActive = false, joyAngle = 0, mobileNitroHeld = false;"
-    "  function resize() { canvas.width = Math.max(240, gameBox.clientWidth || 360); canvas.height = Math.max(220, gameBox.clientHeight || 560); }"
+    "  function resize() {"
+    "    viewW = Math.max(240, gameBox.clientWidth || 360);"
+    "    viewH = Math.max(220, gameBox.clientHeight || 560);"
+    "    const rawDpr = window.devicePixelRatio || 1;"
+    "    dprScale = isTouchDevice ? Math.min(1.5, rawDpr) : Math.min(2, rawDpr);"
+    "    canvas.width = Math.floor(viewW * dprScale);"
+    "    canvas.height = Math.floor(viewH * dprScale);"
+    "  }"
     "  window.addEventListener('resize', resize); resize();"
     "  function focusCanvas() { try { canvas.focus({ preventScroll: true }); } catch (_) { canvas.focus(); } }"
     "  function getCleanNick() { const raw = (menuNick.value || '').trim(); return raw ? raw.slice(0, 16) : 'Mufasa'; }"
@@ -815,7 +831,8 @@ RAW_JS = (
     "    return { name, isPlayer, pal, angle, segs, radius: 11.5, score: initialScore, boost: false, aiTimer: 0, nitroDrainAcc: 0, hueOffset: Math.floor(Math.random() * 360) };"
     "  }"
     "  function spawnFood(x, y, value, color) {"
-    "    if (foods.length > 460) return;"
+    "    const maxFoods = isTouchDevice ? 260 : 460;"
+    "    if (foods.length > maxFoods) return;"
     "    foods.push({ x, y, value: value || 1, r: value > 1 ? 6.5 : 4.2, color: color || 'hsl(' + Math.floor(Math.random() * 360) + ', 95%, 64%)', phase: Math.random() * Math.PI * 2 });"
     "  }"
     "  function spawnRandomFoods(count) {"
@@ -827,7 +844,8 @@ RAW_JS = (
     "  }"
     "  function startMatch() {"
     "    resize(); selectedBg = menuBgTheme.value; psyMode = menuPsyMode.value;"
-    "    mobileControlsEnabled = menuMobileMode.value === 'on';"
+    "    mobileControlsEnabled = menuMobileMode.value === 'on' || isTouchDevice;"
+    "    menuMobileMode.value = mobileControlsEnabled ? 'on' : 'off';"
     "    inGameMobile.classList.toggle('enabled', mobileControlsEnabled);"
     "    resetJoystick(); mobileNitroHeld = false; abatePopupEl.classList.remove('show');"
     "    const musicEnabledInMenu = menuMusicMode.value !== 'disabled';"
@@ -836,7 +854,7 @@ RAW_JS = (
     "    const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.neon_green;"
     "    player = makeSnake(0, 0, 0, 10, pal, getCleanNick(), true);"
     "    bots = []; for (let i = 0; i < BOT_COUNT; i++) bots.push(spawnBot(i));"
-    "    foods = []; sparks = []; spawnRandomFoods(240);"
+    "    foods = []; sparks = []; spawnRandomFoods(isTouchDevice ? 140 : 240);"
     "    kills = 0; inMenu = false; gameOver = false; camX = 0; camY = 0;"
     "    lenEl.textContent = String(Math.floor(player.score)); killEl.textContent = '0'; nitroEl.textContent = '';"
     "    menuOverlay.classList.remove('show'); overOverlay.classList.remove('show'); focusCanvas();"
@@ -888,7 +906,7 @@ RAW_JS = (
     "  mobileNitroBtn.addEventListener('pointerup', (e) => { if (mobileNitroBtn.hasPointerCapture(e.pointerId)) mobileNitroBtn.releasePointerCapture(e.pointerId); mobileNitroHeld = false; });"
     "  mobileNitroBtn.addEventListener('pointercancel', () => { mobileNitroHeld = false; });"
     "  function dropFoodFromSnake(s) {"
-    "    const step = Math.max(2, Math.floor(s.segs.length / 26));"
+    "    const step = Math.max(3, Math.floor(s.segs.length / (isTouchDevice ? 14 : 26)));"
     "    for (let i = 0; i < s.segs.length; i += step) {"
     "      const seg = s.segs[i];"
     "      spawnFood(seg.x + (Math.random() - 0.5) * 14, seg.y + (Math.random() - 0.5) * 14, 3, psyMode === 'psy_acid' ? psyColor(i * 18, 98, 65) : s.pal.light);"
@@ -896,8 +914,9 @@ RAW_JS = (
     "  }"
     "  function normalizeAngle(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; }"
     "  function emitNitroSparks(s) {"
-    "    const tail = s.segs[s.segs.length - 1]; if (!tail || sparks.length > 120) return;"
-    "    for (let i = 0; i < 3; i++) {"
+    "    const tail = s.segs[s.segs.length - 1]; const maxSparks = isTouchDevice ? 45 : 120; if (!tail || sparks.length > maxSparks) return;"
+    "    const count = isTouchDevice ? 1 : 3;"
+    "    for (let i = 0; i < count; i++) {"
     "      const spread = (Math.random() - 0.5) * 1.35; const spd = 1.4 + Math.random() * 2.4; const backAngle = s.angle + Math.PI + spread;"
     "      sparks.push({ x: tail.x + (Math.random() - 0.5) * s.radius, y: tail.y + (Math.random() - 0.5) * s.radius, vx: Math.cos(backAngle) * spd, vy: Math.sin(backAngle) * spd, life: 1, color: psyMode === 'psy_acid' ? psyColor(i * 95 + tickCount * 6, 100, 65) : (i % 2 === 0 ? '#fef08a' : s.pal.light) });"
     "    }"
@@ -906,7 +925,7 @@ RAW_JS = (
     "    if (s.isPlayer) {"
     "      if (keys.left) s.angle -= 0.088; if (keys.right) s.angle += 0.088;"
     "      if (joyActive && !keys.left && !keys.right) { const diff = normalizeAngle(joyAngle - s.angle); s.angle += Math.max(-0.1, Math.min(0.1, diff)); }"
-    "      else if (mouseActive && !keys.left && !keys.right) { const desired = Math.atan2(mouseScreenY - canvas.height / 2, mouseScreenX - canvas.width / 2); const diff = normalizeAngle(desired - s.angle); s.angle += Math.max(-0.098, Math.min(0.098, diff)); }"
+    "      else if (mouseActive && !keys.left && !keys.right) { const desired = Math.atan2(mouseScreenY - viewH / 2, mouseScreenX - viewW / 2); const diff = normalizeAngle(desired - s.angle); s.angle += Math.max(-0.098, Math.min(0.098, diff)); }"
     "      const wantsBoost = keys.boost || mouseDownBoost || (mobileControlsEnabled && mobileNitroHeld);"
     "      s.boost = wantsBoost && s.score > MIN_SCORE_FOR_NITRO;"
     "      if (s.boost) { s.score = Math.max(MIN_SCORE_FOR_NITRO, s.score - 0.14); s.nitroDrainAcc += 0.14; if (s.nitroDrainAcc >= 1.5) { s.nitroDrainAcc = 0; const tail = s.segs[s.segs.length - 1]; if (tail) spawnFood(tail.x, tail.y, 1, s.pal.light); } }"
@@ -914,24 +933,25 @@ RAW_JS = (
     "    } else if (isBot) {"
     "      s.aiTimer -= 1; const head = s.segs[0];"
     "      if (Math.hypot(head.x, head.y) > WORLD_R - 140) { s.angle += normalizeAngle(Math.atan2(-head.y, -head.x) - s.angle) * 0.08; }"
-    "      else if (s.aiTimer <= 0) { s.aiTimer = 25 + Math.floor(Math.random() * 45); let best = null, bestD = 220; for (let i = 0; i < foods.length; i += 3) { const f = foods[i]; const d = Math.hypot(f.x - head.x, f.y - head.y); if (d < bestD) { bestD = d; best = f; } } const target = best ? Math.atan2(best.y - head.y, best.x - head.x) : s.angle + (Math.random() - 0.5) * 1.6; s.angle += Math.max(-0.065, Math.min(0.065, normalizeAngle(target - s.angle))); }"
+    "      else if (s.aiTimer <= 0) { s.aiTimer = 25 + Math.floor(Math.random() * 45); let best = null, bestD = 220; for (let i = 0; i < foods.length; i += 4) { const f = foods[i]; const d = Math.hypot(f.x - head.x, f.y - head.y); if (d < bestD) { bestD = d; best = f; } } const target = best ? Math.atan2(best.y - head.y, best.x - head.x) : s.angle + (Math.random() - 0.5) * 1.6; s.angle += Math.max(-0.065, Math.min(0.065, normalizeAngle(target - s.angle))); }"
     "      s.boost = false;"
     "    }"
     "    const speed = s.boost ? 4.75 : 2.75; const head = s.segs[0]; const nx = head.x + Math.cos(s.angle) * speed; const ny = head.y + Math.sin(s.angle) * speed;"
     "    s.segs.unshift({ x: nx, y: ny });"
-    "    const desiredSegs = Math.max(10, Math.floor(BASE_SEGS + s.score * 0.85)); while (s.segs.length > desiredSegs) s.segs.pop();"
+    "    const maxSegsCap = isTouchDevice ? 110 : 220;"
+    "    const desiredSegs = Math.min(maxSegsCap, Math.max(10, Math.floor(BASE_SEGS + s.score * 0.85))); while (s.segs.length > desiredSegs) s.segs.pop();"
     "    s.radius = Math.min(18, 10.5 + Math.min(s.score, 120) * 0.035);"
     "    if (s.boost) emitNitroSparks(s);"
     "    for (let i = foods.length - 1; i >= 0; i--) { const f = foods[i]; const dx = nx - f.x; const dy = ny - f.y; const hitR = s.radius + f.r + 3; if (dx * dx + dy * dy < hitR * hitR) { s.score += f.value; foods.splice(i, 1); } }"
     "  }"
     "  function checkCollisions() {"
-    "    const all = [player, ...bots]; const pHead = player.segs[0];"
+    "    const all = [player, ...bots]; const pHead = player.segs[0]; const segStep = isTouchDevice ? 3 : 2;"
     "    if (Math.hypot(pHead.x, pHead.y) > WORLD_R) { endGame(); return; }"
-    "    for (const b of bots) { const maxHitDist = player.radius + b.radius - 3; const maxSq = maxHitDist * maxHitDist; for (let i = 2; i < b.segs.length; i += 2) { const seg = b.segs[i]; const dx = pHead.x - seg.x; const dy = pHead.y - seg.y; if (dx * dx + dy * dy < maxSq) { endGame(); return; } } }"
+    "    for (const b of bots) { const maxHitDist = player.radius + b.radius - 3; const maxSq = maxHitDist * maxHitDist; for (let i = 2; i < b.segs.length; i += segStep) { const seg = b.segs[i]; const dx = pHead.x - seg.x; const dy = pHead.y - seg.y; if (dx * dx + dy * dy < maxSq) { endGame(); return; } } }"
     "    for (let bi = bots.length - 1; bi >= 0; bi--) {"
     "      const b = bots[bi]; const bh = b.segs[0]; let dead = Math.hypot(bh.x, bh.y) > WORLD_R; let killedByPlayer = false;"
-    "      if (!dead) { const maxHitDist = b.radius + player.radius - 3; const maxSq = maxHitDist * maxHitDist; for (let i = 2; i < player.segs.length; i += 2) { const seg = player.segs[i]; const dx = bh.x - seg.x; const dy = bh.y - seg.y; if (dx * dx + dy * dy < maxSq) { dead = true; killedByPlayer = true; break; } } }"
-    "      if (!dead) { for (const other of all) { if (other === b || other === player) continue; const maxHitDist = b.radius + other.radius - 3; const maxSq = maxHitDist * maxHitDist; for (let i = 2; i < other.segs.length; i += 3) { const seg = other.segs[i]; const dx = bh.x - seg.x; const dy = bh.y - seg.y; if (dx * dx + dy * dy < maxSq) { dead = true; break; } } if (dead) break; } }"
+    "      if (!dead) { const maxHitDist = b.radius + player.radius - 3; const maxSq = maxHitDist * maxHitDist; for (let i = 2; i < player.segs.length; i += segStep) { const seg = player.segs[i]; const dx = bh.x - seg.x; const dy = bh.y - seg.y; if (dx * dx + dy * dy < maxSq) { dead = true; killedByPlayer = true; break; } } }"
+    "      if (!dead) { for (const other of all) { if (other === b || other === player) continue; const maxHitDist = b.radius + other.radius - 3; const maxSq = maxHitDist * maxHitDist; for (let i = 2; i < other.segs.length; i += 4) { const seg = other.segs[i]; const dx = bh.x - seg.x; const dy = bh.y - seg.y; if (dx * dx + dy * dy < maxSq) { dead = true; break; } } if (dead) break; } }"
     "      if (dead) { dropFoodFromSnake(b); if (killedByPlayer) { kills += 1; player.score += 12; triggerAbatePopup(); } bots.splice(bi, 1); bots.push(spawnBot(Math.floor(Math.random() * 100))); }"
     "    }"
     "  }"
@@ -941,12 +961,13 @@ RAW_JS = (
     "    hiEl.textContent = String(highScore); finalLenEl.textContent = String(finalScore); finalKillsEl.textContent = String(kills); finalHiEl.textContent = String(highScore);"
     "    nitroEl.textContent = ''; overOverlay.classList.add('show');"
     "  }"
-    "  function updateSparks() { for (let i = sparks.length - 1; i >= 0; i--) { const sp = sparks[i]; sp.x += sp.vx; sp.y += sp.vy; sp.life -= 0.055; if (sp.life <= 0) sparks.splice(i, 1); } }"
+    "  function updateSparks() { for (let i = sparks.length - 1; i >= 0; i--) { const sp = sparks[i]; sp.x += sp.vx; sp.y += sp.vy; sp.life -= 0.065; if (sp.life <= 0) sparks.splice(i, 1); } }"
     "  function renderSnakeToContext(targetCtx, s, showNickAboveHead) {"
     "    if (!s || !s.segs.length) return;"
     "    targetCtx.save(); targetCtx.lineCap = 'round'; targetCtx.lineJoin = 'round';"
-    "    const isAcid = psyMode === 'psy_acid'; const isNeon = psyMode === 'psy_neon'; const total = s.segs.length; const stride = total > 140 ? 2 : 1;"
-    "    if ((isAcid || isNeon || s.boost) && total > 2) {"
+    "    const isAcid = psyMode === 'psy_acid'; const isNeon = psyMode === 'psy_neon'; const total = s.segs.length;"
+    "    const stride = isTouchDevice ? (total > 60 ? 3 : 2) : (total > 140 ? 2 : 1);"
+    "    if (!isTouchDevice && (isAcid || isNeon || s.boost) && total > 2) {"
     "      targetCtx.save(); targetCtx.globalAlpha = s.boost ? 0.36 : (isAcid ? 0.25 : 0.18);"
     "      targetCtx.strokeStyle = isAcid ? psyColor((s.hueOffset || 0) + 60, 100, 62) : s.pal.glow;"
     "      targetCtx.lineWidth = s.radius * (s.boost ? 2.9 : 2.5); targetCtx.beginPath(); targetCtx.moveTo(s.segs[0].x, s.segs[0].y);"
@@ -961,7 +982,7 @@ RAW_JS = (
     "      let bodyCol = s.boost ? s.pal.light : s.pal.main;"
     "      if (isAcid) bodyCol = psyColor((s.hueOffset || 0) + i * 11, 98, s.boost ? 70 : 60); else if (isNeon && s.boost) bodyCol = psyColor(i * 15, 100, 68);"
     "      targetCtx.strokeStyle = bodyCol; targetCtx.lineWidth = w; targetCtx.beginPath(); targetCtx.moveTo(p1.x, p1.y); targetCtx.lineTo(p2.x, p2.y); targetCtx.stroke();"
-    "      if (w > 6) {"
+    "      if (!isTouchDevice && w > 6) {"
     "        targetCtx.strokeStyle = isAcid ? psyColor((s.hueOffset || 0) + i * 11 + 120, 100, 76) : (s.boost ? '#fef9c3' : s.pal.belly);"
     "        targetCtx.globalAlpha = s.boost ? 0.9 : 0.72; targetCtx.lineWidth = w * 0.34; targetCtx.beginPath(); targetCtx.moveTo(p1.x, p1.y); targetCtx.lineTo(p2.x, p2.y); targetCtx.stroke(); targetCtx.globalAlpha = 1;"
     "      }"
@@ -969,33 +990,40 @@ RAW_JS = (
     "    const tail = s.segs[total - 1]; targetCtx.fillStyle = isAcid ? psyColor((s.hueOffset || 0) + total * 11, 98, 60) : s.pal.main; targetCtx.beginPath(); targetCtx.arc(tail.x, tail.y, s.radius * 0.32, 0, Math.PI * 2); targetCtx.fill();"
     "    const h = s.segs[0]; const pulse = (s.boost || isAcid) ? 1 + Math.sin(tickCount * 0.45) * 0.08 : 1; const hr = s.radius * 1.18 * pulse;"
     "    targetCtx.save(); targetCtx.translate(h.x, h.y); targetCtx.rotate(s.angle);"
-    "    if (s.boost || isNeon || isAcid) { targetCtx.strokeStyle = isAcid ? psyColor(0, 100, 70) : '#fde047'; targetCtx.globalAlpha = s.boost ? 0.75 : 0.42; targetCtx.lineWidth = 3; targetCtx.beginPath(); targetCtx.arc(0, 0, hr * 1.32, 0, Math.PI * 2); targetCtx.stroke(); targetCtx.globalAlpha = 1; }"
+    "    if (!isTouchDevice && (s.boost || isNeon || isAcid)) { targetCtx.strokeStyle = isAcid ? psyColor(0, 100, 70) : '#fde047'; targetCtx.globalAlpha = s.boost ? 0.75 : 0.42; targetCtx.lineWidth = 3; targetCtx.beginPath(); targetCtx.arc(0, 0, hr * 1.32, 0, Math.PI * 2); targetCtx.stroke(); targetCtx.globalAlpha = 1; }"
     "    const tongueWave = Math.sin(tickCount * 0.16);"
     "    if (tongueWave > -0.25) { const ext = hr * (0.95 + Math.max(0, tongueWave) * 0.45); targetCtx.strokeStyle = isAcid ? psyColor(180, 100, 62) : s.pal.tongue; targetCtx.lineWidth = Math.max(2.2, hr * 0.14); targetCtx.beginPath(); targetCtx.moveTo(hr * 0.85, hr * 0.12); targetCtx.lineTo(hr * 0.85 + ext, hr * 0.22); targetCtx.lineTo(hr * 0.85 + ext + 6, hr * 0.1); targetCtx.moveTo(hr * 0.85 + ext, hr * 0.22); targetCtx.lineTo(hr * 0.85 + ext + 6, hr * 0.36); targetCtx.stroke(); }"
     "    targetCtx.fillStyle = '#ffffff'; for (const side of [-1, 1]) { targetCtx.beginPath(); targetCtx.moveTo(hr * 0.78, side * hr * 0.24); targetCtx.lineTo(hr * 0.94, side * hr * 0.18); targetCtx.lineTo(hr * 0.84, side * hr * 0.32); targetCtx.closePath(); targetCtx.fill(); }"
     "    targetCtx.fillStyle = isAcid ? psyColor(s.hueOffset || 0, 98, 62) : (s.boost ? s.pal.light : s.pal.main); targetCtx.beginPath(); targetCtx.ellipse(hr * 0.1, 0, hr * 1.15, hr * 0.96, 0, 0, Math.PI * 2); targetCtx.fill();"
     "    for (const side of [-1, 1]) { const ex = hr * 0.22; const ey = side * hr * 0.42; targetCtx.fillStyle = isAcid ? psyColor(90, 100, 62) : s.pal.cheek; targetCtx.beginPath(); targetCtx.arc(ex - hr * 0.08, ey + side * hr * 0.22, hr * 0.24, 0, Math.PI * 2); targetCtx.fill(); targetCtx.fillStyle = s.pal.eye; targetCtx.beginPath(); targetCtx.arc(ex + hr * 0.14, ey, hr * 0.24, 0, Math.PI * 2); targetCtx.fill(); }"
     "    targetCtx.restore();"
-    "    if (showNickAboveHead && s.name) { targetCtx.save(); targetCtx.font = '800 12px Segoe UI, Roboto, Arial, sans-serif'; targetCtx.textAlign = 'center'; targetCtx.textBaseline = 'bottom'; const labelY = h.y - hr - 8; targetCtx.lineWidth = 3.5; targetCtx.strokeStyle = 'rgba(2, 6, 23, 0.85)'; targetCtx.strokeText(s.name, h.x, labelY); targetCtx.fillStyle = s.isPlayer ? '#ffffff' : '#e2e8f0'; targetCtx.fillText(s.name, h.x, labelY); targetCtx.restore(); }"
+    "    if (showNickAboveHead && s.name) { targetCtx.save(); targetCtx.font = '800 11px Segoe UI, Roboto, Arial, sans-serif'; targetCtx.textAlign = 'center'; targetCtx.textBaseline = 'bottom'; const labelY = h.y - hr - 8; targetCtx.fillStyle = s.isPlayer ? '#ffffff' : '#e2e8f0'; targetCtx.fillText(s.name, h.x, labelY); targetCtx.restore(); }"
     "    targetCtx.restore();"
     "  }"
     "  function drawSnake(s) { renderSnakeToContext(ctx, s, true); }"
     "  function drawWorld() {"
     "    const theme = BG_THEMES[selectedBg] || BG_THEMES.abyss; const isAcid = psyMode === 'psy_acid'; const isNeon = psyMode === 'psy_neon';"
-    "    ctx.fillStyle = theme.bg; ctx.fillRect(0, 0, canvas.width, canvas.height);"
-    "    if (isAcid || isNeon) { const pulseAlpha = 0.08 + Math.sin(tickCount * 0.06) * 0.04; ctx.fillStyle = isAcid ? 'hsla(' + psyHue(0) + ', 100%, 55%, ' + pulseAlpha + ')' : 'hsla(' + psyHue(200) + ', 90%, 55%, ' + (pulseAlpha * 0.7) + ')'; ctx.fillRect(0, 0, canvas.width, canvas.height); }"
-    "    ctx.save(); ctx.translate(canvas.width / 2 - camX, canvas.height / 2 - camY);"
-    "    const step = 60; const startX = Math.floor((camX - canvas.width / 2) / step) * step; const startY = Math.floor((camY - canvas.height / 2) / step) * step;"
+    "    ctx.save(); ctx.scale(dprScale, dprScale);"
+    "    ctx.fillStyle = theme.bg; ctx.fillRect(0, 0, viewW, viewH);"
+    "    if (!isTouchDevice && (isAcid || isNeon)) { const pulseAlpha = 0.08 + Math.sin(tickCount * 0.06) * 0.04; ctx.fillStyle = isAcid ? 'hsla(' + psyHue(0) + ', 100%, 55%, ' + pulseAlpha + ')' : 'hsla(' + psyHue(200) + ', 90%, 55%, ' + (pulseAlpha * 0.7) + ')'; ctx.fillRect(0, 0, viewW, viewH); }"
+    "    ctx.save(); ctx.translate(viewW / 2 - camX, viewH / 2 - camY);"
+    "    const step = isTouchDevice ? 80 : 60; const startX = Math.floor((camX - viewW / 2) / step) * step; const startY = Math.floor((camY - viewH / 2) / step) * step;"
     "    ctx.strokeStyle = isAcid ? 'hsla(' + psyHue(40) + ', 95%, 60%, 0.16)' : theme.grid; ctx.lineWidth = 1;"
-    "    for (let x = startX; x < camX + canvas.width / 2 + step; x += step) { ctx.beginPath(); ctx.moveTo(x, camY - canvas.height / 2); ctx.lineTo(x, camY + canvas.height / 2); ctx.stroke(); }"
-    "    for (let y = startY; y < camY + canvas.height / 2 + step; y += step) { ctx.beginPath(); ctx.moveTo(camX - canvas.width / 2, y); ctx.lineTo(camX + canvas.width / 2, y); ctx.stroke(); }"
+    "    for (let x = startX; x < camX + viewW / 2 + step; x += step) { ctx.beginPath(); ctx.moveTo(x, camY - viewH / 2); ctx.lineTo(x, camY + viewH / 2); ctx.stroke(); }"
+    "    for (let y = startY; y < camY + viewH / 2 + step; y += step) { ctx.beginPath(); ctx.moveTo(camX - viewW / 2, y); ctx.lineTo(camX + viewW / 2, y); ctx.stroke(); }"
     "    ctx.strokeStyle = isAcid ? psyColor(0, 100, 62) : theme.ring; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 0, WORLD_R, 0, Math.PI * 2); ctx.stroke();"
-    "    for (const f of foods) { const glowR = f.r * (1.75 + Math.sin(tickCount * 0.12 + (f.phase || 0)) * 0.35); const col = isAcid ? psyColor((f.phase || 0) * 60, 100, 65) : f.color; ctx.globalAlpha = 0.25; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(f.x, f.y, glowR, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill(); }"
-    "    for (const sp of sparks) { ctx.globalAlpha = Math.max(0, sp.life); ctx.fillStyle = sp.color; ctx.beginPath(); ctx.arc(sp.x, sp.y, 4.8 * sp.life + 1, 0, Math.PI * 2); ctx.fill(); }"
+    "    const pad = 40; const minX = camX - viewW / 2 - pad; const maxX = camX + viewW / 2 + pad; const minY = camY - viewH / 2 - pad; const maxY = camY + viewH / 2 + pad;"
+    "    for (const f of foods) {"
+    "      if (f.x < minX || f.x > maxX || f.y < minY || f.y > maxY) continue;"
+    "      const col = isAcid ? psyColor((f.phase || 0) * 60, 100, 65) : f.color;"
+    "      if (!isTouchDevice) { const glowR = f.r * (1.75 + Math.sin(tickCount * 0.12 + (f.phase || 0)) * 0.35); ctx.globalAlpha = 0.25; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(f.x, f.y, glowR, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }"
+    "      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();"
+    "    }"
+    "    for (const sp of sparks) { ctx.globalAlpha = Math.max(0, sp.life); ctx.fillStyle = sp.color; ctx.beginPath(); ctx.arc(sp.x, sp.y, 4.5 * sp.life + 1, 0, Math.PI * 2); ctx.fill(); }"
     "    ctx.globalAlpha = 1;"
     "    for (const b of bots) drawSnake(b);"
     "    if (player && !gameOver) drawSnake(player);"
-    "    ctx.restore();"
+    "    ctx.restore(); ctx.restore();"
     "  }"
     "  function updateHud() {"
     "    const sc = Math.floor(player.score); lenEl.textContent = String(sc); killEl.textContent = String(kills);"
@@ -1008,9 +1036,10 @@ RAW_JS = (
     "    tickCount += 1;"
     "    if (!inMenu && !gameOver && player) {"
     "      updateSnake(player, false); for (const b of bots) updateSnake(b, true); checkCollisions(); updateSparks();"
-    "      if (foods.length < 220) spawnRandomFoods(24);"
-    "      camX += (player.segs[0].x - camX) * 0.14; camY += (player.segs[0].y - camY) * 0.14; updateHud();"
-    "    } else if (inMenu) { selectedBg = menuBgTheme.value; psyMode = menuPsyMode.value; if (tickCount % 3 === 0) drawPreviewSnake(); }"
+    "      const minFoods = isTouchDevice ? 120 : 220; if (foods.length < minFoods) spawnRandomFoods(isTouchDevice ? 16 : 24);"
+    "      camX += (player.segs[0].x - camX) * 0.14; camY += (player.segs[0].y - camY) * 0.14;"
+    "      if (!isTouchDevice || tickCount % 3 === 0) updateHud();"
+    "    } else if (inMenu) { selectedBg = menuBgTheme.value; psyMode = menuPsyMode.value; if (tickCount % 4 === 0) drawPreviewSnake(); }"
     "    drawWorld(); requestAnimationFrame(loop);"
     "  }"
     "  drawPreviewSnake(); requestAnimationFrame(loop);"
