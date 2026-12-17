@@ -46,33 +46,30 @@ if tela_selecionada == "Celular (Vertical)":
     box_h = 560
     iframe_h = 580
     default_mobile_controls = "on"
-    default_screen_mode = "mobile_portrait"
 elif tela_selecionada == "Celular (Horizontal)":
     box_max_w = "100%"
     box_h = 310
     iframe_h = 330
     default_mobile_controls = "on"
-    default_screen_mode = "mobile_landscape"
 else:
     box_max_w = "960px"
     box_h = 600
     iframe_h = 635
     default_mobile_controls = "off"
-    default_screen_mode = "pc"
 
 STYLE_BLOCK = dedent(
-    f"""
+    """
     <style>
-      * {{
+      * {
         box-sizing: border-box;
         user-select: none;
         -webkit-user-select: none;
-      }}
-      input, textarea {{
+      }
+      input, textarea {
         user-select: text;
         -webkit-user-select: text;
-      }}
-      html, body {{
+      }
+      html, body {
         margin: 0;
         padding: 0;
         width: 100%;
@@ -80,33 +77,33 @@ STYLE_BLOCK = dedent(
         background: transparent;
         font-family: 'Segoe UI', Roboto, -apple-system, Arial, sans-serif;
         overflow: hidden;
-      }}
-      body {{
+      }
+      body {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: flex-start;
-      }}
-      .game-box {{
+      }
+      .game-box {
         position: relative;
         width: 100%;
-        max-width: {box_max_w};
-        height: {box_h}px;
+        max-width: __BOX_MAX_W__;
+        height: __BOX_H__px;
         border-radius: 12px;
         overflow: hidden;
         background: #0b1120;
         box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
         border: 2px solid #1e293b;
-      }}
-      canvas {{
+      }
+      canvas {
         width: 100%;
         height: 100%;
         display: block;
         cursor: crosshair;
         outline: none;
         touch-action: none;
-      }}
-      .hud {{
+      }
+      .hud {
         position: absolute;
         top: 8px;
         left: 8px;
@@ -121,12 +118,12 @@ STYLE_BLOCK = dedent(
         line-height: 1.4;
         border: 1px solid rgba(148, 163, 184, 0.2);
         z-index: 5;
-      }}
-      .nitro-tag {{
+      }
+      .nitro-tag {
         color: #fde047;
         text-shadow: 0 0 10px rgba(250, 204, 21, 0.95);
-      }}
-      .leaderboard {{
+      }
+      .leaderboard {
         position: absolute;
         top: 8px;
         right: 8px;
@@ -141,11 +138,11 @@ STYLE_BLOCK = dedent(
         line-height: 1.35;
         border: 1px solid rgba(148, 163, 184, 0.2);
         z-index: 5;
-      }}
-      .leaderboard b {{
+      }
+      .leaderboard b {
         color: #38bdf8;
-      }}
-      .music-bar {{
+      }
+      .music-bar {
         position: absolute;
         top: 8px;
         left: 50%;
@@ -160,11 +157,11 @@ STYLE_BLOCK = dedent(
         padding: 3px 9px;
         z-index: 16;
         max-width: calc(100% - 16px);
-      }}
-      .music-bar.disabled-mode {{
+      }
+      .music-bar.disabled-mode {
         display: none;
-      }}
-      .music-btn {{
+      }
+      .music-btn {
         background: transparent;
         border: none;
         color: #f8fafc;
@@ -173,8 +170,8 @@ STYLE_BLOCK = dedent(
         cursor: pointer;
         padding: 2px 3px;
         white-space: nowrap;
-      }}
-      .music-disable-btn {{
+      }
+      .music-disable-btn {
         background: rgba(248, 113, 113, 0.2);
         border: 1px solid rgba(248, 113, 113, 0.5);
         color: #fca5a5;
@@ -184,16 +181,16 @@ STYLE_BLOCK = dedent(
         cursor: pointer;
         padding: 2px 6px;
         white-space: nowrap;
-      }}
-      .yt-mini {{
+      }
+      .yt-mini {
         width: 1px;
         height: 1px;
         opacity: 0.01;
         pointer-events: none;
         position: absolute;
         border: none;
-      }}
-      .kill-popup {{
+      }
+      .kill-popup {
         position: absolute;
         top: 52px;
         left: 50%;
@@ -211,12 +208,12 @@ STYLE_BLOCK = dedent(
         pointer-events: none;
         transition: opacity 0.2s ease, transform 0.2s ease;
         z-index: 12;
-      }}
-      .kill-popup.show {{
+      }
+      .kill-popup.show {
         opacity: 1;
         transform: translateX(-50%) translateY(0px);
-      }}
-      .overlay {{
+      }
+      .overlay {
         position: absolute;
         inset: 0;
         background: rgba(2, 6, 23, 0.84);
@@ -229,12 +226,12 @@ STYLE_BLOCK = dedent(
         transition: opacity 0.22s ease;
         padding: 8px;
         z-index: 20;
-      }}
-      .overlay.show {{
+      }
+      .overlay.show {
         opacity: 1;
         pointer-events: all;
-      }}
-      .modal {{
+      }
+      .modal {
         background: #0f172a;
         color: #f8fafc;
         padding: 12px 14px;
@@ -247,8 +244,8 @@ STYLE_BLOCK = dedent(
         -webkit-overflow-scrolling: touch;
         border: 1px solid #334155;
         box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
-      }}
-      .title-3d {{
+      }
+      .title-3d {
         margin: 0 0 5px;
         font-size: 18px;
         font-weight: 900;
@@ -261,13 +258,13 @@ STYLE_BLOCK = dedent(
           0 3px 0 #64748b,
           0 4px 0 #475569,
           0 8px 14px rgba(0, 0, 0, 0.75);
-      }}
-      .menu-sub {{
+      }
+      .menu-sub {
         margin: 0 0 6px;
         font-size: 11px;
         color: #94a3b8;
-      }}
-      .preview-box {{
+      }
+      .preview-box {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -276,25 +273,25 @@ STYLE_BLOCK = dedent(
         border-radius: 10px;
         padding: 3px;
         margin-bottom: 6px;
-      }}
-      #snakePreviewCanvas {{
+      }
+      #snakePreviewCanvas {
         width: 170px;
         height: 58px;
         display: block;
         cursor: default;
-      }}
-      .menu-group {{
+      }
+      .menu-group {
         text-align: left;
         margin-bottom: 6px;
-      }}
-      .menu-group label {{
+      }
+      .menu-group label {
         display: block;
         font-size: 11px;
         font-weight: 700;
         color: #cbd5e1;
         margin-bottom: 2px;
-      }}
-      .menu-group input[type="text"] {{
+      }
+      .menu-group input[type="text"] {
         width: 100%;
         padding: 6px 10px;
         border-radius: 9px;
@@ -304,27 +301,27 @@ STYLE_BLOCK = dedent(
         font-size: 14px;
         font-weight: 600;
         outline: none;
-      }}
-      .menu-group input[type="text"]:focus {{
+      }
+      .menu-group input[type="text"]:focus {
         border-color: #38bdf8;
-      }}
-      .color-swatches {{
+      }
+      .color-swatches {
         display: grid;
         grid-template-columns: repeat(6, 1fr);
         gap: 5px;
-      }}
-      .swatch-btn {{
+      }
+      .swatch-btn {
         height: 26px;
         border-radius: 8px;
         border: 2px solid rgba(255, 255, 255, 0.22);
         cursor: pointer;
         padding: 0;
-      }}
-      .swatch-btn.active {{
+      }
+      .swatch-btn.active {
         border-color: #ffffff;
         box-shadow: 0 0 0 2px #38bdf8, 0 0 12px rgba(56, 189, 248, 0.75);
-      }}
-      .menu-group select {{
+      }
+      .menu-group select {
         width: 100%;
         padding: 6px 9px;
         border-radius: 9px;
@@ -335,8 +332,8 @@ STYLE_BLOCK = dedent(
         font-weight: 600;
         cursor: pointer;
         outline: none;
-      }}
-      .btn-primary {{
+      }
+      .btn-primary {
         margin-top: 6px;
         width: 100%;
         padding: 10px 14px;
@@ -348,8 +345,8 @@ STYLE_BLOCK = dedent(
         font-weight: 800;
         cursor: pointer;
         box-shadow: 0 4px 16px rgba(34, 197, 94, 0.35);
-      }}
-      .btn-secondary {{
+      }
+      .btn-secondary {
         margin-top: 6px;
         width: 100%;
         padding: 9px 14px;
@@ -360,28 +357,28 @@ STYLE_BLOCK = dedent(
         font-size: 13px;
         font-weight: 700;
         cursor: pointer;
-      }}
-      .over-title {{
+      }
+      .over-title {
         color: #f87171 !important;
         font-size: 18px !important;
-      }}
-      .modal p {{
+      }
+      .modal p {
         margin: 5px 0;
         font-size: 14px;
-      }}
+      }
 
       /* Joystick à DIREITA e Nitro à ESQUERDA */
-      .in-game-mobile {{
+      .in-game-mobile {
         display: none;
         position: absolute;
         inset: 0;
         pointer-events: none;
         z-index: 10;
-      }}
-      .in-game-mobile.enabled {{
+      }
+      .in-game-mobile.enabled {
         display: block;
-      }}
-      .mobile-nitro-btn {{
+      }
+      .mobile-nitro-btn {
         position: absolute;
         left: 14px;
         bottom: 14px;
@@ -402,11 +399,11 @@ STYLE_BLOCK = dedent(
         align-items: center;
         justify-content: center;
         line-height: 1.1;
-      }}
-      .mobile-nitro-btn:active {{
+      }
+      .mobile-nitro-btn:active {
         transform: scale(0.94);
-      }}
-      .joy-zone {{
+      }
+      .joy-zone {
         position: absolute;
         right: 12px;
         bottom: 12px;
@@ -418,8 +415,8 @@ STYLE_BLOCK = dedent(
         box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.5);
         touch-action: none;
         pointer-events: all;
-      }}
-      .joy-knob {{
+      }
+      .joy-knob {
         position: absolute;
         width: 38px;
         height: 38px;
@@ -433,10 +430,10 @@ STYLE_BLOCK = dedent(
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
         pointer-events: none;
         transform: translate(0px, 0px);
-      }}
+      }
     </style>
     """
-)
+).replace("__BOX_MAX_W__", box_max_w).replace("__BOX_H__", str(box_h))
 
 BODY_BLOCK = dedent(
     """
@@ -565,11 +562,10 @@ BODY_BLOCK = dedent(
 )
 
 SCRIPT_BLOCK = dedent(
-    f"""
+    """
     <script>
-    (() => {{
-      const INITIAL_MOBILE_CONTROLS = "{default_mobile_controls}";
-      // Se quiser áudio direto sem miniplayer no iPhone, coloque aqui a URL de um .mp3
+    (() => {
+      const INITIAL_MOBILE_CONTROLS = "__INITIAL_MOBILE_CONTROLS__";
       const AUDIO_MP3_URL = "";
 
       const gameBox = document.getElementById("gameBox");
@@ -625,87 +621,915 @@ SCRIPT_BLOCK = dedent(
       let matchMusicRetryTimer = null;
       const YT_URL = "https://www.youtube.com/embed/QlFyRBqtLmQ?enablejsapi=1&playsinline=1&loop=1&playlist=QlFyRBqtLmQ";
 
-      if (AUDIO_MP3_URL) {{
+      if (AUDIO_MP3_URL) {
         directAudio.src = AUDIO_MP3_URL;
-      }}
+      }
 
-      function sendYtCommand(func) {{
+      function sendYtCommand(func) {
         if (!ytMusicFrame || !ytMusicFrame.contentWindow) return;
         ytMusicFrame.contentWindow.postMessage(
-          JSON.stringify({{ event: "command", func, args: [] }}),
+          JSON.stringify({ event: "command", func, args: [] }),
           "*"
         );
-      }}
+      }
 
-      function applyMusicDisabled(disabled) {{
+      function applyMusicDisabled(disabled) {
         musicDisabled = disabled;
         menuMusicMode.value = disabled ? "disabled" : "enabled";
         musicBar.classList.toggle("disabled-mode", disabled);
-        if (disabled) {{
+        if (disabled) {
           musicPlaying = false;
           if (matchMusicRetryTimer) clearTimeout(matchMusicRetryTimer);
           directAudio.pause();
           sendYtCommand("pauseVideo");
           ytMusicFrame.src = "about:blank";
           musicToggleBtn.textContent = "🎵 Need Me: Tocar";
-        }} else if (!AUDIO_MP3_URL && (!ytMusicFrame.src || ytMusicFrame.src === "about:blank")) {{
+        } else if (!AUDIO_MP3_URL && (!ytMusicFrame.src || ytMusicFrame.src === "about:blank")) {
           ytMusicFrame.src = YT_URL;
-        }}
-      }}
+        }
+      }
 
-      function setMusicState(play) {{
+      function setMusicState(play) {
         if (musicDisabled || menuMusicMode.value === "disabled") return;
         musicPlaying = play;
-        if (play) {{
-          if (!AUDIO_MP3_URL && (!ytMusicFrame.src || ytMusicFrame.src === "about:blank")) {{
+        if (play) {
+          if (!AUDIO_MP3_URL && (!ytMusicFrame.src || ytMusicFrame.src === "about:blank")) {
             ytMusicFrame.src = YT_URL;
-          }}
-          if (AUDIO_MP3_URL) {{
-            directAudio.play().catch(() => {{}});
-          }}
+          }
+          if (AUDIO_MP3_URL) {
+            directAudio.play().catch(() => {});
+          }
           sendYtCommand("playVideo");
           if (matchMusicRetryTimer) clearTimeout(matchMusicRetryTimer);
-          matchMusicRetryTimer = setTimeout(() => {{
-            if (musicPlaying && !musicDisabled) {{
+          matchMusicRetryTimer = setTimeout(() => {
+            if (musicPlaying && !musicDisabled) {
               sendYtCommand("playVideo");
-            }}
-          }}, 450);
-        }} else {{
+            }
+          }, 450);
+        } else {
           if (matchMusicRetryTimer) clearTimeout(matchMusicRetryTimer);
           directAudio.pause();
           sendYtCommand("pauseVideo");
-        }}
+        }
         musicToggleBtn.textContent = play ? "🔊 Need Me: Pausar" : "🎵 Need Me: Tocar";
-      }}
+      }
 
-      menuMusicMode.addEventListener("change", () => {{
+      menuMusicMode.addEventListener("change", () => {
         const isDisabled = menuMusicMode.value === "disabled";
         applyMusicDisabled(isDisabled);
-        if (isDisabled) {{
+        if (isDisabled) {
           setMusicState(false);
-        }}
-      }});
+        }
+      });
 
-      musicToggleBtn.addEventListener("click", (e) => {{
+      musicToggleBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         setMusicState(!musicPlaying);
         focusCanvas();
-      }});
+      });
 
-      musicDisableBtn.addEventListener("click", (e) => {{
+      musicDisableBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         applyMusicDisabled(true);
         focusCanvas();
-      }});
+      });
 
-      const PLAYER_PALETTES = {{
-        neon_green:    {{ main: "#39ff14", light: "#8aff70", belly: "#e9d5a1", dark: "#169c00", eye: "#171738", cheek: "#ff2a55", tongue: "#ff1e42", glow: "#39ff14" }},
-        electric_cyan: {{ main: "#00f5ff", light: "#7cfaff", belly: "#f0e2c2", dark: "#008b99", eye: "#141e30", cheek: "#ff3b6b", tongue: "#ff2456", glow: "#00f5ff" }},
-        hot_pink:      {{ main: "#ff2a85", light: "#ff7cb5", belly: "#f8dfc8", dark: "#9e0047", eye: "#1e1035", cheek: "#ffe600", tongue: "#ff0055", glow: "#ff2a85" }},
-        sun_yellow:    {{ main: "#ffe600", light: "#fff37a", belly: "#fff7db", dark: "#b38f00", eye: "#1a1a2e", cheek: "#ff2e36", tongue: "#ff1e2d", glow: "#ffe600" }},
-        neon_purple:   {{ main: "#b537ff", light: "#d68aff", belly: "#efe0ff", dark: "#6200b3", eye: "#160d29", cheek: "#00f5ff", tongue: "#ff2a85", glow: "#b537ff" }},
-        bright_orange: {{ main: "#ff6b00", light: "#ffa35c", belly: "#ffe3c2", dark: "#a83800", eye: "#1d1226", cheek: "#ffe600", tongue: "#ff1a1a", glow: "#ff6b00" }},
-        electric_blue: {{ main: "#2979ff", light: "#7ab0ff", belly: "#dceaff", dark: "#0d3fa8", eye: "#0f172a", cheek: "#ff4081", tongue: "#ff1744", glow: "#448aff" }},
-        laser_magenta: {{ main: "#ff00aa", light: "#ff70d0", belly: "#ffd6f2", dark: "#990066", eye: "#1a0b2e", cheek: "#00ffcc", tongue: "#ff0066", glow: "#ff00aa" }},
-        vibrant_lime:  {{ main: "#aaff00", light: "#ceff66", belly: "#f0ffd1", dark: "#5c9900", eye: "#16202a", cheek: "#ff3d7f", tongue: "#ff1f5a", glow: "#aaff00" }},
-        neon_coral:    {{ main: "#ff4
+      const PLAYER_PALETTES = {
+        neon_green:    { main: "#39ff14", light: "#8aff70", belly: "#e9d5a1", dark: "#169c00", eye: "#171738", cheek: "#ff2a55", tongue: "#ff1e42", glow: "#39ff14" },
+        electric_cyan: { main: "#00f5ff", light: "#7cfaff", belly: "#f0e2c2", dark: "#008b99", eye: "#141e30", cheek: "#ff3b6b", tongue: "#ff2456", glow: "#00f5ff" },
+        hot_pink:      { main: "#ff2a85", light: "#ff7cb5", belly: "#f8dfc8", dark: "#9e0047", eye: "#1e1035", cheek: "#ffe600", tongue: "#ff0055", glow: "#ff2a85" },
+        sun_yellow:    { main: "#ffe600", light: "#fff37a", belly: "#fff7db", dark: "#b38f00", eye: "#1a1a2e", cheek: "#ff2e36", tongue: "#ff1e2d", glow: "#ffe600" },
+        neon_purple:   { main: "#b537ff", light: "#d68aff", belly: "#efe0ff", dark: "#6200b3", eye: "#160d29", cheek: "#00f5ff", tongue: "#ff2a85", glow: "#b537ff" },
+        bright_orange: { main: "#ff6b00", light: "#ffa35c", belly: "#ffe3c2", dark: "#a83800", eye: "#1d1226", cheek: "#ffe600", tongue: "#ff1a1a", glow: "#ff6b00" },
+        electric_blue: { main: "#2979ff", light: "#7ab0ff", belly: "#dceaff", dark: "#0d3fa8", eye: "#0f172a", cheek: "#ff4081", tongue: "#ff1744", glow: "#448aff" },
+        laser_magenta: { main: "#ff00aa", light: "#ff70d0", belly: "#ffd6f2", dark: "#990066", eye: "#1a0b2e", cheek: "#00ffcc", tongue: "#ff0066", glow: "#ff00aa" },
+        vibrant_lime:  { main: "#aaff00", light: "#ceff66", belly: "#f0ffd1", dark: "#5c9900", eye: "#16202a", cheek: "#ff3d7f", tongue: "#ff1f5a", glow: "#aaff00" },
+        neon_coral:    { main: "#ff4d4d", light: "#ff9494", belly: "#ffe0d6", dark: "#a61c1c", eye: "#1c1226", cheek: "#ffe600", tongue: "#ff0033", glow: "#ff4d4d" },
+        glow_aqua:     { main: "#00ffaa", light: "#7affd4", belly: "#dcfce7", dark: "#009966", eye: "#0f172a", cheek: "#ff477e", tongue: "#ff1e56", glow: "#00ffaa" },
+        radiant_gold:  { main: "#ffbe0b", light: "#ffd966", belly: "#fff3c4", dark: "#a67300", eye: "#1c162b", cheek: "#ff3366", tongue: "#ff1144", glow: "#ffbe0b" },
+      };
+
+      const BG_THEMES = {
+        abyss:        { bg: "#070d1a", grid: "rgba(56, 189, 248, 0.11)", ring: "#38bdf8" },
+        obsidian:     { bg: "#0b0d10", grid: "rgba(148, 163, 184, 0.11)", ring: "#f87171" },
+        forest:       { bg: "#071610", grid: "rgba(52, 211, 153, 0.11)", ring: "#34d399" },
+        crimson_void: { bg: "#17070c", grid: "rgba(251, 113, 133, 0.11)", ring: "#fb7185" },
+      };
+
+      const BOT_NAMES = [
+        "Viper", "CobraX", "Neon", "Sly", "Nagini", "Zara", "Flash", "Kobra",
+        "Mamba", "Venom", "Psy", "Rex", "Volt", "Luna"
+      ];
+
+      function randomAssortedPalette() {
+        const hue = Math.floor(Math.random() * 360);
+        const sat = 85 + Math.floor(Math.random() * 15);
+        const light = 56 + Math.floor(Math.random() * 14);
+        const cheekHue = (hue + 145 + Math.floor(Math.random() * 70)) % 360;
+        return {
+          main: `hsl(${hue}, ${sat}%, ${light}%)`,
+          light: `hsl(${hue}, 100%, ${Math.min(84, light + 18)}%)`,
+          belly: `hsl(${(hue + 32) % 360}, 65%, 80%)`,
+          dark: `hsl(${hue}, ${sat}%, ${Math.max(24, light - 24)}%)`,
+          eye: "#1e1b4b",
+          cheek: `hsl(${cheekHue}, 95%, 62%)`,
+          tongue: `hsl(${(hue + 180) % 360}, 95%, 58%)`,
+          glow: `hsl(${hue}, 100%, 66%)`,
+        };
+      }
+
+      let selectedColor = "neon_green";
+      let selectedBg = "abyss";
+      let psyMode = "psy_neon";
+      let mobileControlsEnabled = INITIAL_MOBILE_CONTROLS === "on";
+      let abatePopupTimer = null;
+
+      let player = null;
+      let bots = [];
+      let foods = [];
+      let sparks = [];
+      let kills = 0;
+      let inMenu = true;
+      let gameOver = false;
+      let camX = 0;
+      let camY = 0;
+      let tickCount = 0;
+
+      const keys = { left: false, right: false, boost: false };
+      let mouseDownBoost = false;
+      let mouseActive = false;
+      let mouseScreenX = 0;
+      let mouseScreenY = 0;
+
+      let joyActive = false;
+      let joyAngle = 0;
+      let mobileNitroHeld = false;
+
+      function resize() {
+        canvas.width = Math.max(240, gameBox.clientWidth || 360);
+        canvas.height = Math.max(220, gameBox.clientHeight || 560);
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      function focusCanvas() {
+        try { canvas.focus({ preventScroll: true }); } catch (_) { canvas.focus(); }
+      }
+
+      function getCleanNick() {
+        const raw = (menuNick.value || "").trim();
+        return raw ? raw.slice(0, 16) : "Mufasa";
+      }
+
+      function triggerAbatePopup() {
+        abatePopupEl.textContent = "+1 abate";
+        abatePopupEl.classList.add("show");
+        if (abatePopupTimer) clearTimeout(abatePopupTimer);
+        abatePopupTimer = setTimeout(() => {
+          abatePopupEl.classList.remove("show");
+        }, 1250);
+      }
+
+      document.querySelectorAll(".swatch-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".swatch-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedColor = btn.dataset.color;
+          drawPreviewSnake();
+        });
+      });
+
+      function psyHue(offset) {
+        return ((tickCount * 4 + offset) % 360 + 360) % 360;
+      }
+
+      function psyColor(offset, sat, light) {
+        return `hsl(${psyHue(offset)}, ${sat || 95}%, ${light || 62}%)`;
+      }
+
+      function drawPreviewSnake() {
+        psyMode = menuPsyMode.value;
+        const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.neon_green;
+        pCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+
+        const segs = [];
+        for (let i = 0; i < 18; i++) {
+          const t = i / 17;
+          const x = 132 - i * 5.6;
+          const y = 31 + Math.sin(t * Math.PI * 1.4) * 10;
+          segs.push({ x, y });
+        }
+
+        const sample = {
+          name: getCleanNick(),
+          pal,
+          angle: Math.atan2(segs[0].y - segs[1].y, segs[0].x - segs[1].x),
+          segs,
+          radius: 8.5,
+          boost: psyMode !== "clean",
+        };
+        renderSnakeToContext(pCtx, sample, false);
+      }
+
+      function makeSnake(x, y, angle, initialScore, pal, name, isPlayer) {
+        const segs = [];
+        const len = BASE_SEGS + Math.floor(initialScore * 0.85);
+        for (let i = 0; i < len; i++) {
+          segs.push({ x: x - Math.cos(angle) * i * 5.5, y: y - Math.sin(angle) * i * 5.5 });
+        }
+        return {
+          name,
+          isPlayer,
+          pal,
+          angle,
+          segs,
+          radius: 11.5,
+          score: initialScore,
+          boost: false,
+          aiTimer: 0,
+          nitroDrainAcc: 0,
+          hueOffset: Math.floor(Math.random() * 360),
+        };
+      }
+
+      function spawnFood(x, y, value, color) {
+        if (foods.length > 460) return;
+        foods.push({
+          x,
+          y,
+          value: value || 1,
+          r: value > 1 ? 6.5 : 4.2,
+          color: color || `hsl(${Math.floor(Math.random() * 360)}, 95%, 64%)`,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+
+      function spawnRandomFoods(count) {
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const d = Math.sqrt(Math.random()) * (WORLD_R - 40);
+          spawnFood(Math.cos(a) * d, Math.sin(a) * d, 1);
+        }
+      }
+
+      function spawnBot(index) {
+        const a = Math.random() * Math.PI * 2;
+        const d = 240 + Math.random() * (WORLD_R - 340);
+        const pal = randomAssortedPalette();
+        const name = BOT_NAMES[index % BOT_NAMES.length];
+        const sc = 8 + Math.floor(Math.random() * 20);
+        return makeSnake(Math.cos(a) * d, Math.sin(a) * d, Math.random() * Math.PI * 2, sc, pal, name, false);
+      }
+
+      function startMatch() {
+        resize();
+        selectedBg = menuBgTheme.value;
+        psyMode = menuPsyMode.value;
+        mobileControlsEnabled = menuMobileMode.value === "on";
+        inGameMobile.classList.toggle("enabled", mobileControlsEnabled);
+        resetJoystick();
+        mobileNitroHeld = false;
+        abatePopupEl.classList.remove("show");
+
+        const musicEnabledInMenu = menuMusicMode.value !== "disabled";
+        applyMusicDisabled(!musicEnabledInMenu);
+        if (musicEnabledInMenu) {
+          setMusicState(true);
+        }
+
+        const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.neon_green;
+        player = makeSnake(0, 0, 0, 10, pal, getCleanNick(), true);
+        bots = [];
+        for (let i = 0; i < BOT_COUNT; i++) bots.push(spawnBot(i));
+        foods = [];
+        sparks = [];
+        spawnRandomFoods(240);
+        kills = 0;
+        inMenu = false;
+        gameOver = false;
+        camX = 0;
+        camY = 0;
+        lenEl.textContent = String(Math.floor(player.score));
+        killEl.textContent = "0";
+        nitroEl.textContent = "";
+        menuOverlay.classList.remove("show");
+        overOverlay.classList.remove("show");
+        focusCanvas();
+      }
+
+      function showMenu() {
+        inMenu = true;
+        gameOver = false;
+        mobileNitroHeld = false;
+        mouseDownBoost = false;
+        resetJoystick();
+        overOverlay.classList.remove("show");
+        menuOverlay.classList.add("show");
+        drawPreviewSnake();
+      }
+
+      startBtn.addEventListener("click", startMatch);
+      restartBtn.addEventListener("click", startMatch);
+      openMenuBtn.addEventListener("click", showMenu);
+      menuNick.addEventListener("input", drawPreviewSnake);
+
+      function setKey(e, down) {
+        if (document.activeElement === menuNick) return;
+        const k = (e.key || "").toLowerCase();
+        const c = e.code || "";
+        const left = k === "arrowleft" || c === "ArrowLeft" || k === "a" || c === "KeyA";
+        const right = k === "arrowright" || c === "ArrowRight" || k === "d" || c === "KeyD";
+        const boost = k === "arrowup" || c === "ArrowUp" || k === "w" || c === "KeyW" || k === " " || c === "Space";
+
+        if (left || right || boost) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        if (left) { keys.left = down; if (down) { mouseActive = false; joyActive = false; } }
+        if (right) { keys.right = down; if (down) { mouseActive = false; joyActive = false; } }
+        if (boost) keys.boost = down;
+        if (down && (k === "enter" || k === " ")) {
+          if (inMenu || gameOver) startMatch();
+        }
+      }
+
+      function bindKeys(target) {
+        if (!target) return;
+        target.addEventListener("keydown", (e) => setKey(e, true), { capture: true, passive: false });
+        target.addEventListener("keyup", (e) => setKey(e, false), { capture: true, passive: false });
+      }
+      bindKeys(window);
+      bindKeys(document);
+      bindKeys(canvas);
+      try {
+        if (window.parent && window.parent !== window) bindKeys(window.parent);
+      } catch (_) {}
+
+      canvas.addEventListener("mousedown", (e) => {
+        if (e.button !== 0) return;
+        focusCanvas();
+        if (!inMenu && !gameOver) mouseDownBoost = true;
+      });
+      window.addEventListener("mouseup", () => {
+        mouseDownBoost = false;
+      });
+      canvas.addEventListener("mousemove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouseScreenX = e.clientX - rect.left;
+        mouseScreenY = e.clientY - rect.top;
+        mouseActive = true;
+      });
+
+      function updateJoystick(clientX, clientY) {
+        const rect = joyZone.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const maxR = rect.width * 0.36;
+
+        const dx = clientX - cx;
+        const dy = clientY - cy;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist > 4) {
+          joyAngle = Math.atan2(dy, dx);
+          joyActive = true;
+          mouseActive = false;
+          keys.left = false;
+          keys.right = false;
+        }
+
+        const clamped = Math.min(dist, maxR);
+        const kx = dist > 0.001 ? (dx / dist) * clamped : 0;
+        const ky = dist > 0.001 ? (dy / dist) * clamped : 0;
+        joyKnob.style.transform = `translate(${kx.toFixed(1)}px, ${ky.toFixed(1)}px)`;
+      }
+
+      function resetJoystick() {
+        joyActive = false;
+        joyKnob.style.transform = "translate(0px, 0px)";
+      }
+
+      joyZone.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        focusCanvas();
+        joyZone.setPointerCapture(e.pointerId);
+        updateJoystick(e.clientX, e.clientY);
+      });
+      joyZone.addEventListener("pointermove", (e) => {
+        if (!joyZone.hasPointerCapture(e.pointerId)) return;
+        e.preventDefault();
+        e.stopPropagation();
+        updateJoystick(e.clientX, e.clientY);
+      });
+      joyZone.addEventListener("pointerup", (e) => {
+        if (joyZone.hasPointerCapture(e.pointerId)) joyZone.releasePointerCapture(e.pointerId);
+        resetJoystick();
+      });
+      joyZone.addEventListener("pointercancel", resetJoystick);
+
+      mobileNitroBtn.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        focusCanvas();
+        mobileNitroBtn.setPointerCapture(e.pointerId);
+        mobileNitroHeld = true;
+      });
+      mobileNitroBtn.addEventListener("pointerup", (e) => {
+        if (mobileNitroBtn.hasPointerCapture(e.pointerId)) mobileNitroBtn.releasePointerCapture(e.pointerId);
+        mobileNitroHeld = false;
+      });
+      mobileNitroBtn.addEventListener("pointercancel", () => {
+        mobileNitroHeld = false;
+      });
+
+      function dropFoodFromSnake(s) {
+        const step = Math.max(2, Math.floor(s.segs.length / 26));
+        for (let i = 0; i < s.segs.length; i += step) {
+          const seg = s.segs[i];
+          spawnFood(
+            seg.x + (Math.random() - 0.5) * 14,
+            seg.y + (Math.random() - 0.5) * 14,
+            3,
+            psyMode === "psy_acid" ? psyColor(i * 18, 98, 65) : s.pal.light
+          );
+        }
+      }
+
+      function normalizeAngle(a) {
+        while (a > Math.PI) a -= Math.PI * 2;
+        while (a < -Math.PI) a += Math.PI * 2;
+        return a;
+      }
+
+      function emitNitroSparks(s) {
+        const tail = s.segs[s.segs.length - 1];
+        if (!tail || sparks.length > 120) return;
+        for (let i = 0; i < 3; i++) {
+          const spread = (Math.random() - 0.5) * 1.35;
+          const spd = 1.4 + Math.random() * 2.4;
+          const backAngle = s.angle + Math.PI + spread;
+          sparks.push({
+            x: tail.x + (Math.random() - 0.5) * s.radius,
+            y: tail.y + (Math.random() - 0.5) * s.radius,
+            vx: Math.cos(backAngle) * spd,
+            vy: Math.sin(backAngle) * spd,
+            life: 1,
+            color: psyMode === "psy_acid" ? psyColor(i * 95 + tickCount * 6, 100, 65) : (i % 2 === 0 ? "#fef08a" : s.pal.light),
+          });
+        }
+      }
+
+      function updateSnake(s, isBot) {
+        if (s.isPlayer) {
+          if (keys.left) s.angle -= 0.088;
+          if (keys.right) s.angle += 0.088;
+
+          if (joyActive && !keys.left && !keys.right) {
+            const diff = normalizeAngle(joyAngle - s.angle);
+            s.angle += Math.max(-0.1, Math.min(0.1, diff));
+          } else if (mouseActive && !keys.left && !keys.right) {
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+            const desired = Math.atan2(mouseScreenY - cy, mouseScreenX - cx);
+            const diff = normalizeAngle(desired - s.angle);
+            s.angle += Math.max(-0.098, Math.min(0.098, diff));
+          }
+
+          const wantsBoost = keys.boost || mouseDownBoost || (mobileControlsEnabled && mobileNitroHeld);
+          s.boost = wantsBoost && s.score > MIN_SCORE_FOR_NITRO;
+
+          if (s.boost) {
+            s.score = Math.max(MIN_SCORE_FOR_NITRO, s.score - 0.14);
+            s.nitroDrainAcc += 0.14;
+            if (s.nitroDrainAcc >= 1.5) {
+              s.nitroDrainAcc = 0;
+              const tail = s.segs[s.segs.length - 1];
+              if (tail) spawnFood(tail.x, tail.y, 1, s.pal.light);
+            }
+          } else {
+            s.nitroDrainAcc = 0;
+          }
+        } else if (isBot) {
+          s.aiTimer -= 1;
+          const head = s.segs[0];
+          if (Math.hypot(head.x, head.y) > WORLD_R - 140) {
+            s.angle += normalizeAngle(Math.atan2(-head.y, -head.x) - s.angle) * 0.08;
+          } else if (s.aiTimer <= 0) {
+            s.aiTimer = 25 + Math.floor(Math.random() * 45);
+            let best = null;
+            let bestD = 220;
+            for (let i = 0; i < foods.length; i += 3) {
+              const f = foods[i];
+              const d = Math.hypot(f.x - head.x, f.y - head.y);
+              if (d < bestD) { bestD = d; best = f; }
+            }
+            const target = best ? Math.atan2(best.y - head.y, best.x - head.x) : s.angle + (Math.random() - 0.5) * 1.6;
+            s.angle += Math.max(-0.065, Math.min(0.065, normalizeAngle(target - s.angle)));
+          }
+          s.boost = false;
+        }
+
+        const speed = s.boost ? 4.75 : 2.75;
+        const head = s.segs[0];
+        const nx = head.x + Math.cos(s.angle) * speed;
+        const ny = head.y + Math.sin(s.angle) * speed;
+
+        s.segs.unshift({ x: nx, y: ny });
+
+        const desiredSegs = Math.max(10, Math.floor(BASE_SEGS + s.score * 0.85));
+        while (s.segs.length > desiredSegs) s.segs.pop();
+
+        s.radius = Math.min(18, 10.5 + Math.min(s.score, 120) * 0.035);
+
+        if (s.boost) emitNitroSparks(s);
+
+        for (let i = foods.length - 1; i >= 0; i--) {
+          const f = foods[i];
+          const dx = nx - f.x;
+          const dy = ny - f.y;
+          const hitR = s.radius + f.r + 3;
+          if (dx * dx + dy * dy < hitR * hitR) {
+            s.score += f.value;
+            foods.splice(i, 1);
+          }
+        }
+      }
+
+      function checkCollisions() {
+        const all = [player, ...bots];
+        const pHead = player.segs[0];
+
+        if (Math.hypot(pHead.x, pHead.y) > WORLD_R) {
+          endGame();
+          return;
+        }
+
+        for (const b of bots) {
+          const maxHitDist = player.radius + b.radius - 3;
+          const maxSq = maxHitDist * maxHitDist;
+          for (let i = 2; i < b.segs.length; i += 2) {
+            const seg = b.segs[i];
+            const dx = pHead.x - seg.x;
+            const dy = pHead.y - seg.y;
+            if (dx * dx + dy * dy < maxSq) {
+              endGame();
+              return;
+            }
+          }
+        }
+
+        for (let bi = bots.length - 1; bi >= 0; bi--) {
+          const b = bots[bi];
+          const bh = b.segs[0];
+          let dead = Math.hypot(bh.x, bh.y) > WORLD_R;
+          let killedByPlayer = false;
+
+          if (!dead) {
+            const maxHitDist = b.radius + player.radius - 3;
+            const maxSq = maxHitDist * maxHitDist;
+            for (let i = 2; i < player.segs.length; i += 2) {
+              const seg = player.segs[i];
+              const dx = bh.x - seg.x;
+              const dy = bh.y - seg.y;
+              if (dx * dx + dy * dy < maxSq) {
+                dead = true;
+                killedByPlayer = true;
+                break;
+              }
+            }
+          }
+          if (!dead) {
+            for (const other of all) {
+              if (other === b || other === player) continue;
+              const maxHitDist = b.radius + other.radius - 3;
+              const maxSq = maxHitDist * maxHitDist;
+              for (let i = 2; i < other.segs.length; i += 3) {
+                const seg = other.segs[i];
+                const dx = bh.x - seg.x;
+                const dy = bh.y - seg.y;
+                if (dx * dx + dy * dy < maxSq) {
+                  dead = true;
+                  break;
+                }
+              }
+              if (dead) break;
+            }
+          }
+
+          if (dead) {
+            dropFoodFromSnake(b);
+            if (killedByPlayer) {
+              kills += 1;
+              player.score += 12;
+              triggerAbatePopup();
+            }
+            bots.splice(bi, 1);
+            bots.push(spawnBot(Math.floor(Math.random() * 100)));
+          }
+        }
+      }
+
+      function endGame() {
+        gameOver = true;
+        mobileNitroHeld = false;
+        mouseDownBoost = false;
+        abatePopupEl.classList.remove("show");
+        dropFoodFromSnake(player);
+        const finalScore = Math.floor(player.score);
+        if (finalScore > highScore) {
+          highScore = finalScore;
+          localStorage.setItem(STORAGE_KEY, String(highScore));
+        }
+        hiEl.textContent = String(highScore);
+        finalLenEl.textContent = String(finalScore);
+        finalKillsEl.textContent = String(kills);
+        finalHiEl.textContent = String(highScore);
+        nitroEl.textContent = "";
+        overOverlay.classList.add("show");
+      }
+
+      function updateSparks() {
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.life -= 0.055;
+          if (sp.life <= 0) sparks.splice(i, 1);
+        }
+      }
+
+      function renderSnakeToContext(targetCtx, s, showNickAboveHead) {
+        if (!s || !s.segs.length) return;
+        targetCtx.save();
+        targetCtx.lineCap = "round";
+        targetCtx.lineJoin = "round";
+
+        const isAcid = psyMode === "psy_acid";
+        const isNeon = psyMode === "psy_neon";
+        const total = s.segs.length;
+        const stride = total > 140 ? 2 : 1;
+
+        if ((isAcid || isNeon || s.boost) && total > 2) {
+          targetCtx.save();
+          targetCtx.globalAlpha = s.boost ? 0.36 : (isAcid ? 0.25 : 0.18);
+          targetCtx.strokeStyle = isAcid ? psyColor((s.hueOffset || 0) + 60, 100, 62) : s.pal.glow;
+          targetCtx.lineWidth = s.radius * (s.boost ? 2.9 : 2.5);
+          targetCtx.beginPath();
+          targetCtx.moveTo(s.segs[0].x, s.segs[0].y);
+          for (let i = 2; i < total; i += Math.max(2, stride * 2)) {
+            targetCtx.lineTo(s.segs[i].x, s.segs[i].y);
+          }
+          targetCtx.stroke();
+          targetCtx.restore();
+        }
+
+        for (let i = total - 1; i >= stride; i -= stride) {
+          const p1 = s.segs[i];
+          const p2 = s.segs[Math.max(0, i - stride)];
+          const neckFactor = i < 4 ? 0.9 - i * 0.03 : 0.8;
+          const taper = i < 4 ? neckFactor : Math.max(0.32, neckFactor * (1 - ((i - 3) / Math.max(1, total - 3)) * 0.58));
+          const w = s.radius * 2 * taper;
+
+          let bodyCol = s.boost ? s.pal.light : s.pal.main;
+          if (isAcid) {
+            bodyCol = psyColor((s.hueOffset || 0) + i * 11, 98, s.boost ? 70 : 60);
+          } else if (isNeon && s.boost) {
+            bodyCol = psyColor(i * 15, 100, 68);
+          }
+
+          targetCtx.strokeStyle = bodyCol;
+          targetCtx.lineWidth = w;
+          targetCtx.beginPath();
+          targetCtx.moveTo(p1.x, p1.y);
+          targetCtx.lineTo(p2.x, p2.y);
+          targetCtx.stroke();
+
+          if (w > 6) {
+            targetCtx.strokeStyle = isAcid ? psyColor((s.hueOffset || 0) + i * 11 + 120, 100, 76) : (s.boost ? "#fef9c3" : s.pal.belly);
+            targetCtx.globalAlpha = s.boost ? 0.9 : 0.72;
+            targetCtx.lineWidth = w * 0.34;
+            targetCtx.beginPath();
+            targetCtx.moveTo(p1.x, p1.y);
+            targetCtx.lineTo(p2.x, p2.y);
+            targetCtx.stroke();
+            targetCtx.globalAlpha = 1;
+          }
+        }
+
+        const tail = s.segs[total - 1];
+        targetCtx.fillStyle = isAcid ? psyColor((s.hueOffset || 0) + total * 11, 98, 60) : s.pal.main;
+        targetCtx.beginPath();
+        targetCtx.arc(tail.x, tail.y, s.radius * 0.32, 0, Math.PI * 2);
+        targetCtx.fill();
+
+        const h = s.segs[0];
+        const pulse = (s.boost || isAcid) ? 1 + Math.sin(tickCount * 0.45) * 0.08 : 1;
+        const hr = s.radius * 1.18 * pulse;
+
+        targetCtx.save();
+        targetCtx.translate(h.x, h.y);
+        targetCtx.rotate(s.angle);
+
+        if (s.boost || isNeon || isAcid) {
+          targetCtx.strokeStyle = isAcid ? psyColor(0, 100, 70) : "#fde047";
+          targetCtx.globalAlpha = s.boost ? 0.75 : 0.42;
+          targetCtx.lineWidth = 3;
+          targetCtx.beginPath();
+          targetCtx.arc(0, 0, hr * 1.32, 0, Math.PI * 2);
+          targetCtx.stroke();
+          targetCtx.globalAlpha = 1;
+        }
+
+        const tongueWave = Math.sin(tickCount * 0.16);
+        if (tongueWave > -0.25) {
+          const ext = hr * (0.95 + Math.max(0, tongueWave) * 0.45);
+          targetCtx.strokeStyle = isAcid ? psyColor(180, 100, 62) : s.pal.tongue;
+          targetCtx.lineWidth = Math.max(2.2, hr * 0.14);
+          targetCtx.beginPath();
+          targetCtx.moveTo(hr * 0.85, hr * 0.12);
+          targetCtx.lineTo(hr * 0.85 + ext, hr * 0.22);
+          targetCtx.lineTo(hr * 0.85 + ext + 6, hr * 0.1);
+          targetCtx.moveTo(hr * 0.85 + ext, hr * 0.22);
+          targetCtx.lineTo(hr * 0.85 + ext + 6, hr * 0.36);
+          targetCtx.stroke();
+        }
+
+        targetCtx.fillStyle = "#ffffff";
+        for (const side of [-1, 1]) {
+          targetCtx.beginPath();
+          targetCtx.moveTo(hr * 0.78, side * hr * 0.24);
+          targetCtx.lineTo(hr * 0.94, side * hr * 0.18);
+          targetCtx.lineTo(hr * 0.84, side * hr * 0.32);
+          targetCtx.closePath();
+          targetCtx.fill();
+        }
+
+        targetCtx.fillStyle = isAcid ? psyColor(s.hueOffset || 0, 98, 62) : (s.boost ? s.pal.light : s.pal.main);
+        targetCtx.beginPath();
+        targetCtx.ellipse(hr * 0.1, 0, hr * 1.15, hr * 0.96, 0, 0, Math.PI * 2);
+        targetCtx.fill();
+
+        for (const side of [-1, 1]) {
+          const ex = hr * 0.22;
+          const ey = side * hr * 0.42;
+
+          targetCtx.fillStyle = isAcid ? psyColor(90, 100, 62) : s.pal.cheek;
+          targetCtx.beginPath();
+          targetCtx.arc(ex - hr * 0.08, ey + side * hr * 0.22, hr * 0.24, 0, Math.PI * 2);
+          targetCtx.fill();
+
+          targetCtx.fillStyle = s.pal.eye;
+          targetCtx.beginPath();
+          targetCtx.arc(ex + hr * 0.14, ey, hr * 0.24, 0, Math.PI * 2);
+          targetCtx.fill();
+        }
+
+        targetCtx.restore();
+
+        if (showNickAboveHead && s.name) {
+          targetCtx.save();
+          targetCtx.font = "800 12px 'Segoe UI', Roboto, Arial, sans-serif";
+          targetCtx.textAlign = "center";
+          targetCtx.textBaseline = "bottom";
+          const labelY = h.y - hr - 8;
+          targetCtx.lineWidth = 3.5;
+          targetCtx.strokeStyle = "rgba(2, 6, 23, 0.85)";
+          targetCtx.strokeText(s.name, h.x, labelY);
+          targetCtx.fillStyle = s.isPlayer ? "#ffffff" : "#e2e8f0";
+          targetCtx.fillText(s.name, h.x, labelY);
+          targetCtx.restore();
+        }
+
+        targetCtx.restore();
+      }
+
+      function drawSnake(s) {
+        renderSnakeToContext(ctx, s, true);
+      }
+
+      function drawWorld() {
+        const theme = BG_THEMES[selectedBg] || BG_THEMES.abyss;
+        const isAcid = psyMode === "psy_acid";
+        const isNeon = psyMode === "psy_neon";
+
+        ctx.fillStyle = theme.bg;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        if (isAcid || isNeon) {
+          const pulseAlpha = 0.08 + Math.sin(tickCount * 0.06) * 0.04;
+          ctx.fillStyle = isAcid ? `hsla(${psyHue(0)}, 100%, 55%, ${pulseAlpha})` : `hsla(${psyHue(200)}, 90%, 55%, ${pulseAlpha * 0.7})`;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        ctx.save();
+        ctx.translate(canvas.width / 2 - camX, canvas.height / 2 - camY);
+
+        const step = 60;
+        const startX = Math.floor((camX - canvas.width / 2) / step) * step;
+        const startY = Math.floor((camY - canvas.height / 2) / step) * step;
+        ctx.strokeStyle = isAcid ? `hsla(${psyHue(40)}, 95%, 60%, 0.16)` : theme.grid;
+        ctx.lineWidth = 1;
+        for (let x = startX; x < camX + canvas.width / 2 + step; x += step) {
+          ctx.beginPath(); ctx.moveTo(x, camY - canvas.height / 2); ctx.lineTo(x, camY + canvas.height / 2); ctx.stroke();
+        }
+        for (let y = startY; y < camY + canvas.height / 2 + step; y += step) {
+          ctx.beginPath(); ctx.moveTo(camX - canvas.width / 2, y); ctx.lineTo(camX + canvas.width / 2, y); ctx.stroke();
+        }
+
+        ctx.strokeStyle = isAcid ? psyColor(0, 100, 62) : theme.ring;
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.arc(0, 0, WORLD_R, 0, Math.PI * 2);
+        ctx.stroke();
+
+        for (const f of foods) {
+          const glowR = f.r * (1.75 + Math.sin(tickCount * 0.12 + (f.phase || 0)) * 0.35);
+          const col = isAcid ? psyColor((f.phase || 0) * 60, 100, 65) : f.color;
+
+          ctx.globalAlpha = 0.25;
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, glowR, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.globalAlpha = 1;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (const sp of sparks) {
+          ctx.globalAlpha = Math.max(0, sp.life);
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, 4.8 * sp.life + 1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        for (const b of bots) drawSnake(b);
+        if (player && !gameOver) drawSnake(player);
+
+        ctx.restore();
+      }
+
+      function updateHud() {
+        const sc = Math.floor(player.score);
+        lenEl.textContent = String(sc);
+        killEl.textContent = String(kills);
+        nitroEl.innerHTML = player.boost ? '<span class="nitro-tag">⚡ NITRO ATIVO</span>' : "";
+        if (sc > highScore) {
+          highScore = sc;
+          hiEl.textContent = String(highScore);
+        }
+
+        const list = [player, ...bots]
+          .slice()
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 5);
+        boardEl.innerHTML =
+          "<div><b>Ranking</b></div>" +
+          list
+            .map((s, i) => `<div>${i + 1}. ${s.name}: ${Math.floor(s.score)}</div>`)
+            .join("");
+      }
+
+      function loop() {
+        tickCount += 1;
+        if (!inMenu && !gameOver && player) {
+          updateSnake(player, false);
+          for (const b of bots) updateSnake(b, true);
+          checkCollisions();
+          updateSparks();
+          if (foods.length < 220) spawnRandomFoods(24);
+          camX += (player.segs[0].x - camX) * 0.14;
+          camY += (player.segs[0].y - camY) * 0.14;
+          updateHud();
+        } else if (inMenu) {
+          selectedBg = menuBgTheme.value;
+          psyMode = menuPsyMode.value;
+          if (tickCount % 3 === 0) drawPreviewSnake();
+        }
+        drawWorld();
+        requestAnimationFrame(loop);
+      }
+
+      drawPreviewSnake();
+      requestAnimationFrame(loop);
+    })();
+    </script>
+    </body>
+    """
+).replace("__INITIAL_MOBILE_CONTROLS__", default_mobile_controls)
+
+FULL_HTML = (
+    "<!DOCTYPE html><html lang='pt-BR'><head><meta charset='UTF-8'/>"
+    "<meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover'/>"
+    + STYLE_BLOCK
+    + BODY_BLOCK
+    + SCRIPT_BLOCK
+    + "</html>"
+)
+
+components.html(FULL_HTML, height=iframe_h, scrolling=False)
