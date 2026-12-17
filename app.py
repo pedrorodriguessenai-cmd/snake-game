@@ -3,7 +3,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 st.set_page_config(
-    page_title="Slither.io - Streamlit",
+    page_title="Slither.io - Nitro & Menu",
     page_icon="🐍",
     layout="centered",
     initial_sidebar_state="collapsed",
@@ -51,9 +51,9 @@ STYLE_BLOCK = dedent(
         height: 520px;
         border-radius: 14px;
         overflow: hidden;
-        background: #0d1117;
-        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-        border: 2px solid #1f2937;
+        background: #0b1120;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+        border: 2px solid #1e293b;
       }
       canvas {
         width: 100%;
@@ -68,13 +68,19 @@ STYLE_BLOCK = dedent(
         top: 12px;
         left: 14px;
         color: #f8fafc;
-        font-size: 14px;
+        font-size: 13.5px;
         font-weight: 700;
-        background: rgba(15, 23, 42, 0.65);
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(4px);
         padding: 8px 12px;
         border-radius: 10px;
         pointer-events: none;
         line-height: 1.5;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+      }
+      .nitro-tag {
+        color: #fde047;
+        text-shadow: 0 0 8px rgba(250, 204, 21, 0.85);
       }
       .leaderboard {
         position: absolute;
@@ -82,12 +88,14 @@ STYLE_BLOCK = dedent(
         right: 14px;
         color: #e2e8f0;
         font-size: 12px;
-        background: rgba(15, 23, 42, 0.65);
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(4px);
         padding: 8px 12px;
         border-radius: 10px;
-        min-width: 140px;
+        min-width: 145px;
         pointer-events: none;
         line-height: 1.5;
+        border: 1px solid rgba(148, 163, 184, 0.2);
       }
       .leaderboard b {
         color: #38bdf8;
@@ -95,49 +103,95 @@ STYLE_BLOCK = dedent(
       .overlay {
         position: absolute;
         inset: 0;
-        background: rgba(2, 6, 23, 0.72);
+        background: rgba(2, 6, 23, 0.78);
+        backdrop-filter: blur(4px);
         display: flex;
         align-items: center;
         justify-content: center;
         opacity: 0;
         pointer-events: none;
-        transition: opacity 0.2s ease;
+        transition: opacity 0.22s ease;
+        padding: 16px;
       }
       .overlay.show {
         opacity: 1;
         pointer-events: all;
       }
       .modal {
-        background: #1e293b;
+        background: #0f172a;
         color: #f8fafc;
-        padding: 26px 24px;
-        border-radius: 14px;
+        padding: 24px 22px;
+        border-radius: 16px;
         text-align: center;
-        width: 90%;
-        max-width: 300px;
-        border: 2px solid #334155;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        width: 100%;
+        max-width: 360px;
+        border: 1px solid #334155;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
       }
       .modal h2 {
-        margin: 0 0 10px;
-        font-size: 26px;
-        color: #f87171;
+        margin: 0 0 8px;
+        font-size: 25px;
+        font-weight: 800;
       }
-      .modal p {
-        margin: 6px 0;
-        font-size: 15px;
+      .menu-sub {
+        margin: 0 0 16px;
+        font-size: 13px;
+        color: #94a3b8;
       }
-      .btn-restart {
-        margin-top: 16px;
+      .menu-group {
+        text-align: left;
+        margin-bottom: 14px;
+      }
+      .menu-group label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #cbd5e1;
+        margin-bottom: 6px;
+      }
+      .menu-group select {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #475569;
+        background: #1e293b;
+        color: #f8fafc;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        outline: none;
+      }
+      .btn-primary {
+        margin-top: 8px;
         width: 100%;
         padding: 12px 18px;
         border: none;
         border-radius: 10px;
-        background: #22c55e;
+        background: linear-gradient(135deg, #22c55e, #16a34a);
         color: #052e16;
         font-size: 16px;
         font-weight: 800;
         cursor: pointer;
+        box-shadow: 0 4px 16px rgba(34, 197, 94, 0.35);
+      }
+      .btn-secondary {
+        margin-top: 8px;
+        width: 100%;
+        padding: 10px 16px;
+        border: 1px solid #475569;
+        border-radius: 10px;
+        background: #1e293b;
+        color: #e2e8f0;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .over-title {
+        color: #f87171 !important;
+      }
+      .modal p {
+        margin: 6px 0;
+        font-size: 15px;
       }
       .controls {
         margin-top: 10px;
@@ -153,17 +207,14 @@ STYLE_BLOCK = dedent(
         border: 1px solid #334155;
         border-radius: 10px;
         padding: 10px 18px;
-        font-size: 15px;
+        font-size: 14.5px;
         font-weight: 700;
         cursor: pointer;
       }
-      .ctrl-btn:active {
-        background: #334155;
-      }
       .ctrl-boost {
-        background: #f59e0b;
+        background: linear-gradient(135deg, #facc15, #f59e0b);
         color: #111827;
-        border-color: #d97706;
+        border-color: #eab308;
       }
       .hint {
         margin-top: 8px;
@@ -183,27 +234,60 @@ BODY_BLOCK = dedent(
         <div class="hud">
           Tamanho: <span id="lenVal">0</span><br>
           Abates: <span id="killVal">0</span><br>
-          Recorde: <span id="hiVal">0</span>
+          Recorde: <span id="hiVal">0</span><br>
+          <span id="nitroStatus"></span>
         </div>
         <div class="leaderboard" id="board"></div>
+
+        <!-- Menu Inicial Antes de Começar a Partida -->
+        <div class="overlay show" id="menuOverlay">
+          <div class="modal">
+            <h2>🐍 Slither Arena</h2>
+            <p class="menu-sub">Configure sua cobra e o fundo antes de começar</p>
+            <div class="menu-group">
+              <label for="menuSnakeColor">🎨 Cor da Cobra</label>
+              <select id="menuSnakeColor">
+                <option value="cyan">Ciano Neon</option>
+                <option value="emerald">Esmeralda Selvagem</option>
+                <option value="crimson">Carmesim Real</option>
+                <option value="gold">Ouro Imperial</option>
+                <option value="violet">Violeta Elétrica</option>
+                <option value="coral">Coral Vibrante</option>
+              </select>
+            </div>
+            <div class="menu-group">
+              <label for="menuBgTheme">🌌 Cor de Fundo</label>
+              <select id="menuBgTheme">
+                <option value="abyss">Abismo Noturno (Azul Escuro)</option>
+                <option value="obsidian">Obsidiana Profunda (Grafite)</option>
+                <option value="forest">Mata Escura (Verde Profundo)</option>
+                <option value="crimson_void">Nebulosa Rubi (Vinho Escuro)</option>
+              </select>
+            </div>
+            <button type="button" class="btn-primary" id="startBtn">▶ Iniciar Partida</button>
+          </div>
+        </div>
+
+        <!-- Tela de Fim de Jogo -->
         <div class="overlay" id="overOverlay">
           <div class="modal">
-            <h2>Fim de Jogo</h2>
+            <h2 class="over-title">Fim de Jogo</h2>
             <p>Tamanho final: <b id="finalLen">0</b></p>
             <p>Abates: <b id="finalKills">0</b></p>
             <p>Recorde: <b id="finalHi">0</b></p>
-            <button class="btn-restart" id="restartBtn">↻ Jogar Novamente</button>
+            <button type="button" class="btn-primary" id="restartBtn">↻ Jogar Novamente</button>
+            <button type="button" class="btn-secondary" id="openMenuBtn">☰ Trocar Cores no Menu</button>
           </div>
         </div>
       </div>
 
       <div class="controls">
         <button type="button" class="ctrl-btn" id="btnLeft">↺ Esquerda (A / ←)</button>
-        <button type="button" class="ctrl-btn ctrl-boost" id="btnBoost">⚡ Turbo (W / Espaço)</button>
+        <button type="button" class="ctrl-btn ctrl-boost" id="btnBoost">⚡ Nitro (W / Espaço)</button>
         <button type="button" class="ctrl-btn" id="btnRight">↻ Direita (D / →)</button>
       </div>
       <div class="hint">
-        Clique na arena para focar o teclado. Use <b>A/D</b> ou <b>←/→</b> para virar e <b>W/↑/Espaço</b> para turbo (ou guie com o mouse).
+        Clique na arena para focar. Use <b>A/D</b> ou <b>←/→</b> para virar e <b>W/↑/Espaço</b> para <b>Nitro</b> (ou guie com o mouse).
       </div>
     """
 )
@@ -217,35 +301,65 @@ SCRIPT_BLOCK = dedent(
       const lenEl = document.getElementById("lenVal");
       const killEl = document.getElementById("killVal");
       const hiEl = document.getElementById("hiVal");
+      const nitroEl = document.getElementById("nitroStatus");
       const boardEl = document.getElementById("board");
-      const overlay = document.getElementById("overOverlay");
+
+      const menuOverlay = document.getElementById("menuOverlay");
+      const overOverlay = document.getElementById("overOverlay");
+      const menuSnakeColor = document.getElementById("menuSnakeColor");
+      const menuBgTheme = document.getElementById("menuBgTheme");
+      const startBtn = document.getElementById("startBtn");
+      const restartBtn = document.getElementById("restartBtn");
+      const openMenuBtn = document.getElementById("openMenuBtn");
+
       const finalLenEl = document.getElementById("finalLen");
       const finalKillsEl = document.getElementById("finalKills");
       const finalHiEl = document.getElementById("finalHi");
-      const restartBtn = document.getElementById("restartBtn");
 
-      const WORLD_R = 1400;
-      const STORAGE_KEY = "slither_streamlit_hi_v1";
+      const WORLD_R = 1450;
+      const STORAGE_KEY = "slither_nitro_hi_v1";
       let highScore = Number(localStorage.getItem(STORAGE_KEY) || 0);
       hiEl.textContent = String(highScore);
 
+      const PLAYER_PALETTES = {
+        cyan:    { main: "#06b6d4", light: "#67e8f9", dark: "#164e63", glow: "rgba(34, 211, 238, 0.85)" },
+        emerald: { main: "#10b981", light: "#6ee7b7", dark: "#064e3b", glow: "rgba(52, 211, 153, 0.85)" },
+        crimson: { main: "#ef4444", light: "#fca5a5", dark: "#7f1d1d", glow: "rgba(248, 113, 113, 0.85)" },
+        gold:    { main: "#f59e0b", light: "#fde047", dark: "#78350f", glow: "rgba(250, 204, 21, 0.9)" },
+        violet:  { main: "#8b5cf6", light: "#c4b5fd", dark: "#4c1d95", glow: "rgba(167, 139, 250, 0.85)" },
+        coral:   { main: "#f97316", light: "#fdba74", dark: "#7c2d12", glow: "rgba(251, 146, 60, 0.85)" },
+      };
+
+      const BG_THEMES = {
+        abyss:        { bg: "#070d1a", grid: "rgba(56, 189, 248, 0.08)", ring: "#38bdf8" },
+        obsidian:     { bg: "#0b0d10", grid: "rgba(148, 163, 184, 0.08)", ring: "#f87171" },
+        forest:       { bg: "#071610", grid: "rgba(52, 211, 153, 0.08)", ring: "#34d399" },
+        crimson_void: { bg: "#17070c", grid: "rgba(251, 113, 133, 0.08)", ring: "#fb7185" },
+      };
+
       const BOT_COLORS = [
-        ["#ef4444", "#fca5a5"],
-        ["#f59e0b", "#fde68a"],
-        ["#a855f7", "#e9d5ff"],
-        ["#ec4899", "#fbcfe8"],
-        ["#06b6d4", "#a5f3fc"],
-        ["#10b981", "#a7f3d0"],
+        { main: "#ef4444", light: "#fca5a5", dark: "#7f1d1d", glow: "rgba(248,113,113,0.7)" },
+        { main: "#eab308", light: "#fef08a", dark: "#713f12", glow: "rgba(250,204,21,0.7)" },
+        { main: "#a855f7", light: "#e9d5ff", dark: "#581c87", glow: "rgba(192,132,252,0.7)" },
+        { main: "#ec4899", light: "#fbcfe8", dark: "#831843", glow: "rgba(244,114,182,0.7)" },
+        { main: "#3b82f6", light: "#93c5fd", dark: "#1e3a8a", glow: "rgba(96,165,250,0.7)" },
+        { main: "#14b8a6", light: "#99f6e4", dark: "#134e4a", glow: "rgba(45,212,191,0.7)" },
       ];
       const BOT_NAMES = ["Viper", "CobraX", "Neon", "Sly", "Nagini", "Zara", "Flash", "Kobra"];
+
+      let selectedColor = "cyan";
+      let selectedBg = "abyss";
 
       let player = null;
       let bots = [];
       let foods = [];
+      let sparks = [];
       let kills = 0;
+      let inMenu = true;
       let gameOver = false;
       let camX = 0;
       let camY = 0;
+      let tickCount = 0;
 
       const keys = { left: false, right: false, boost: false };
       let mouseActive = false;
@@ -263,7 +377,7 @@ SCRIPT_BLOCK = dedent(
         try { canvas.focus({ preventScroll: true }); } catch (_) { canvas.focus(); }
       }
 
-      function makeSnake(x, y, angle, length, colors, name, isPlayer) {
+      function makeSnake(x, y, angle, length, pal, name, isPlayer) {
         const segs = [];
         for (let i = 0; i < length; i++) {
           segs.push({ x: x - Math.cos(angle) * i * 6, y: y - Math.sin(angle) * i * 6 });
@@ -271,12 +385,10 @@ SCRIPT_BLOCK = dedent(
         return {
           name,
           isPlayer,
-          color: colors[0],
-          light: colors[1],
+          pal,
           angle,
-          targetAngle: angle,
           segs,
-          radius: 10,
+          radius: 10.5,
           score: 0,
           boost: false,
           aiTimer: 0,
@@ -288,8 +400,8 @@ SCRIPT_BLOCK = dedent(
           x,
           y,
           value: value || 1,
-          r: value > 1 ? 6.5 : 4.2,
-          color: color || `hsl(${Math.floor(Math.random() * 360)}, 90%, 62%)`,
+          r: value > 1 ? 6.8 : 4.4,
+          color: color || `hsl(${Math.floor(Math.random() * 360)}, 92%, 64%)`,
         });
       }
 
@@ -303,30 +415,48 @@ SCRIPT_BLOCK = dedent(
 
       function spawnBot(index) {
         const a = Math.random() * Math.PI * 2;
-        const d = 220 + Math.random() * (WORLD_R - 320);
-        const col = BOT_COLORS[index % BOT_COLORS.length];
+        const d = 240 + Math.random() * (WORLD_R - 340);
+        const pal = BOT_COLORS[index % BOT_COLORS.length];
         const name = BOT_NAMES[index % BOT_NAMES.length];
         const len = 18 + Math.floor(Math.random() * 20);
-        return makeSnake(Math.cos(a) * d, Math.sin(a) * d, Math.random() * Math.PI * 2, len, col, name, false);
+        return makeSnake(Math.cos(a) * d, Math.sin(a) * d, Math.random() * Math.PI * 2, len, pal, name, false);
       }
 
-      function initGame() {
-        player = makeSnake(0, 0, 0, 22, ["#38bdf8", "#bae6fd"], "Você", true);
+      function startMatch() {
+        selectedColor = menuSnakeColor.value;
+        selectedBg = menuBgTheme.value;
+        const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.cyan;
+
+        player = makeSnake(0, 0, 0, 24, pal, "Você", true);
         bots = [];
         for (let i = 0; i < 8; i++) bots.push(spawnBot(i));
         foods = [];
-        spawnRandomFoods(260);
+        sparks = [];
+        spawnRandomFoods(280);
         kills = 0;
+        inMenu = false;
         gameOver = false;
         camX = 0;
         camY = 0;
         lenEl.textContent = "0";
         killEl.textContent = "0";
-        overlay.classList.remove("show");
+        nitroEl.textContent = "";
+        menuOverlay.classList.remove("show");
+        overOverlay.classList.remove("show");
         focusCanvas();
       }
 
-      // Controles de teclado em múltiplos alvos para funcionar no iframe do Streamlit
+      function showMenu() {
+        inMenu = true;
+        gameOver = false;
+        overOverlay.classList.remove("show");
+        menuOverlay.classList.add("show");
+      }
+
+      startBtn.addEventListener("click", startMatch);
+      restartBtn.addEventListener("click", startMatch);
+      openMenuBtn.addEventListener("click", showMenu);
+
       function setKey(e, down) {
         const k = (e.key || "").toLowerCase();
         const c = e.code || "";
@@ -341,7 +471,10 @@ SCRIPT_BLOCK = dedent(
         if (left) { keys.left = down; if (down) mouseActive = false; }
         if (right) { keys.right = down; if (down) mouseActive = false; }
         if (boost) keys.boost = down;
-        if (down && (k === "enter" || k === " ") && gameOver) initGame();
+        if (down && (k === "enter" || k === " ")) {
+          if (inMenu) startMatch();
+          else if (gameOver) startMatch();
+        }
       }
 
       function bindKeys(target) {
@@ -358,7 +491,7 @@ SCRIPT_BLOCK = dedent(
 
       canvas.addEventListener("pointerdown", () => {
         focusCanvas();
-        keys.boost = true;
+        if (!inMenu && !gameOver) keys.boost = true;
       });
       window.addEventListener("pointerup", () => {
         keys.boost = false;
@@ -395,8 +528,6 @@ SCRIPT_BLOCK = dedent(
       bindHoldBtn("btnRight", "right");
       bindHoldBtn("btnBoost", "boost");
 
-      restartBtn.addEventListener("click", initGame);
-
       function dropFoodFromSnake(s) {
         for (let i = 0; i < s.segs.length; i += 2) {
           const seg = s.segs[i];
@@ -404,7 +535,7 @@ SCRIPT_BLOCK = dedent(
             seg.x + (Math.random() - 0.5) * 14,
             seg.y + (Math.random() - 0.5) * 14,
             3,
-            s.color
+            s.pal.light
           );
         }
       }
@@ -415,54 +546,73 @@ SCRIPT_BLOCK = dedent(
         return a;
       }
 
+      function emitNitroSparks(s) {
+        const tail = s.segs[s.segs.length - 1];
+        if (!tail) return;
+        for (let i = 0; i < 3; i++) {
+          const spread = (Math.random() - 0.5) * 1.4;
+          const spd = 1.2 + Math.random() * 2.4;
+          const backAngle = s.angle + Math.PI + spread;
+          sparks.push({
+            x: tail.x + (Math.random() - 0.5) * s.radius,
+            y: tail.y + (Math.random() - 0.5) * s.radius,
+            vx: Math.cos(backAngle) * spd,
+            vy: Math.sin(backAngle) * spd,
+            life: 1,
+            color: i % 2 === 0 ? "#fef08a" : s.pal.light,
+          });
+        }
+      }
+
       function updateSnake(s, isBot) {
         if (s.isPlayer) {
-          if (keys.left) s.angle -= 0.085;
-          if (keys.right) s.angle += 0.085;
+          if (keys.left) s.angle -= 0.088;
+          if (keys.right) s.angle += 0.088;
           if (mouseActive && !keys.left && !keys.right) {
             const cx = canvas.width / 2;
             const cy = canvas.height / 2;
             const desired = Math.atan2(mouseScreenY - cy, mouseScreenX - cx);
             const diff = normalizeAngle(desired - s.angle);
-            s.angle += Math.max(-0.095, Math.min(0.095, diff));
+            s.angle += Math.max(-0.098, Math.min(0.098, diff));
           }
           s.boost = keys.boost && s.segs.length > 14;
+          if (s.boost && tickCount % 4 === 0 && s.score > 0) {
+            s.score = Math.max(0, s.score - 0.25);
+          }
         } else if (isBot) {
           s.aiTimer -= 1;
           const head = s.segs[0];
-          const distCenter = Math.hypot(head.x, head.y);
-          if (distCenter > WORLD_R - 140) {
-            s.targetAngle = Math.atan2(-head.y, -head.x);
+          if (Math.hypot(head.x, head.y) > WORLD_R - 140) {
+            s.angle += normalizeAngle(Math.atan2(-head.y, -head.x) - s.angle) * 0.08;
           } else if (s.aiTimer <= 0) {
             s.aiTimer = 25 + Math.floor(Math.random() * 45);
-            let bestFood = null;
+            let best = null;
             let bestD = 220;
             for (let i = 0; i < foods.length; i += 3) {
               const f = foods[i];
               const d = Math.hypot(f.x - head.x, f.y - head.y);
-              if (d < bestD) { bestD = d; bestFood = f; }
+              if (d < bestD) { bestD = d; best = f; }
             }
-            if (bestFood) s.targetAngle = Math.atan2(bestFood.y - head.y, bestFood.x - head.x);
-            else s.targetAngle = s.angle + (Math.random() - 0.5) * 1.6;
+            const target = best ? Math.atan2(best.y - head.y, best.x - head.x) : s.angle + (Math.random() - 0.5) * 1.6;
+            s.angle += Math.max(-0.065, Math.min(0.065, normalizeAngle(target - s.angle)));
           }
-          const diff = normalizeAngle(s.targetAngle - s.angle);
-          s.angle += Math.max(-0.065, Math.min(0.065, diff));
+          s.boost = false;
         }
 
-        const speed = s.boost ? 4.4 : 2.7;
+        const speed = s.boost ? 4.7 : 2.75;
         const head = s.segs[0];
         const nx = head.x + Math.cos(s.angle) * speed;
         const ny = head.y + Math.sin(s.angle) * speed;
 
         s.segs.unshift({ x: nx, y: ny });
 
-        // Mantém espaçamento suave
-        const desiredSegs = Math.max(14, Math.floor(22 + s.score * 0.9));
+        const desiredSegs = Math.max(14, Math.floor(24 + s.score * 0.9));
         while (s.segs.length > desiredSegs) s.segs.pop();
 
-        s.radius = Math.min(20, 9.5 + s.score * 0.045);
+        s.radius = Math.min(21, 10 + s.score * 0.045);
 
-        // Comer orbes de comida
+        if (s.boost) emitNitroSparks(s);
+
         for (let i = foods.length - 1; i >= 0; i--) {
           const f = foods[i];
           if (Math.hypot(nx - f.x, ny - f.y) < s.radius + f.r + 3) {
@@ -474,15 +624,13 @@ SCRIPT_BLOCK = dedent(
 
       function checkCollisions() {
         const all = [player, ...bots];
-
-        // Colisão com a borda da arena
         const pHead = player.segs[0];
+
         if (Math.hypot(pHead.x, pHead.y) > WORLD_R) {
           endGame();
           return;
         }
 
-        // Jogador bate no corpo de um bot -> fim de jogo
         for (const b of bots) {
           for (let i = 2; i < b.segs.length; i += 2) {
             const seg = b.segs[i];
@@ -493,7 +641,6 @@ SCRIPT_BLOCK = dedent(
           }
         }
 
-        // Bots batem no jogador ou em outros bots -> morrem e viram comida!
         for (let bi = bots.length - 1; bi >= 0; bi--) {
           const b = bots[bi];
           const bh = b.segs[0];
@@ -528,7 +675,7 @@ SCRIPT_BLOCK = dedent(
             dropFoodFromSnake(b);
             if (killedByPlayer) {
               kills += 1;
-              player.score += 12; // Bônus imediato de tamanho ao abater!
+              player.score += 12;
             }
             bots.splice(bi, 1);
             bots.push(spawnBot(Math.floor(Math.random() * 100)));
@@ -548,46 +695,96 @@ SCRIPT_BLOCK = dedent(
         finalLenEl.textContent = String(finalScore);
         finalKillsEl.textContent = String(kills);
         finalHiEl.textContent = String(highScore);
-        overlay.classList.add("show");
+        nitroEl.textContent = "";
+        overOverlay.classList.add("show");
+      }
+
+      function updateSparks() {
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.life -= 0.045;
+          if (sp.life <= 0) sparks.splice(i, 1);
+        }
       }
 
       function drawSnake(s) {
         ctx.save();
+        const pulse = s.boost ? 1 + Math.sin(tickCount * 0.45) * 0.14 : 1;
+
+        // Aura brilhante quando o nitro está ativo
+        if (s.boost) {
+          ctx.shadowColor = s.pal.glow;
+          ctx.shadowBlur = 22;
+        }
+
+        // Corpo com escamas e relevo realista
         for (let i = s.segs.length - 1; i >= 0; i -= 2) {
           const seg = s.segs[i];
-          ctx.fillStyle = i % 4 === 0 ? s.light : s.color;
+          const taper = 1 - (i / Math.max(1, s.segs.length)) * 0.25;
+          const r = s.radius * taper * (i === 0 ? pulse : 1);
+
+          const grad = ctx.createRadialGradient(seg.x - r * 0.3, seg.y - r * 0.3, r * 0.1, seg.x, seg.y, r);
+          grad.addColorStop(0, s.boost ? "#ffffff" : s.pal.light);
+          grad.addColorStop(0.45, i % 4 === 0 ? s.pal.light : s.pal.main);
+          grad.addColorStop(1, s.pal.dark);
+
+          ctx.fillStyle = grad;
           ctx.beginPath();
-          ctx.arc(seg.x, seg.y, s.radius, 0, Math.PI * 2);
+          ctx.arc(seg.x, seg.y, r, 0, Math.PI * 2);
           ctx.fill();
         }
+
+        ctx.shadowBlur = 0;
+
+        // Cabeça, língua bifurcada e olhos de serpente
         const h = s.segs[0];
+        ctx.save();
         ctx.translate(h.x, h.y);
         ctx.rotate(s.angle);
+
+        const tongueCycle = Math.sin(tickCount * 0.18);
+        if (tongueCycle > 0.35) {
+          const ext = s.radius * (0.9 + (tongueCycle - 0.35) * 1.1);
+          ctx.strokeStyle = "#f43f5e";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(s.radius * 0.85, 0);
+          ctx.lineTo(s.radius * 0.85 + ext, 0);
+          ctx.lineTo(s.radius * 0.85 + ext + 5, -4);
+          ctx.moveTo(s.radius * 0.85 + ext, 0);
+          ctx.lineTo(s.radius * 0.85 + ext + 5, 4);
+          ctx.stroke();
+        }
+
         for (const side of [-1, 1]) {
           ctx.fillStyle = "#ffffff";
           ctx.beginPath();
-          ctx.arc(s.radius * 0.32, side * s.radius * 0.42, s.radius * 0.34, 0, Math.PI * 2);
+          ctx.ellipse(s.radius * 0.32, side * s.radius * 0.42, s.radius * 0.35, s.radius * 0.28, 0, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = "#0f172a";
+
+          ctx.fillStyle = "#090d16";
           ctx.beginPath();
-          ctx.arc(s.radius * 0.44, side * s.radius * 0.42, s.radius * 0.17, 0, Math.PI * 2);
+          ctx.ellipse(s.radius * 0.44, side * s.radius * 0.42, s.radius * 0.11, s.radius * 0.21, 0, 0, Math.PI * 2);
           ctx.fill();
         }
+        ctx.restore();
         ctx.restore();
       }
 
       function drawWorld() {
-        ctx.fillStyle = "#0b1120";
+        const theme = BG_THEMES[selectedBg] || BG_THEMES.abyss;
+        ctx.fillStyle = theme.bg;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         ctx.save();
         ctx.translate(canvas.width / 2 - camX, canvas.height / 2 - camY);
 
-        // Grade hexagonal/quadriculada escura estilo Slither.io
         const step = 60;
         const startX = Math.floor((camX - canvas.width / 2) / step) * step;
         const startY = Math.floor((camY - canvas.height / 2) / step) * step;
-        ctx.strokeStyle = "rgba(148, 163, 184, 0.08)";
+        ctx.strokeStyle = theme.grid;
         ctx.lineWidth = 1;
         for (let x = startX; x < camX + canvas.width / 2 + step; x += step) {
           ctx.beginPath(); ctx.moveTo(x, camY - canvas.height / 2); ctx.lineTo(x, camY + canvas.height / 2); ctx.stroke();
@@ -596,24 +793,42 @@ SCRIPT_BLOCK = dedent(
           ctx.beginPath(); ctx.moveTo(camX - canvas.width / 2, y); ctx.lineTo(camX + canvas.width / 2, y); ctx.stroke();
         }
 
-        // Borda luminosa da arena
-        ctx.strokeStyle = "#ef4444";
-        ctx.lineWidth = 8;
+        // Borda da arena
+        ctx.strokeStyle = theme.ring;
+        ctx.lineWidth = 6;
         ctx.beginPath();
         ctx.arc(0, 0, WORLD_R, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Orbes de comida
+        // Orbes de energia com halo
         for (const f of foods) {
           ctx.fillStyle = f.color;
+          ctx.globalAlpha = 0.28;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r * 2.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.globalAlpha = 1;
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // Cobras
+        // Faíscas brilhantes do nitro
+        for (const sp of sparks) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, sp.life);
+          ctx.fillStyle = sp.color;
+          ctx.shadowColor = sp.color;
+          ctx.shadowBlur = 12;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, 4.2 * sp.life + 1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
         for (const b of bots) drawSnake(b);
-        if (!gameOver) drawSnake(player);
+        if (player && !gameOver) drawSnake(player);
 
         ctx.restore();
       }
@@ -622,6 +837,7 @@ SCRIPT_BLOCK = dedent(
         const sc = Math.floor(player.score);
         lenEl.textContent = String(sc);
         killEl.textContent = String(kills);
+        nitroEl.innerHTML = player.boost ? '<span class="nitro-tag">⚡ NITRO ATIVO</span>' : "";
         if (sc > highScore) {
           highScore = sc;
           hiEl.textContent = String(highScore);
@@ -639,11 +855,13 @@ SCRIPT_BLOCK = dedent(
       }
 
       function loop() {
-        if (!gameOver) {
+        tickCount += 1;
+        if (!inMenu && !gameOver && player) {
           updateSnake(player, false);
           for (const b of bots) updateSnake(b, true);
           checkCollisions();
-          if (foods.length < 220) spawnRandomFoods(20);
+          updateSparks();
+          if (foods.length < 240) spawnRandomFoods(24);
           camX += (player.segs[0].x - camX) * 0.14;
           camY += (player.segs[0].y - camY) * 0.14;
           updateHud();
@@ -652,7 +870,6 @@ SCRIPT_BLOCK = dedent(
         requestAnimationFrame(loop);
       }
 
-      initGame();
       requestAnimationFrame(loop);
     })();
     </script>
