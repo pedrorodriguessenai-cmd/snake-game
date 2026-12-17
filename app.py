@@ -71,13 +71,11 @@ STYLE_BLOCK = dedent(
         border: 2px solid #1e293b;
         transition: max-width 0.2s ease, height 0.2s ease;
       }
-      /* Ajuste exato para iPhone 13 e celulares em pé */
       .game-box.screen-mobile-portrait {
         max-width: 100%;
         width: 100%;
         height: 600px;
       }
-      /* Ajuste para celular deitado */
       .game-box.screen-mobile-landscape {
         max-width: 100%;
         width: 100%;
@@ -170,37 +168,13 @@ STYLE_BLOCK = dedent(
         padding: 2px 7px;
         white-space: nowrap;
       }
-      /* Player compacto visível para o Safari/iPhone 13 liberar o áudio */
-      .yt-drawer {
+      .yt-mini {
+        width: 1px;
+        height: 1px;
+        opacity: 0.01;
+        pointer-events: none;
         position: absolute;
-        top: 48px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 240px;
-        background: rgba(2, 6, 23, 0.94);
-        border: 1px solid #334155;
-        border-radius: 10px;
-        padding: 6px;
-        z-index: 16;
-        display: none;
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
-      }
-      .yt-drawer.open {
-        display: block;
-      }
-      .yt-drawer iframe {
-        width: 100%;
-        height: 128px;
         border: none;
-        border-radius: 6px;
-        display: block;
-      }
-      .yt-drawer-hint {
-        color: #cbd5e1;
-        font-size: 10px;
-        text-align: center;
-        margin-top: 4px;
-        line-height: 1.25;
       }
       .kill-popup {
         position: absolute;
@@ -459,11 +433,6 @@ STYLE_BLOCK = dedent(
           left: 50%;
           transform: translateX(-50%);
         }
-        .yt-drawer {
-          top: auto;
-          bottom: 144px;
-          width: 224px;
-        }
       }
     </style>
     """
@@ -482,20 +451,18 @@ BODY_BLOCK = dedent(
         </div>
 
         <div class="music-bar" id="musicBar">
-          <button type="button" class="music-btn" id="musicToggleBtn">🎵 Need Me: Abrir/Tocar</button>
+          <button type="button" class="music-btn" id="musicToggleBtn">🎵 Need Me: Tocar</button>
           <button type="button" class="music-disable-btn" id="musicDisableBtn" title="Desabilitar música">✕ Off</button>
         </div>
 
-        <div class="yt-drawer" id="ytDrawer">
-          <iframe
-            id="ytMusicFrame"
-            src="https://www.youtube.com/embed/QlFyRBqtLmQ?enablejsapi=1&playsinline=1&loop=1&playlist=QlFyRBqtLmQ"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            playsinline
-            referrerpolicy="strict-origin-when-cross-origin"
-          ></iframe>
-          <div class="yt-drawer-hint">No iPhone, dê Play no vídeo acima para liberar o som</div>
-        </div>
+        <iframe
+          id="ytMusicFrame"
+          class="yt-mini"
+          src="https://www.youtube.com/embed/QlFyRBqtLmQ?enablejsapi=1&playsinline=1&loop=1&playlist=QlFyRBqtLmQ"
+          allow="autoplay; encrypted-media"
+          playsinline
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
 
         <div class="leaderboard" id="board"></div>
         <div class="kill-popup" id="abatePopup">+1 abate</div>
@@ -573,7 +540,7 @@ BODY_BLOCK = dedent(
             <div class="menu-group">
               <label for="menuMusicMode">🎵 Música (Need Me — xaviersobased)</label>
               <select id="menuMusicMode">
-                <option value="enabled">Habilitada (Abrir miniplayer)</option>
+                <option value="enabled">Habilitada (Toca em segundo plano)</option>
                 <option value="disabled">Desabilitada (Sem música)</option>
               </select>
             </div>
@@ -603,7 +570,7 @@ BODY_BLOCK = dedent(
       </div>
 
       <div class="hint">
-        iPhone 13: o modo vertical já ajusta a tela automaticamente. Para som no iOS, toque em <b>Abrir/Tocar</b> e aperte <b>Play</b> no miniplayer.
+        PC: <b>A/D</b> ou <b>←/→</b> viram, <b>W/↑/Espaço</b> ou <b>Clique do Mouse</b> ativam o <b>Nitro</b>.
       </div>
     """
 )
@@ -625,7 +592,6 @@ SCRIPT_BLOCK = dedent(
       const boardEl = document.getElementById("board");
       const abatePopupEl = document.getElementById("abatePopup");
       const musicBar = document.getElementById("musicBar");
-      const ytDrawer = document.getElementById("ytDrawer");
       const musicToggleBtn = document.getElementById("musicToggleBtn");
       const musicDisableBtn = document.getElementById("musicDisableBtn");
       const ytMusicFrame = document.getElementById("ytMusicFrame");
@@ -655,7 +621,7 @@ SCRIPT_BLOCK = dedent(
       const BOT_COUNT = 14;
       const MIN_SCORE_FOR_NITRO = 4;
       const BASE_SEGS = 18;
-      const STORAGE_KEY = "guerrilha_mufasa_final_v14_hi";
+      const STORAGE_KEY = "guerrilha_mufasa_final_v15_hi";
       let highScore = Number(localStorage.getItem(STORAGE_KEY) || 0);
       hiEl.textContent = String(highScore);
 
@@ -668,27 +634,35 @@ SCRIPT_BLOCK = dedent(
       }
 
       let musicDisabled = false;
-      let ytDrawerOpen = false;
+      let musicPlaying = false;
       const YT_URL = "https://www.youtube.com/embed/QlFyRBqtLmQ?enablejsapi=1&playsinline=1&loop=1&playlist=QlFyRBqtLmQ";
+
+      function sendYtCommand(func) {
+        if (!ytMusicFrame || !ytMusicFrame.contentWindow) return;
+        ytMusicFrame.contentWindow.postMessage(
+          JSON.stringify({ event: "command", func, args: [] }),
+          "*"
+        );
+      }
 
       function applyMusicDisabled(disabled) {
         musicDisabled = disabled;
         menuMusicMode.value = disabled ? "disabled" : "enabled";
         musicBar.classList.toggle("disabled-mode", disabled);
         if (disabled) {
-          ytDrawerOpen = false;
-          ytDrawer.classList.remove("open");
+          musicPlaying = false;
+          sendYtCommand("pauseVideo");
           ytMusicFrame.src = "about:blank";
         } else if (!ytMusicFrame.src || ytMusicFrame.src === "about:blank") {
           ytMusicFrame.src = YT_URL;
         }
       }
 
-      function toggleYtDrawer() {
+      function setMusicState(play) {
         if (musicDisabled) return;
-        ytDrawerOpen = !ytDrawerOpen;
-        ytDrawer.classList.toggle("open", ytDrawerOpen);
-        musicToggleBtn.textContent = ytDrawerOpen ? "🎵 Need Me: Esconder" : "🎵 Need Me: Abrir/Tocar";
+        musicPlaying = play;
+        sendYtCommand(play ? "playVideo" : "pauseVideo");
+        musicToggleBtn.textContent = play ? "🔊 Need Me: Pausar" : "🎵 Need Me: Tocar";
       }
 
       menuMusicMode.addEventListener("change", () => {
@@ -697,7 +671,8 @@ SCRIPT_BLOCK = dedent(
 
       musicToggleBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        toggleYtDrawer();
+        setMusicState(!musicPlaying);
+        focusCanvas();
       });
 
       musicDisableBtn.addEventListener("click", (e) => {
@@ -949,10 +924,8 @@ SCRIPT_BLOCK = dedent(
 
         const wantMusic = menuMusicMode.value !== "disabled";
         applyMusicDisabled(!wantMusic);
-        if (wantMusic && !ytDrawerOpen) {
-          ytDrawerOpen = true;
-          ytDrawer.classList.add("open");
-          musicToggleBtn.textContent = "🎵 Need Me: Esconder";
+        if (wantMusic) {
+          setMusicState(true);
         }
 
         const pal = PLAYER_PALETTES[selectedColor] || PLAYER_PALETTES.neon_green;
