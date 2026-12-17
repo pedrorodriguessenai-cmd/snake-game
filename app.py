@@ -5,7 +5,7 @@ import streamlit.components.v1 as components
 st.set_page_config(
     page_title="GUERRILHA DO MUFASA",
     page_icon="🐍",
-    layout="centered",
+    layout="wide",
     initial_sidebar_state="collapsed",
 )
 
@@ -14,12 +14,16 @@ st.markdown(
         """
         <style>
             .block-container {
-                padding-top: 1rem;
-                padding-bottom: 1rem;
-                max-width: 820px;
+                padding-top: 0.75rem;
+                padding-bottom: 0.75rem;
+                max-width: 1120px;
+                margin: 0 auto;
             }
             #MainMenu, footer, header {
                 visibility: hidden;
+            }
+            iframe[title="streamlit.components.v1.html"] {
+                width: 100% !important;
             }
         </style>
         """
@@ -41,23 +45,33 @@ STYLE_BLOCK = dedent(
       }
       body {
         margin: 0;
-        padding: 0;
+        padding: 4px 8px;
         background: transparent;
         font-family: 'Segoe UI', Roboto, Arial, sans-serif;
         display: flex;
         flex-direction: column;
         align-items: center;
+        width: 100%;
       }
       .game-box {
         position: relative;
         width: 100%;
-        max-width: 780px;
-        height: 530px;
+        max-width: 960px;
+        height: 600px;
         border-radius: 14px;
         overflow: hidden;
         background: #0b1120;
         box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
         border: 2px solid #1e293b;
+        transition: max-width 0.2s ease, height 0.2s ease;
+      }
+      .game-box.screen-mobile-portrait {
+        max-width: 430px;
+        height: 700px;
+      }
+      .game-box.screen-mobile-landscape {
+        max-width: 820px;
+        height: 460px;
       }
       canvas {
         width: 100%;
@@ -97,9 +111,9 @@ STYLE_BLOCK = dedent(
         backdrop-filter: blur(4px);
         padding: 8px 12px;
         border-radius: 10px;
-        min-width: 140px;
+        min-width: 132px;
         pointer-events: none;
-        line-height: 1.5;
+        line-height: 1.45;
         border: 1px solid rgba(148, 163, 184, 0.2);
         z-index: 5;
       }
@@ -108,7 +122,7 @@ STYLE_BLOCK = dedent(
       }
       .music-bar {
         position: absolute;
-        top: 12px;
+        top: 54px;
         left: 50%;
         transform: translateX(-50%);
         display: flex;
@@ -120,6 +134,7 @@ STYLE_BLOCK = dedent(
         border-radius: 999px;
         padding: 4px 10px;
         z-index: 15;
+        max-width: calc(100% - 28px);
       }
       .music-bar.disabled-mode {
         display: none;
@@ -132,6 +147,7 @@ STYLE_BLOCK = dedent(
         font-weight: 700;
         cursor: pointer;
         padding: 2px 4px;
+        white-space: nowrap;
       }
       .music-disable-btn {
         background: rgba(248, 113, 113, 0.18);
@@ -142,6 +158,7 @@ STYLE_BLOCK = dedent(
         border-radius: 999px;
         cursor: pointer;
         padding: 2px 7px;
+        white-space: nowrap;
       }
       .yt-mini {
         width: 1px;
@@ -152,7 +169,7 @@ STYLE_BLOCK = dedent(
       }
       .kill-popup {
         position: absolute;
-        top: 64px;
+        top: 96px;
         left: 50%;
         transform: translateX(-50%) translateY(6px);
         background: rgba(22, 163, 74, 0.92);
@@ -184,7 +201,7 @@ STYLE_BLOCK = dedent(
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.22s ease;
-        padding: 14px;
+        padding: 12px;
         z-index: 20;
       }
       .overlay.show {
@@ -194,19 +211,19 @@ STYLE_BLOCK = dedent(
       .modal {
         background: #0f172a;
         color: #f8fafc;
-        padding: 16px 20px;
+        padding: 14px 18px;
         border-radius: 16px;
         text-align: center;
         width: 100%;
         max-width: 410px;
-        max-height: 96%;
+        max-height: 97%;
         overflow-y: auto;
         border: 1px solid #334155;
         box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
       }
       .title-3d {
         margin: 0 0 6px;
-        font-size: 22px;
+        font-size: 21px;
         font-weight: 900;
         letter-spacing: 0.8px;
         text-transform: uppercase;
@@ -220,8 +237,8 @@ STYLE_BLOCK = dedent(
           0 8px 14px rgba(0, 0, 0, 0.75);
       }
       .menu-sub {
-        margin: 0 0 10px;
-        font-size: 12.5px;
+        margin: 0 0 8px;
+        font-size: 12px;
         color: #94a3b8;
       }
       .preview-box {
@@ -231,34 +248,34 @@ STYLE_BLOCK = dedent(
         background: rgba(2, 6, 23, 0.65);
         border: 1px solid #1e293b;
         border-radius: 12px;
-        padding: 6px;
-        margin-bottom: 10px;
+        padding: 5px;
+        margin-bottom: 8px;
       }
       #snakePreviewCanvas {
         width: 190px;
-        height: 82px;
+        height: 76px;
         display: block;
         cursor: default;
       }
       .menu-group {
         text-align: left;
-        margin-bottom: 9px;
+        margin-bottom: 8px;
       }
       .menu-group label {
         display: block;
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 700;
         color: #cbd5e1;
-        margin-bottom: 4px;
+        margin-bottom: 3px;
       }
       .menu-group input[type="text"] {
         width: 100%;
-        padding: 8px 12px;
+        padding: 7px 11px;
         border-radius: 10px;
         border: 1px solid #475569;
         background: #1e293b;
         color: #f8fafc;
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 600;
         outline: none;
       }
@@ -268,10 +285,10 @@ STYLE_BLOCK = dedent(
       .color-swatches {
         display: grid;
         grid-template-columns: repeat(6, 1fr);
-        gap: 7px;
+        gap: 6px;
       }
       .swatch-btn {
-        height: 32px;
+        height: 30px;
         border-radius: 10px;
         border: 2px solid rgba(255, 255, 255, 0.22);
         cursor: pointer;
@@ -288,12 +305,12 @@ STYLE_BLOCK = dedent(
       }
       .menu-group select {
         width: 100%;
-        padding: 8px 12px;
+        padding: 7px 11px;
         border-radius: 10px;
         border: 1px solid #475569;
         background: #1e293b;
         color: #f8fafc;
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 600;
         cursor: pointer;
         outline: none;
@@ -301,12 +318,12 @@ STYLE_BLOCK = dedent(
       .btn-primary {
         margin-top: 6px;
         width: 100%;
-        padding: 11px 18px;
+        padding: 10px 18px;
         border: none;
         border-radius: 10px;
         background: linear-gradient(135deg, #22c55e, #16a34a);
         color: #052e16;
-        font-size: 15.5px;
+        font-size: 15px;
         font-weight: 800;
         cursor: pointer;
         box-shadow: 0 4px 16px rgba(34, 197, 94, 0.35);
@@ -345,15 +362,15 @@ STYLE_BLOCK = dedent(
       }
       .mobile-nitro-btn {
         position: absolute;
-        left: 22px;
-        bottom: 26px;
-        width: 82px;
-        height: 82px;
+        left: 20px;
+        bottom: 24px;
+        width: 78px;
+        height: 78px;
         border-radius: 50%;
         border: 2px solid #fef08a;
         background: radial-gradient(circle at 35% 30%, #fde047, #f59e0b);
         color: #111827;
-        font-size: 13px;
+        font-size: 12.5px;
         font-weight: 900;
         cursor: pointer;
         box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
@@ -370,10 +387,10 @@ STYLE_BLOCK = dedent(
       }
       .joy-zone {
         position: absolute;
-        right: 20px;
-        bottom: 20px;
-        width: 118px;
-        height: 118px;
+        right: 18px;
+        bottom: 18px;
+        width: 112px;
+        height: 112px;
         border-radius: 50%;
         background: rgba(15, 23, 42, 0.58);
         border: 2px solid rgba(226, 232, 240, 0.35);
@@ -383,12 +400,12 @@ STYLE_BLOCK = dedent(
       }
       .joy-knob {
         position: absolute;
-        width: 46px;
-        height: 46px;
+        width: 44px;
+        height: 44px;
         left: 50%;
         top: 50%;
-        margin-left: -23px;
-        margin-top: -23px;
+        margin-left: -22px;
+        margin-top: -22px;
         border-radius: 50%;
         background: radial-gradient(circle at 35% 30%, #ffffff, #38bdf8);
         border: 2px solid #e0f2fe;
@@ -402,6 +419,29 @@ STYLE_BLOCK = dedent(
         color: #94a3b8;
         text-align: center;
       }
+
+      @media (max-width: 640px) {
+        .game-box {
+          height: 540px;
+          border-radius: 12px;
+        }
+        .hud {
+          font-size: 11.5px;
+          padding: 6px 10px;
+          top: 10px;
+          left: 10px;
+        }
+        .leaderboard {
+          font-size: 11px;
+          padding: 6px 10px;
+          min-width: 114px;
+          top: 10px;
+          right: 10px;
+        }
+        .music-bar {
+          top: 66px;
+        }
+      }
     </style>
     """
 )
@@ -409,7 +449,7 @@ STYLE_BLOCK = dedent(
 BODY_BLOCK = dedent(
     """
     <body>
-      <div class="game-box">
+      <div class="game-box" id="gameBox">
         <canvas id="gameCanvas" tabindex="0"></canvas>
         <div class="hud">
           Tamanho: <span id="lenVal">0</span><br>
@@ -447,7 +487,7 @@ BODY_BLOCK = dedent(
             <p class="menu-sub">Escolha seu nick, a cor da cobra e configure a partida</p>
 
             <div class="preview-box">
-              <canvas id="snakePreviewCanvas" width="190" height="82"></canvas>
+              <canvas id="snakePreviewCanvas" width="190" height="76"></canvas>
             </div>
 
             <div class="menu-group">
@@ -471,6 +511,15 @@ BODY_BLOCK = dedent(
                 <button type="button" class="swatch-btn" data-color="glow_aqua" style="background:#00ffaa" title="Turquesa Brilho"></button>
                 <button type="button" class="swatch-btn" data-color="radiant_gold" style="background:#ffbe0b" title="Ouro Radiante"></button>
               </div>
+            </div>
+
+            <div class="menu-group">
+              <label for="menuScreenMode">📐 Formato da Tela (PC ou Celular)</label>
+              <select id="menuScreenMode">
+                <option value="pc">PC — Tela Widescreen Completa</option>
+                <option value="mobile_portrait">Celular — Tela Vertical (Retrato)</option>
+                <option value="mobile_landscape">Celular — Tela Horizontal (Paisagem)</option>
+              </select>
             </div>
 
             <div class="menu-group">
@@ -525,7 +574,7 @@ BODY_BLOCK = dedent(
       </div>
 
       <div class="hint">
-        PC: <b>A/D</b> ou <b>←/→</b> viram, <b>W/↑/Espaço</b> ou <b>Clique do Mouse</b> ativam o <b>Nitro</b>. Celular: ative no menu para usar <b>Nitro (esquerda)</b> e <b>Joystick (direita)</b>.
+        PC: <b>A/D</b> ou <b>←/→</b> viram, <b>W/↑/Espaço</b> ou <b>Clique do Mouse</b> ativam o <b>Nitro</b>. Celular: escolha o formato da tela e ative os controles na tela se quiser.
       </div>
     """
 )
@@ -534,6 +583,7 @@ SCRIPT_BLOCK = dedent(
     """
     <script>
     (() => {
+      const gameBox = document.getElementById("gameBox");
       const canvas = document.getElementById("gameCanvas");
       const ctx = canvas.getContext("2d");
       const previewCanvas = document.getElementById("snakePreviewCanvas");
@@ -553,6 +603,7 @@ SCRIPT_BLOCK = dedent(
       const menuOverlay = document.getElementById("menuOverlay");
       const overOverlay = document.getElementById("overOverlay");
       const menuNick = document.getElementById("menuNick");
+      const menuScreenMode = document.getElementById("menuScreenMode");
       const menuPsyMode = document.getElementById("menuPsyMode");
       const menuBgTheme = document.getElementById("menuBgTheme");
       const menuMusicMode = document.getElementById("menuMusicMode");
@@ -574,7 +625,7 @@ SCRIPT_BLOCK = dedent(
       const BOT_COUNT = 14;
       const MIN_SCORE_FOR_NITRO = 4;
       const BASE_SEGS = 18;
-      const STORAGE_KEY = "guerrilha_mufasa_final_v12_hi";
+      const STORAGE_KEY = "guerrilha_mufasa_final_v13_hi";
       let highScore = Number(localStorage.getItem(STORAGE_KEY) || 0);
       hiEl.textContent = String(highScore);
 
@@ -696,10 +747,40 @@ SCRIPT_BLOCK = dedent(
       let joyAngle = 0;
       let mobileNitroHeld = false;
 
-      function resize() {
-        canvas.width = canvas.clientWidth || 780;
-        canvas.height = canvas.clientHeight || 530;
+      function syncStreamlitFrameHeight(mode) {
+        const targetH = mode === "mobile_portrait" ? 765 : mode === "mobile_landscape" ? 535 : 675;
+        try {
+          if (window.parent && window.parent.document) {
+            const iframes = window.parent.document.querySelectorAll('iframe[title="streamlit.components.v1.html"]');
+            iframes.forEach((frame) => {
+              if (frame.contentWindow === window) {
+                frame.style.height = targetH + "px";
+                frame.setAttribute("height", String(targetH));
+              }
+            });
+          }
+        } catch (_) {}
       }
+
+      function resize() {
+        const mode = menuScreenMode ? menuScreenMode.value : "pc";
+        gameBox.classList.remove("screen-mobile-portrait", "screen-mobile-landscape");
+        if (mode === "mobile_portrait") {
+          gameBox.classList.add("screen-mobile-portrait");
+        } else if (mode === "mobile_landscape") {
+          gameBox.classList.add("screen-mobile-landscape");
+        }
+        syncStreamlitFrameHeight(mode);
+
+        canvas.width = Math.max(280, gameBox.clientWidth || 780);
+        canvas.height = Math.max(240, gameBox.clientHeight || 530);
+      }
+      menuScreenMode.addEventListener("change", () => {
+        if (menuScreenMode.value !== "pc" && menuMobileMode.value === "off") {
+          menuMobileMode.value = "on";
+        }
+        resize();
+      });
       window.addEventListener("resize", resize);
       resize();
 
@@ -747,7 +828,7 @@ SCRIPT_BLOCK = dedent(
         for (let i = 0; i < 18; i++) {
           const t = i / 17;
           const x = 145 - i * 6.2;
-          const y = 44 + Math.sin(t * Math.PI * 1.4) * 14;
+          const y = 40 + Math.sin(t * Math.PI * 1.4) * 13;
           segs.push({ x, y });
         }
 
@@ -756,7 +837,7 @@ SCRIPT_BLOCK = dedent(
           pal,
           angle: Math.atan2(segs[0].y - segs[1].y, segs[0].x - segs[1].x),
           segs,
-          radius: 10.5,
+          radius: 10,
           boost: psyMode !== "clean",
         };
         renderSnakeToContext(pCtx, sample, false);
@@ -813,6 +894,7 @@ SCRIPT_BLOCK = dedent(
       }
 
       function startMatch() {
+        resize();
         selectedBg = menuBgTheme.value;
         psyMode = menuPsyMode.value;
         mobileControlsEnabled = menuMobileMode.value === "on";
@@ -1462,4 +1544,4 @@ FULL_HTML = (
     + "</html>"
 )
 
-components.html(FULL_HTML, height=580, scrolling=False)
+components.html(FULL_HTML, height=675, scrolling=False)
